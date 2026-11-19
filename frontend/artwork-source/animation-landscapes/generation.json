@@ -5,6 +5,7 @@
   "prompt_template": "docs/artwork-prompt-template.md",
   "notes": [
     "generic-marsh-v1 为通用象征水泽，不对应任何真实湖泊、海或地名；大泽条目始终为“未至”。",
+    "denglin-two-trees-v1 的生成、文本复核与候选记录见 frontend/artwork-source/haiwai-bei/generation.json；此处只登记其动画运行时 WebP。",
     "运行时文件只保留一份中等尺寸，供地图动画按屏幕像素缩放使用，不发布 artwork-source 原图。"
   ],
   "assets": [
@@ -24,6 +25,25 @@
           "dimensions": [
             720,
             360
+          ]
+        }
+      }
+    },
+    {
+      "name": "denglin-two-trees-v1",
+      "source": "frontend/artwork-source/haiwai-bei/denglin-two-trees-v1.png",
+      "source_sha256": "255c8880f3613ff8dd88d9e25fc2d737b4a8da7ff823ab9718b72aab807873d3",
+      "generation_record": "frontend/artwork-source/haiwai-bei/generation.json#/assets/13",
+      "review": "两株独立树，对应《海外北经》“邓林……二树木”的树木数目；树种、树形、颜色与构图均为象征性艺术解释，不作物种或地理复原，也不替代角色动作帧。",
+      "variants": {
+        "runtime": {
+          "path": "/data/atlas/myth-icons/animations/landscape-denglin-v1.webp",
+          "width": 512,
+          "quality": 86,
+          "bytes": 53038,
+          "dimensions": [
+            512,
+            341
           ]
         }
       }

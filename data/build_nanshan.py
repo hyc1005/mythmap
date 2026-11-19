@@ -155,14 +155,21 @@ def build():
          'After the Ying River flows south into Jiyi Marsh, the passage records Chiru: fish with human faces and mandarin-duck-like calls. This is a water creature in the Qingqiu passage, distinct from the fox described on the mountain.',
          'These waters contain Chiru, with fish bodies, human faces and mandarin-duck-like calls. Eating them is said to prevent skin disease.'),
     ]
+    def illustration_review(id):
+        if id == 'beast-jiuweihu':
+            return ('已核对本段影印页；插画改用精修原图后，九条尾自根部至尾尖逐条计数，尾尖与四足均完整，未见裁切。未明示的面部、颜色和姿态为艺术解释。',
+                    'The passage scan was checked. The illustration now uses the refined original; all nine tails were counted individually from base to tip, with complete tail tips and four legs, uncropped. Unspecified facial details, colors and poses are artistic interpretation.')
+        return ('已核对本段影印页与现有插画的核心形貌；未明示的面部、颜色和姿态为艺术解释。',
+                'The passage scan and the illustration’s core form were reviewed. Unspecified facial details, colors and poses are artistic interpretation.')
     for id, context, page, text, description, en_desc, en_quote in updates:
+        review_zh, review_en = illustration_review(id)
         put('beasts', {'id': id, 'context_place_id': context, 'description': description, 'quote': text,
             'place_id': context if id in ['beast-shengsheng', 'beast-lushu', 'beast-jiuweihu'] else 'place-south-ranges',
             'place_basis': '据所引山段关联阅读；水族依据水中记述，不将其陆上定位。',
-            'illustration_review': '已核对本段影印页与现有插画的核心形貌；未明示的面部、颜色和姿态为艺术解释。'},
+            'illustration_review': review_zh},
             {'description': en_desc, 'quote': en_quote,
              'place_basis': 'Associated through the cited passage; water creatures are linked to the water description, without a land-habitat claim.',
-             'illustration_review': 'The passage scan and the illustration’s core form were reviewed. Unspecified facial details, colors and poses are artistic interpretation.'}, page, 21 if id == 'beast-jiuweihu' else page)
+             'illustration_review': review_en}, page, 21 if id == 'beast-jiuweihu' else page)
 
     world['revision'] = 'myth-world-2026-10-19-nanshan-reader-v3' if world.get('passages') else 'myth-world-2026-10-19-nanshan-v2'
     relations = []

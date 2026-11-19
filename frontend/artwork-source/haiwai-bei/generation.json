@@ -1,0 +1,1247 @@
+{
+  "batch": "haiwai-bei-opening",
+  "scope": "海外北经开篇；分阶段核对原文与郭注，未接入网页。",
+  "prompt_template": "docs/artwork-prompt-template.md",
+  "source_review": {
+    "edition": "四部丛刊景明成化本，郭璞传",
+    "chapter": "海外北经第八",
+    "scan_pages_visually_checked": [
+      86,
+      87
+    ],
+    "limits": "仅核对开篇；其余阶段暂排，生成前逐条复核。"
+  },
+  "phases": [
+    {
+      "phase": 1,
+      "label": "无䏿国",
+      "status": "text_review_complete_no_image"
+    },
+    {
+      "phase": 2,
+      "label": "烛阴与钟山",
+      "status": "existing_candidate_reused"
+    },
+    {
+      "phase": 3,
+      "label": "一目国",
+      "status": "first_pass_complete"
+    },
+    {
+      "phase": 4,
+      "label": "柔利国",
+      "status": "first_pass_complete"
+    },
+    {
+      "phase": 5,
+      "label": "相柳",
+      "status": "existing_candidate_reused"
+    },
+    {
+      "phase": 6,
+      "label": "共工之台与蛇",
+      "status": "first_pass_complete"
+    },
+    {
+      "phase": 7,
+      "label": "深目国、无肠国",
+      "status": "first_pass_complete",
+      "note": "正文与异说保留记录，候选图待用户审看。"
+    },
+    {
+      "phase": 8,
+      "label": "聂耳国与文虎",
+      "status": "first_pass_complete"
+    },
+    {
+      "phase": 9,
+      "label": "夸父与邓林",
+      "status": "first_pass_complete"
+    },
+    {
+      "phase": 10,
+      "label": "博父国与积石山",
+      "status": "first_pass_complete"
+    },
+    {
+      "phase": 11,
+      "label": "拘缨国与寻木",
+      "status": "first_pass_complete"
+    },
+    {
+      "phase": 12,
+      "label": "跂踵国",
+      "status": "first_pass_complete",
+      "note": "正文与异说保留记录，候选图待用户审看。"
+    },
+    {
+      "phase": 13,
+      "label": "呕丝女子与三桑",
+      "status": "first_pass_complete"
+    },
+    {
+      "phase": 14,
+      "label": "范林、务隅山与平丘",
+      "status": "first_pass_complete"
+    },
+    {
+      "phase": 15,
+      "label": "騊駼、駮",
+      "status": "first_pass_complete"
+    },
+    {
+      "phase": 16,
+      "label": "蛩蛩、罗罗",
+      "status": "first_pass_complete"
+    },
+    {
+      "phase": 17,
+      "label": "禺彊",
+      "status": "first_pass_complete"
+    }
+  ],
+  "text_only": [
+    {
+      "name": "无䏿国",
+      "source_quote": "無䏿之國在長股東為人無䏿",
+      "commentary_quote": "䏿肥腸也其人穴居食土",
+      "review_note": "正文描述内部器官；缺乏独特可见外貌，不虚构解剖图或外形。"
+    },
+    {
+      "name": "无肠国",
+      "source_quote": "無膓之國在深目東其為人長而無膓",
+      "commentary_quote": "為人長大腹内無膓所食之物通過",
+      "review_note": "正文言身长无肠，郭注言长大、腹内无肠；内部特征不绘解剖，身长不足以确定独特形象，保留文字。"
+    },
+    {
+      "name": "寻木",
+      "source_quote": "尋木長千里在拘纓南生河上西北",
+      "review_note": "正文仅记长度与位置，树的外形缺乏可辨依据，暂保留文字。"
+    }
+  ],
+  "assets": [
+    {
+      "name": "zhulong-existing",
+      "logical_name": "zhuyin",
+      "stage": 2,
+      "source_chapter": "海外北经第八",
+      "source_pages": [
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/86"
+      ],
+      "source_quote": "鍾山之神名曰燭隂……其為物人靣蛇身赤色居鍾山下",
+      "commentary_quote": "燭龍也是燭九隂因名云；淮南子曰龍身一足",
+      "source_copy": "frontend/artwork-source/optimized-originals/myth-icons/zhulong.png",
+      "sha256": "3d8ee7b8d472f0b218c04808c1b217289c3c11b86256b91a1f96b57b8e11fbb2",
+      "generated": false,
+      "reused_existing": true,
+      "status": "candidate_pending_review",
+      "production_ready": false,
+      "review_note": "复用项目既有烛龙图；正文人面蛇身赤色；注引《淮南子》龙身一足为异说，本图未画足。长须发、鳞纹、姿态为艺术处理；图形较满，发布前检查留边。",
+      "file_inspection": {
+        "bytes": 3285945,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "alpha_extrema": [
+          0,
+          254
+        ]
+      }
+    },
+    {
+      "name": "yimu-v1",
+      "logical_name": "yimu",
+      "stage": 3,
+      "source_chapter": "海外北经第八",
+      "source_pages": [
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/86"
+      ],
+      "source_quote": "一目國在其東一目中其靣而居一曰有手足",
+      "review_note": "面中一目据正文；手足取一曰，四肢数量、人物面容和衣饰为艺术演绎。",
+      "prompt": "Use case: illustration-story. Project asset for an illustrated Shanhaijing atlas.\nMake ONE complete isolated subject on a truly transparent background, generous 8% clear margins,\nno text, seal, labels, frame, ground rectangle or watermark.\nAncient Chinese hand-carved woodblock print: bold warm black-brown contours, flat warm ivory and\nochre areas, restrained cinnabar, sparing muted mineral-green, visibly cut curved lines and sparse\nstipple. Readable at 320px. Strong decorative archaic silhouette, deliberately non-photoreal,\nno 3D, no soft digital lighting, no realistic fur rendering.\nThe ornament is artistic treatment, not added anatomy.\n\nSubject: ONE adult inhabitant of Yimu country from Haiwai Beijing, exactly ONE human eye centered on the face, no other eyes, no covered or suggested second eye. Adult natural seven-head body proportions, head not oversized, dignified calm mature face, distinct broad cheekbones and short nose, understated low loose dark hair. Two arms and two legs visible as the text's alternate statement 'one account has hands and feet'; modest fully closed ochre and ivory robe, muted green belt, both feet intact. Exact facial features, age, dress and stance are artistic interpretation, not source fact. No crown, weapons, third eye, extra limbs, companions, scenery, exposed chest, nipples or areolas.\n\nGenuinely transparent alpha outside the subject: NO glow, halo, brown backdrop, paper rectangle, cast shadow or vignette. Flat carved ink areas only. Make the whole subject occupy at most 70% of the canvas width and height, all extremities complete with empty margins. No nipples or areolas on any human-like torso. No added anatomy, weapons, regalia, scenery or magic effects unless explicitly requested above. Pose, unspecified costume and fine details are artistic interpretation. Dignified archaic presence, not cute cartoon. Single illustration, not a page of alternatives.",
+      "tool": "built-in image_gen",
+      "source": "C:/Users/48427/.codex/generated_images/01a1c917-bba1-7aa0-b612-052ac39a9ed3/exec-7639161a-53e8-4ea6-8590-9d04d4783a7b.png",
+      "source_copy": "frontend/artwork-source/haiwai-bei/yimu-v1.png",
+      "reference_images": [],
+      "sha256": "c84f791608064b633892a1ed59dd9ae52c8925fa17a4cd2e367b8f9545d961b5",
+      "file_inspection": {
+        "bytes": 1183165,
+        "mode": "RGBA",
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "visible_bbox_alpha_gt16": [
+          316,
+          106,
+          848,
+          1231
+        ],
+        "publication_note": "底部透明留边约6.2%，制作发布派生图时补足8%。"
+      },
+      "status": "candidate_pending_review",
+      "production_ready": false
+    },
+    {
+      "name": "rouli-v1",
+      "logical_name": "rouli",
+      "stage": 4,
+      "pages": [
+        87
+      ],
+      "source_quote": "柔利國在一目東為人一手一足反膝曲足居上",
+      "commentary_quote": "一脚；一手反卷曲也",
+      "review_note": "一手一足、反膝曲足据正文；具体折曲姿态为尝试性解释，需审看。服饰面容为艺术处理。",
+      "prompt": "Use case: illustration-story. Project asset for an illustrated Shanhaijing atlas.\nMake ONE complete isolated subject on a truly transparent background, generous 8% clear margins,\nno text, seal, labels, frame, ground rectangle or watermark.\nAncient Chinese hand-carved woodblock print: bold warm black-brown contours, flat warm ivory and\nochre areas, restrained cinnabar, sparing muted mineral-green, visibly cut curved lines and sparse\nstipple. Readable at 320px. Strong decorative archaic silhouette, deliberately non-photoreal,\nno 3D, no soft digital lighting, no realistic fur rendering.\nThe ornament is artistic treatment, not added anatomy.\n\nSubject: ONE adult person of Rouli country, exactly ONE ARM with ONE hand and exactly ONE LEG with ONE foot, no other arms, legs, hands or feet. Source says reverse knee and bent foot raised above; depict the ONE leg bent backward at knee, with the sole/foot pointing upward in a clear side view, as a tentative artistic interpretation, no injury. Natural small head and mature adult torso proportions, distinct dignified mature face, modest short closed ivory robe and ochre sash, no nipples, no blood, no crutches, no companion or scenery. The precise limb positioning, age and clothing are artistic treatment and the difficult phrase is subject to review.\n\nGenuinely transparent alpha outside the subject: NO glow, halo, brown backdrop, paper rectangle, cast shadow or vignette. Flat carved ink areas only. Make the whole subject occupy at most 70% of the canvas width and height, all extremities complete with empty margins. No nipples or areolas on any human-like torso. No added anatomy, weapons, regalia, scenery or magic effects unless explicitly requested above. Pose, unspecified costume and fine details are artistic interpretation. Dignified archaic presence, not cute cartoon. Single illustration, not a page of alternatives.",
+      "tool": "built-in image_gen",
+      "source": "C:\\Users\\48427\\.codex\\generated_images\\01a1c917-bba1-7aa0-b612-052ac39a9ed3\\exec-458b99cf-cd26-4c4b-bdc8-1d39bc990411.png",
+      "source_copy": "frontend/artwork-source/haiwai-bei/rouli-v1.png",
+      "source_pages": [
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/87"
+      ],
+      "sha256": "8116beda40076f934dd42997ed86f984f60f4ded791ed171033b29d675a4f411",
+      "file_inspection": {
+        "bytes": 914404,
+        "mode": "RGBA",
+        "dimensions": [
+          1312,
+          1199
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "visible_bbox_alpha_gt16": [
+          277,
+          139,
+          1174,
+          984
+        ],
+        "min_margin_fraction": 0.1052
+      },
+      "reference_images": [],
+      "status": "candidate_pending_review",
+      "production_ready": false
+    },
+    {
+      "name": "gonggong-snake-v1",
+      "logical_name": "gonggong-snake",
+      "stage": 6,
+      "pages": [
+        87,
+        88
+      ],
+      "source_quote": "臺四方隅有一蛇虎色首衝南方",
+      "review_note": "正文有虎色、首向南；本图仅单独画一条蛇，虎色作条纹处理；台角蛇的分配与朝南依靠文字、地图，不以画面朝向断定方位。",
+      "prompt": "Use case: illustration-story. Project asset for an illustrated Shanhaijing atlas.\nMake ONE complete isolated subject on a truly transparent background, generous 8% clear margins,\nno text, seal, labels, frame, ground rectangle or watermark.\nAncient Chinese hand-carved woodblock print: bold warm black-brown contours, flat warm ivory and\nochre areas, restrained cinnabar, sparing muted mineral-green, visibly cut curved lines and sparse\nstipple. Readable at 320px. Strong decorative archaic silhouette, deliberately non-photoreal,\nno 3D, no soft digital lighting, no realistic fur rendering.\nThe ornament is artistic treatment, not added anatomy.\n\nSubject: ONE ordinary limbless snake from Gonggong's terrace, body with tiger-like dark stripes on ochre, one snake head and one tapering tail, clearly continuous body. Source says snake tiger-colored, interpretation of stripes artistic. Coiled with head facing foreground as a symbolic way to indicate south, do not write compass letters; source says head faces south. No horns, limbs, human face, extra heads or snakes, tiger head, platform, animals, landscape, text or sun.\n\nGenuinely transparent alpha outside the subject: NO glow, halo, brown backdrop, paper rectangle, cast shadow or vignette. Flat carved ink areas only. Make the whole subject occupy at most 70% of the canvas width and height, all extremities complete with empty margins. No nipples or areolas on any human-like torso. No added anatomy, weapons, regalia, scenery or magic effects unless explicitly requested above. Pose, unspecified costume and fine details are artistic interpretation. Dignified archaic presence, not cute cartoon. Single illustration, not a page of alternatives.",
+      "tool": "built-in image_gen",
+      "source": "C:\\Users\\48427\\.codex\\generated_images\\01a1c917-bba1-7aa0-b612-052ac39a9ed3\\exec-02595d94-51c0-4d3d-ac0e-f45568578e15.png",
+      "source_copy": "frontend/artwork-source/haiwai-bei/gonggong-snake-v1.png",
+      "source_pages": [
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/87",
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/88"
+      ],
+      "sha256": "d48b312b2f7b6a808502deb1d0b7d630b296731e47d9447012bcc817dd513c9a",
+      "file_inspection": {
+        "bytes": 1169173,
+        "mode": "RGBA",
+        "dimensions": [
+          1316,
+          1195
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "visible_bbox_alpha_gt16": [
+          183,
+          177,
+          1098,
+          1112
+        ],
+        "min_margin_fraction": 0.0695
+      },
+      "reference_images": [],
+      "status": "candidate_pending_review",
+      "production_ready": false
+    },
+    {
+      "name": "shenmu-v1",
+      "logical_name": "shenmu",
+      "stage": 7,
+      "pages": [
+        88
+      ],
+      "source_quote": "深目國在其東為人舉一手一目在共工臺東",
+      "commentary_quote": "一作曰",
+      "review_note": "举一手据正文；‘一目’有‘一曰’异文及断句歧义，单眼仅为暂定候选，不能当成确定形貌；需与双眼深目方案比较。衣饰面容艺术处理。 影印校文有“一目”，旁注“一作曰”；不同断句有不同形象，不强作唯一结论。 按本底本一目暂选单眼代表图；一作曰的异文仍保留，眼数不作定论。",
+      "prompt": "Use case: illustration-story. Project asset for an illustrated Shanhaijing atlas.\nMake ONE complete isolated subject on a truly transparent background, generous 8% clear margins,\nno text, seal, labels, frame, ground rectangle or watermark.\nAncient Chinese hand-carved woodblock print: bold warm black-brown contours, flat warm ivory and\nochre areas, restrained cinnabar, sparing muted mineral-green, visibly cut curved lines and sparse\nstipple. Readable at 320px. Strong decorative archaic silhouette, deliberately non-photoreal,\nno 3D, no soft digital lighting, no realistic fur rendering.\nThe ornament is artistic treatment, not added anatomy.\n\nSubject: ONE adult person from Shenmu country, exactly ONE normal human eye on face and exactly TWO arms, one arm raised in an unmistakable gesture, the other relaxed at side. Present ONE eye centrally as tentative interpretation of 'one eye'; deep set appearance subdued, no second eye, no eye patch, no blindfold. Natural adult proportions with modest head, mature face deliberately different from Yimu: angular long face, broad nose, short low hair. Closed warm ivory ochre robe, red belt. Clothing, facial morphology and specific raised side artistic; one raised hand and one eye are in text, the name deep eyes is not an additional numerical claim. No weapons, extra limbs, nipples, scenery or companions.\n\nGenuinely transparent alpha outside the subject: NO glow, halo, brown backdrop, paper rectangle, cast shadow or vignette. Flat carved ink areas only. Make the whole subject occupy at most 70% of the canvas width and height, all extremities complete with empty margins. No nipples or areolas on any human-like torso. No added anatomy, weapons, regalia, scenery or magic effects unless explicitly requested above. Pose, unspecified costume and fine details are artistic interpretation. Dignified archaic presence, not cute cartoon. Single illustration, not a page of alternatives.",
+      "tool": "built-in image_gen",
+      "source": "C:\\Users\\48427\\.codex\\generated_images\\01a1c917-bba1-7aa0-b612-052ac39a9ed3\\exec-3bf0a67d-969b-47d5-8a87-aed67a03081e.png",
+      "source_copy": "frontend/artwork-source/haiwai-bei/shenmu-v1.png",
+      "source_pages": [
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/88"
+      ],
+      "sha256": "53c599fd2e91c0cbd68623af098fd2a7366c9bc6af24c20fa691dd3d6a9f8f7c",
+      "file_inspection": {
+        "bytes": 1058955,
+        "mode": "RGBA",
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "visible_bbox_alpha_gt16": [
+          259,
+          158,
+          848,
+          1208
+        ],
+        "min_margin_fraction": 0.0793
+      },
+      "reference_images": [],
+      "status": "candidate_pending_review",
+      "production_ready": false
+    },
+    {
+      "name": "shenmu-two-eyes-v1",
+      "logical_name": "shenmu-alternative",
+      "stage": 7,
+      "pages": [
+        88
+      ],
+      "source_quote": "深目國在其東為人舉一手一目在共工臺東",
+      "commentary_quote": "一作曰",
+      "review_note": "举一手据正文；双眼深目为采用‘一曰’异文时的尝试性形象，眼数和服饰均非确定正文形貌；与单眼方案并列待审。 影印校文有“一目”，旁注“一作曰”；不同断句有不同形象，不强作唯一结论。 不同异文的双眼形象不再单独保留图片，异文保留文字。",
+      "prompt": "Use case: illustration-story. Project asset for an illustrated Shanhaijing atlas.\nMake ONE complete isolated subject on a truly transparent background, generous 8% clear margins,\nno text, seal, labels, frame, ground rectangle or watermark.\nAncient Chinese hand-carved woodblock print: bold warm black-brown contours, flat warm ivory and\nochre areas, restrained cinnabar, sparing muted mineral-green, visibly cut curved lines and sparse\nstipple. Readable at 320px. Strong decorative archaic silhouette, deliberately non-photoreal,\nno 3D, no soft digital lighting, no realistic fur rendering.\nThe ornament is artistic treatment, not added anatomy.\n\nSubject: ONE adult of Shenmu country. Exactly TWO small natural human eyes set deeply under pronounced brow, subtle not monstrous; one raised hand on one of two arms, the other hand relaxed. Mature angular long face, broad nose, closely cropped dark hair, calm dignity. Adult normal head-to-body ratio, closed ivory and ochre long robe with modest green trim and cinnabar belt, complete two feet. Two deep-set eyes are a tentative interpretive alternative because the transmitted 'one eye' has 'one says' variant; do not assert source settles eye count. No eye in forehead, no headwear, weapons, extra limbs, companions, scenery or nipples.\n\nGenuinely transparent alpha outside the subject: NO glow, halo, brown backdrop, paper rectangle, cast shadow or vignette. Flat carved ink areas only. Make the whole subject occupy at most 70% of the canvas width and height, all extremities complete with empty margins. No nipples or areolas on any human-like torso. No added anatomy, weapons, regalia, scenery or magic effects unless explicitly requested above. Pose, unspecified costume and fine details are artistic interpretation. Dignified archaic presence, not cute cartoon. Single illustration, not a page of alternatives.",
+      "tool": "built-in image_gen",
+      "source": "C:\\Users\\48427\\.codex\\generated_images\\01a1c917-bba1-7aa0-b612-052ac39a9ed3\\exec-b1a2cc4b-276d-4206-933e-f8a6614525f8.png",
+      "source_copy": "frontend/artwork-source/haiwai-bei/shenmu-two-eyes-v1.png",
+      "source_pages": [
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/88"
+      ],
+      "sha256": "155ad8e1574cd5daf8e897bffe14e5d21d1cc0a54b2298e111345a76506d06d4",
+      "file_inspection": {
+        "bytes": 1329967,
+        "mode": "RGBA",
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "visible_bbox_alpha_gt16": [
+          270,
+          58,
+          843,
+          1257
+        ],
+        "min_margin_fraction": 0.0419
+      },
+      "reference_images": [],
+      "status": "superseded_file_removed",
+      "production_ready": false,
+      "removed_project_copy": true,
+      "removed_matching_source_copy": true
+    },
+    {
+      "name": "nieer-tigers-v1",
+      "logical_name": "nieer-tigers",
+      "stage": 8,
+      "pages": [
+        88
+      ],
+      "source_quote": "聶耳之國在無腸國東使兩文虎為人兩手聶其耳",
+      "commentary_quote": "言耳長行則以手攝持之也",
+      "review_note": "双手聂耳、使两文虎据正文；耳长据郭注；坐姿、衣饰、两虎排列为艺术处理；未画成行走。",
+      "prompt": "Use case: illustration-story. Project asset for an illustrated Shanhaijing atlas.\nMake ONE complete isolated subject on a truly transparent background, generous 8% clear margins,\nno text, seal, labels, frame, ground rectangle or watermark.\nAncient Chinese hand-carved woodblock print: bold warm black-brown contours, flat warm ivory and\nochre areas, restrained cinnabar, sparing muted mineral-green, visibly cut curved lines and sparse\nstipple. Readable at 320px. Strong decorative archaic silhouette, deliberately non-photoreal,\nno 3D, no soft digital lighting, no realistic fur rendering.\nThe ornament is artistic treatment, not added anatomy.\n\nSubject: ONE compact grouped illustration of the Nie'er country: ONE adult person with TWO long drooping human EARS, each ear held gently by the person's own hand, plus exactly TWO adult striped TIGERS sitting separately one on each side of the person. The person's TWO hands must visibly touch their own two ear lobes, two arms two legs, no extra limbs, no weapons. The two tigers are ordinary tiger heads, one head four legs one tail each; one tiger on the left and one on the right. Exactly ONE human and TWO tigers, no extra tiger, no tiger-headed humans. Natural proportionate adult head; ear length required, not oversized entire head. Closed modest ochre ivory robe. Dignified, no nipples, no cages, landscape or violence. Source states two patterned tigers and hands holding ears, Guo says ears long; arrangement, garments and appearance artistic.\n\nGenuinely transparent alpha outside the subject: NO glow, halo, brown backdrop, paper rectangle, cast shadow or vignette. Flat carved ink areas only. Make the whole subject occupy at most 70% of the canvas width and height, all extremities complete with empty margins. No nipples or areolas on any human-like torso. No added anatomy, weapons, regalia, scenery or magic effects unless explicitly requested above. Pose, unspecified costume and fine details are artistic interpretation. Dignified archaic presence, not cute cartoon. Single illustration, not a page of alternatives.",
+      "tool": "built-in image_gen",
+      "source": "C:\\Users\\48427\\.codex\\generated_images\\01a1c917-bba1-7aa0-b612-052ac39a9ed3\\exec-7d43fa88-d778-431c-8fa2-ccbf4d52e1d6.png",
+      "source_copy": "frontend/artwork-source/haiwai-bei/nieer-tigers-v1.png",
+      "source_pages": [
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/88"
+      ],
+      "sha256": "6081d7fd6470e0a700c416bc0f7c50a76a9d8d00a8562101b7697dd7ee769118",
+      "file_inspection": {
+        "bytes": 2762887,
+        "mode": "RGBA",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "alpha_extrema": [
+          0,
+          254
+        ],
+        "visible_bbox_alpha_gt16": [
+          30,
+          82,
+          1506,
+          958
+        ],
+        "min_margin_fraction": 0.0195
+      },
+      "reference_images": [],
+      "status": "candidate_pending_review",
+      "production_ready": false
+    },
+    {
+      "name": "gonggong-terrace-v1",
+      "logical_name": "gonggong-terrace",
+      "stage": 6,
+      "pages": [
+        87,
+        88
+      ],
+      "source_quote": "不敢北射畏共工之臺臺在其東臺四方隅有一蛇虎色首衝南方",
+      "review_note": "正文言共工台四方隅有虎色蛇；此图只作方台示意，蛇另图，台角蛇数量及方位保留文字待核。台的夯土材质、台阶和比例属艺术解释。",
+      "prompt": "Use case: illustration-story. Project asset for an illustrated Shanhaijing atlas.\nONE complete compact isolated mountain-and-water vignette on a genuinely transparent background,\ngenerous clear margins.\nAncient Chinese hand-carved woodblock print: bold warm black-brown contours, flat warm ivory and\nochre, restrained muted mineral-green, visibly cut curved lines and sparse stipple.\nArchaic decorative silhouette readable at 320px.\nNo photorealism, 3D, glow, digital gradients, text, labels, seals, compass arrows, frame or watermark.\n\nSubject: ONE compact square earthen terrace of Gonggong, low four-sided square earthen mound seen from elevated three-quarter view, four corners readable, plain tamped-earth warm ochre, carved contours, sparse detail. Text mentions a platform with four corners, no detailed architecture; scale, steps and earthen construction are interpretive. No snakes in this separate asset: the tiger-colored snake is illustrated separately, number and position to be researched. No people, buildings, temples, palaces, stairs, pillars, trees, flags, water, writing or rectangular paper background.\n\nGenuinely transparent alpha outside the subject: NO glow, halo, brown backdrop, paper rectangle, cast shadow or vignette. Flat carved ink areas only. Make the whole subject occupy at most 70% of the canvas width and height, all extremities complete with empty margins. No nipples or areolas on any human-like torso. No added anatomy, weapons, regalia, scenery or magic effects unless explicitly requested above. Pose, unspecified costume and fine details are artistic interpretation. Dignified archaic presence, not cute cartoon. Single illustration, not a page of alternatives.",
+      "tool": "built-in image_gen",
+      "source": "C:\\Users\\48427\\.codex\\generated_images\\01a1c917-bba1-7aa0-b612-052ac39a9ed3\\exec-6aee3673-7a91-4bcd-a2a5-5f3dc1f5ac24.png",
+      "source_copy": "frontend/artwork-source/haiwai-bei/gonggong-terrace-v1.png",
+      "source_pages": [
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/87",
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/88"
+      ],
+      "sha256": "06eb30c5a849be22981014e37fc6021e58d889f71f1ec7cacac1afa740cb6eda",
+      "file_inspection": {
+        "bytes": 1701447,
+        "mode": "RGBA",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "alpha_extrema": [
+          0,
+          254
+        ],
+        "visible_bbox_alpha_gt16": [
+          177,
+          300,
+          1363,
+          843
+        ],
+        "min_margin_fraction": 0.1126
+      },
+      "reference_images": [],
+      "status": "candidate_pending_review",
+      "production_ready": false
+    },
+    {
+      "name": "xiangliu-existing",
+      "logical_name": "xiangliu",
+      "stage": 5,
+      "source_pages": [
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/87"
+      ],
+      "source_quote": "相桞者九首人面蛇身而青",
+      "source_copy": "frontend/public/data/atlas/refined/xiangliu-human-faces-v1-full.webp",
+      "sha256": "053d848d5ffe4545ac5f8728185188f018cfbd072ff3f897c5b2746ef4bbf385",
+      "generated": false,
+      "reused_existing": true,
+      "status": "candidate_pending_review",
+      "production_ready": false,
+      "review_note": "沿用项目已批准九首人面青蛇身单图；具体脸形、发须及盘绕为艺术处理。"
+    },
+    {
+      "name": "bofu-country-v1",
+      "logical_name": "bofu-country",
+      "stage": 10,
+      "pages": [
+        89
+      ],
+      "source_quote": "愽父國在聶耳東其為人大右手操青蛇左手操黄蛇",
+      "commentary_quote": "",
+      "review_note": "人大、右青蛇左黄蛇据正文；衣饰脸形姿态及蛇形细节为艺术处理，左右按人物自身。博父与夸父异说不混同。",
+      "prompt": "Use case: illustration-story. Project asset for an illustrated Shanhaijing atlas.\nMake ONE complete isolated subject on a truly transparent background, generous 8% clear margins,\nno text, seal, labels, frame, ground rectangle or watermark.\nAncient Chinese hand-carved woodblock print: bold warm black-brown contours, flat warm ivory and\nochre areas, restrained cinnabar, sparing muted mineral-green, visibly cut curved lines and sparse\nstipple. Readable at 320px. Strong decorative archaic silhouette, deliberately non-photoreal,\nno 3D, no soft digital lighting, no realistic fur rendering.\nThe ornament is artistic treatment, not added anatomy.\n\nSubject: ONE imposing adult of Bofu country, a large stately figure with natural proportionate head, mature broad stern face different from Wuxian, short black hair, closed modest ochre robe with ivory carved lines and red belt. Anatomical RIGHT HAND, viewer left, holds ONE clearly BLUE-GREEN snake; anatomical LEFT HAND, viewer right, holds ONE clearly YELLOW-OCHRE snake. Exactly two separate ordinary snakes, each one head and one pointed tail, plainly distinguishable without tangling; exactly two arms and two legs. Strong archaic presence without giant head. No added snake, crown, weapon, mountain, tiger, nipples, exposed torso or companions. Source states large person and right green/left yellow snakes, exact facial features, attire and pose are artistic interpretation.\n\nGenuinely transparent alpha outside the subject: NO glow, halo, brown backdrop, paper rectangle, cast shadow or vignette. Flat carved ink areas only. Make the whole subject occupy at most 70% of the canvas width and height, all extremities complete with empty margins. No nipples or areolas on any human-like torso. No added anatomy, weapons, regalia, scenery or magic effects unless explicitly requested above. Pose, unspecified costume and fine details are artistic interpretation. Dignified archaic presence, not cute cartoon. Single illustration, not a page of alternatives.",
+      "tool": "built-in image_gen",
+      "source": "C:\\Users\\48427\\.codex\\generated_images\\01a1c917-bba1-7aa0-b612-052ac39a9ed3\\exec-80017914-6965-4de9-bc3d-8c2116bb0c36.png",
+      "source_copy": "frontend/artwork-source/haiwai-bei/bofu-country-v1.png",
+      "source_pages": [
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/89"
+      ],
+      "sha256": "c3dc730a7f31152ea4092d252e605793128bd7d02dc2a6fde754e9f7eb210776",
+      "file_inspection": {
+        "bytes": 1642944,
+        "mode": "RGBA",
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "min_margin_fraction": 0.0633
+      },
+      "reference_images": [],
+      "status": "candidate_pending_review",
+      "production_ready": false
+    },
+    {
+      "name": "juying-country-v1",
+      "logical_name": "juying-country",
+      "stage": 11,
+      "pages": [
+        89
+      ],
+      "source_quote": "拘纓之國在其東一手把纓",
+      "commentary_quote": "言其人常以一手持冠纓也或曰纓冝作廮",
+      "review_note": "一手把缨据正文；持冠缨取郭注，‘廮’为另一说不混画。衣饰发式、面容年龄属艺术解释。",
+      "prompt": "Use case: illustration-story. Project asset for an illustrated Shanhaijing atlas.\nMake ONE complete isolated subject on a truly transparent background, generous 8% clear margins,\nno text, seal, labels, frame, ground rectangle or watermark.\nAncient Chinese hand-carved woodblock print: bold warm black-brown contours, flat warm ivory and\nochre areas, restrained cinnabar, sparing muted mineral-green, visibly cut curved lines and sparse\nstipple. Readable at 320px. Strong decorative archaic silhouette, deliberately non-photoreal,\nno 3D, no soft digital lighting, no realistic fur rendering.\nThe ornament is artistic treatment, not added anatomy.\n\nSubject: ONE adult of Juying country. Two ordinary arms, ONE hand visibly holding ONE thin cloth chin-tie hanging from a simple low cloth cap, the other hand relaxed; cap tie interpretation follows Guo commentary, other interpretation of ying remains textual. Face mature and distinctive narrow rectangular face, high cheekbones, natural small head seven-head adult body. Closed ivory ochre robe with restrained green sash. No neck swelling, no objects other than cap tie, no extra arms, crowns, jewelry, weapons, scenery, nipples or companions. Exact costume, face and side of hand artistic.\n\nGenuinely transparent alpha outside the subject: NO glow, halo, brown backdrop, paper rectangle, cast shadow or vignette. Flat carved ink areas only. Make the whole subject occupy at most 70% of the canvas width and height, all extremities complete with empty margins. No nipples or areolas on any human-like torso. No added anatomy, weapons, regalia, scenery or magic effects unless explicitly requested above. Pose, unspecified costume and fine details are artistic interpretation. Dignified archaic presence, not cute cartoon. Single illustration, not a page of alternatives.",
+      "tool": "built-in image_gen",
+      "source": "C:\\Users\\48427\\.codex\\generated_images\\01a1c917-bba1-7aa0-b612-052ac39a9ed3\\exec-f721b738-483c-4e47-b320-fbe51ced3d2a.png",
+      "source_copy": "frontend/artwork-source/haiwai-bei/juying-country-v1.png",
+      "source_pages": [
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/89"
+      ],
+      "sha256": "6778a02748aa512e2e3556fe6cb22552b770891b05b55bba6643e45e1be89279",
+      "file_inspection": {
+        "bytes": 1895312,
+        "mode": "RGBA",
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "alpha_extrema": [
+          0,
+          254
+        ],
+        "min_margin_fraction": 0.0553
+      },
+      "reference_images": [],
+      "status": "candidate_pending_review",
+      "production_ready": false
+    },
+    {
+      "name": "qizhong-country-v1",
+      "logical_name": "qizhong-country",
+      "stage": 12,
+      "pages": [
+        89,
+        90
+      ],
+      "source_quote": "跂踵國在拘纓東其為人大兩足亦大一曰大踵",
+      "commentary_quote": "其人行脚跟不着地也",
+      "review_note": "人大、两足大据正文；脚跟不着地取郭注。足部比例、服饰、年龄面容与动态属艺术解释。",
+      "prompt": "Use case: illustration-story. Project asset for an illustrated Shanhaijing atlas.\nMake ONE complete isolated subject on a truly transparent background, generous 8% clear margins,\nno text, seal, labels, frame, ground rectangle or watermark.\nAncient Chinese hand-carved woodblock print: bold warm black-brown contours, flat warm ivory and\nochre areas, restrained cinnabar, sparing muted mineral-green, visibly cut curved lines and sparse\nstipple. Readable at 320px. Strong decorative archaic silhouette, deliberately non-photoreal,\nno 3D, no soft digital lighting, no realistic fur rendering.\nThe ornament is artistic treatment, not added anatomy.\n\nSubject: ONE adult inhabitant of Qizhong country, a large dignified person with TWO CLEARLY LARGE FEET and both heels lifted while standing or stepping on toes, from Guo's commentary. Exactly two hands, two legs and two large feet, both feet fully visible and not covered by long robe; natural normal-sized adult head (do not enlarge head), balanced strong body. Distinctive mature round face, short straight dark hair, simple closed ochre knee-length tunic and ivory trousers, cinnabar belt. Size of feet and head-to-body size relational and artistic, text says person and two feet large; toe stance commentary. No wings, weapons, birds, extra limbs, props, buildings, scenery or nipples.\n\nGenuinely transparent alpha outside the subject: NO glow, halo, brown backdrop, paper rectangle, cast shadow or vignette. Flat carved ink areas only. Make the whole subject occupy at most 70% of the canvas width and height, all extremities complete with empty margins. No nipples or areolas on any human-like torso. No added anatomy, weapons, regalia, scenery or magic effects unless explicitly requested above. Pose, unspecified costume and fine details are artistic interpretation. Dignified archaic presence, not cute cartoon. Single illustration, not a page of alternatives.",
+      "tool": "built-in image_gen",
+      "source": "C:\\Users\\48427\\.codex\\generated_images\\01a1c917-bba1-7aa0-b612-052ac39a9ed3\\exec-098e8968-05b5-40c4-9884-7c5a074b7d16.png",
+      "source_copy": "frontend/artwork-source/haiwai-bei/qizhong-country-v1.png",
+      "source_pages": [
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/89",
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/90"
+      ],
+      "sha256": "02b907092cea9fd7435983c20e09821cd21b48df37ea1289af43fdfbf70663ad",
+      "file_inspection": {
+        "bytes": 1061185,
+        "mode": "RGBA",
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "min_margin_fraction": 0.1105
+      },
+      "reference_images": [],
+      "status": "superseded_file_removed",
+      "production_ready": false,
+      "removed_project_copy": true,
+      "removed_matching_source_copy": true
+    },
+    {
+      "name": "ousi-woman-v1",
+      "logical_name": "ousi-woman",
+      "stage": 13,
+      "pages": [
+        90
+      ],
+      "source_quote": "歐絲之野在大踵東一女子跪據樹歐絲",
+      "commentary_quote": "言噉桑而吐絲；盖蚕𩔗也",
+      "review_note": "女子跪据树呕丝据正文，郭注释食桑吐丝、蚕类；人物服饰、树形丝形为艺术演绎，非实际生物鉴定。 丝纹、树叶与果实为符号性设计，不作正文记述。",
+      "prompt": "Use case: illustration-story. Project asset for an illustrated Shanhaijing atlas.\nMake ONE complete isolated subject on a truly transparent background, generous 8% clear margins,\nno text, seal, labels, frame, ground rectangle or watermark.\nAncient Chinese hand-carved woodblock print: bold warm black-brown contours, flat warm ivory and\nochre areas, restrained cinnabar, sparing muted mineral-green, visibly cut curved lines and sparse\nstipple. Readable at 320px. Strong decorative archaic silhouette, deliberately non-photoreal,\nno 3D, no soft digital lighting, no realistic fur rendering.\nThe ornament is artistic treatment, not added anatomy.\n\nSubject: A serene mythological illustration of ONE adult woman kneeling upright beside ONE tree, one hand rests on the trunk; a delicate continuous ivory silk thread is drawn as a decorative curl in front of her face, symbolizing the ancient legend. Closed traditional robe, dignified natural adult proportions, simple low braid, two arms and legs. The silk curl and tree form are artistic symbols. Gentle calm expression. No violence, injuries, blood, medical imagery, other people, insects, or text. Transparent background.\n\nGenuinely transparent alpha outside the subject: NO glow, halo, brown backdrop, paper rectangle, cast shadow or vignette. Flat carved ink areas only. Make the whole subject occupy at most 70% of the canvas width and height, all extremities complete with empty margins. No nipples or areolas on any human-like torso. No added anatomy, weapons, regalia, scenery or magic effects unless explicitly requested above. Pose, unspecified costume and fine details are artistic interpretation. Dignified archaic presence, not cute cartoon. Single illustration, not a page of alternatives.",
+      "tool": "built-in image_gen",
+      "source": "C:\\Users\\48427\\.codex\\generated_images\\01a1c917-bba1-7aa0-b612-052ac39a9ed3\\exec-ad899135-e9d1-4a53-8b82-d526c814fd19.png",
+      "source_copy": "frontend/artwork-source/haiwai-bei/ousi-woman-v1.png",
+      "source_pages": [
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/90"
+      ],
+      "sha256": "4b5498972d43ab3ac8cc86596ddf53f12e2e863abea404858aa6200b32b7a339",
+      "file_inspection": {
+        "bytes": 1502016,
+        "mode": "RGBA",
+        "dimensions": [
+          1312,
+          1199
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "min_margin_fraction": 0.0692
+      },
+      "reference_images": [],
+      "status": "candidate_pending_review",
+      "production_ready": false
+    },
+    {
+      "name": "denglin-two-trees-v1",
+      "logical_name": "denglin",
+      "stage": 9,
+      "pages": [
+        88,
+        89
+      ],
+      "source_quote": "弃其杖化為鄧林……鄧林在其東二樹木",
+      "commentary_quote": "",
+      "review_note": "杖化邓林和二树木据正文；树种、树形、颜色构图为象征解释，不作物种或地理复原。",
+      "prompt": "Use case: illustration-story. Project asset for an illustrated Shanhaijing atlas.\nMake ONE complete isolated subject on a truly transparent background, generous 8% clear margins,\nno text, seal, labels, frame, ground rectangle or watermark.\nAncient Chinese hand-carved woodblock print: bold warm black-brown contours, flat warm ivory and\nochre areas, restrained cinnabar, sparing muted mineral-green, visibly cut curved lines and sparse\nstipple. Readable at 320px. Strong decorative archaic silhouette, deliberately non-photoreal,\nno 3D, no soft digital lighting, no realistic fur rendering.\nThe ornament is artistic treatment, not added anatomy.\n\nSubject: ONE compact isolated symbolic vignette of Denglin, exactly TWO distinct complete trees rising side by side with separate trunks and crowns, no fusion. Gnarly ochre carved trunks with restrained muted-green leaves, no fruit, flowers, animals, people, poles, sun, water, mountain or ground rectangle. These two trees illustrate text's 'two trees' and grove associated with Kuafu's staff; exact species, individual shapes and scale are artistic interpretation. No extra separate third tree.\n\nGenuinely transparent alpha outside the subject: NO glow, halo, brown backdrop, paper rectangle, cast shadow or vignette. Flat carved ink areas only. Make the whole subject occupy at most 70% of the canvas width and height, all extremities complete with empty margins. No nipples or areolas on any human-like torso. No added anatomy, weapons, regalia, scenery or magic effects unless explicitly requested above. Pose, unspecified costume and fine details are artistic interpretation. Dignified archaic presence, not cute cartoon. Single illustration, not a page of alternatives.",
+      "tool": "built-in image_gen",
+      "source": "C:\\Users\\48427\\.codex\\generated_images\\01a1c917-bba1-7aa0-b612-052ac39a9ed3\\exec-9771ce95-8769-4231-ac28-c9449209a9e8.png",
+      "source_copy": "frontend/artwork-source/haiwai-bei/denglin-two-trees-v1.png",
+      "source_pages": [
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/88",
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/89"
+      ],
+      "sha256": "255c8880f3613ff8dd88d9e25fc2d737b4a8da7ff823ab9718b72aab807873d3",
+      "file_inspection": {
+        "bytes": 1987105,
+        "mode": "RGBA",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "alpha_extrema": [
+          0,
+          254
+        ],
+        "min_margin_fraction": 0.1217
+      },
+      "reference_images": [],
+      "status": "candidate_pending_review",
+      "production_ready": false
+    },
+    {
+      "name": "jishi-mountain-v1",
+      "logical_name": "jishi-mountain",
+      "stage": 10,
+      "pages": [
+        89
+      ],
+      "source_quote": "禹所積石之山在其東河水所入",
+      "commentary_quote": "河出崑崙而潜行地下……南出於此山",
+      "review_note": "禹所积石之山、河水所入据正文；山形、水道、色彩为示意，不作为现代地貌或郭注河流路线的复原。",
+      "prompt": "Use case: illustration-story. Project asset for an illustrated Shanhaijing atlas.\nONE complete compact isolated mountain-and-water vignette on a genuinely transparent background,\ngenerous clear margins.\nAncient Chinese hand-carved woodblock print: bold warm black-brown contours, flat warm ivory and\nochre, restrained muted mineral-green, visibly cut curved lines and sparse stipple.\nArchaic decorative silhouette readable at 320px.\nNo photorealism, 3D, glow, digital gradients, text, labels, seals, compass arrows, frame or watermark.\n\nSubject: ONE compact isolated rocky mountain vignette representing Jishi mountain with ONE simple river entering at its foot and disappearing into a dark opening in the mountain, based on text 'river enters'. Small natural rugged ochre rock forms, muted blue-green water with carved curves, warm ivory highlights. No humans, animals, buildings, bridges, stairs, trees, signs, writing, sun or rectangular ground. Exact mountain form, cave mouth and water course artistic only, not an identification with real geography. Complete landscape silhouette with transparent margin.\n\nGenuinely transparent alpha outside the subject: NO glow, halo, brown backdrop, paper rectangle, cast shadow or vignette. Flat carved ink areas only. Make the whole subject occupy at most 70% of the canvas width and height, all extremities complete with empty margins. No nipples or areolas on any human-like torso. No added anatomy, weapons, regalia, scenery or magic effects unless explicitly requested above. Pose, unspecified costume and fine details are artistic interpretation. Dignified archaic presence, not cute cartoon. Single illustration, not a page of alternatives.",
+      "tool": "built-in image_gen",
+      "source": "C:\\Users\\48427\\.codex\\generated_images\\01a1c917-bba1-7aa0-b612-052ac39a9ed3\\exec-eabc2c33-0924-4d41-bd57-fa063da3ce5e.png",
+      "source_copy": "frontend/artwork-source/haiwai-bei/jishi-mountain-v1.png",
+      "source_pages": [
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/89"
+      ],
+      "sha256": "cc2b9d8b2900c88750e5a001670c439db496e894833fc25c52f27da89fda9c8c",
+      "file_inspection": {
+        "bytes": 2202053,
+        "mode": "RGBA",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "alpha_extrema": [
+          0,
+          254
+        ],
+        "min_margin_fraction": 0.0931
+      },
+      "reference_images": [],
+      "status": "candidate_pending_review",
+      "production_ready": false
+    },
+    {
+      "name": "qizhong-country-v2",
+      "logical_name": "qizhong-country",
+      "stage": 12,
+      "pages": [
+        89,
+        90
+      ],
+      "source_quote": "跂踵國在拘纓東其為人大兩足亦大一曰大踵",
+      "commentary_quote": "其人行脚跟不着地也",
+      "review_note": "人大、两足大据正文；脚跟不着地取郭注。足部比例、服饰、年龄面容与动态属艺术解释。 修订版脚跟是否离地仍不够明确，待人工复核或重绘。",
+      "prompt": "Edit this exact woodcut character only to clarify the FOOT POSE. Keep the same adult, face, one pair of big feet, clothing, colors and style. Turn the feet into a clear three-quarter SIDE VIEW: BOTH LARGE HEELS visibly elevated high and the toes point down, as though walking on tiptoe. Show two separate normal feet, each five toes, with an obvious diagonal line from raised heel to lower toe. Do not add a platform or shadow; transparent background. Maintain full body and normal head size.",
+      "tool": "built-in image_gen",
+      "source": "C:\\Users\\48427\\.codex\\generated_images\\01a1c917-bba1-7aa0-b612-052ac39a9ed3\\exec-56a3bcf6-a592-4667-bb9a-07f97840dca5.png",
+      "source_copy": "frontend/artwork-source/haiwai-bei/qizhong-country-v2.png",
+      "source_pages": [
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/89",
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/90"
+      ],
+      "sha256": "bbf24ad4ef96d28b841368ecc903de38b798a9002c9b0d62a83ca4fc54ffffb7",
+      "file_inspection": {
+        "bytes": 993957,
+        "mode": "RGBA",
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "min_margin_fraction": 0.1098
+      },
+      "reference_images": [
+        "frontend/artwork-source/haiwai-bei/qizhong-country-v1.png"
+      ],
+      "status": "superseded_file_removed",
+      "production_ready": false,
+      "removed_project_copy": true,
+      "removed_matching_source_copy": true
+    },
+    {
+      "name": "kuafu-existing",
+      "logical_name": "kuafu",
+      "stage": 9,
+      "source_copy": "frontend/public/data/atlas/optimized/myth-icons/stories/ch03-kuafu.webp",
+      "source_pages": [
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/88"
+      ],
+      "source_quote": "夸父與日逐走入日……弃其杖化為鄧林",
+      "sha256": "8f4aebc24c14c7f20db328082cdb99709732818f5fc4540858599fba3528a514",
+      "generated": false,
+      "reused_existing": true,
+      "status": "candidate_pending_review",
+      "production_ready": false,
+      "review_note": "复用项目既有夸父逐日图；河流、杖和日轮为叙事表现，画中体貌与装束属艺术处理。"
+    },
+    {
+      "name": "sansang-existing",
+      "logical_name": "sansang",
+      "stage": 13,
+      "source_copy": "frontend/public/data/atlas/myth-icons/beishan/tree-sansang-huan-v1.webp",
+      "source_pages": [
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/90"
+      ],
+      "source_quote": "三桑無枝在歐絲東其木長百仭無枝",
+      "sha256": "7ececf87283ad2ad5e19dcc7187df9fff4a5efc9496d381fea992e29391f8413",
+      "generated": false,
+      "reused_existing": true,
+      "status": "candidate_pending_review",
+      "production_ready": false,
+      "review_note": "复用洹山三桑的单株无枝树图作为外形示意；不同篇目地点不等同，不断言树株数或地理身份，树根树皮属艺术解释。"
+    },
+    {
+      "name": "taotu-v1",
+      "logical_name": "taotu",
+      "stage": 15,
+      "pages": [
+        91
+      ],
+      "source_quote": "北海内有獸其狀如馬名曰騊駼",
+      "commentary_quote": "陶塗兩音見爾雅",
+      "review_note": "状如马据正文；色彩、体态及细节属艺术解释，不推断为现代物种。",
+      "prompt": "Use case: illustration-story. Project asset for an illustrated Shanhaijing atlas.\nMake ONE complete isolated subject on a truly transparent background, generous 8% clear margins,\nno text, seal, labels, frame, ground rectangle or watermark.\nAncient Chinese hand-carved woodblock print: bold warm black-brown contours, flat warm ivory and\nochre areas, restrained cinnabar, sparing muted mineral-green, visibly cut curved lines and sparse\nstipple. Readable at 320px. Strong decorative archaic silhouette, deliberately non-photoreal,\nno 3D, no soft digital lighting, no realistic fur rendering.\nThe ornament is artistic treatment, not added anatomy.\n\nSubject: ONE dignified adult horse-like beast Taotu, exactly one head, four legs, one tail, body proportions natural and strong, moderate small head, clean complete silhouette. Warm dark ochre body with restrained ivory carved highlights, short dark mane; precise color and details are artistic choice, source states only horse-like. No stripes, horns, wings, armor, rider, saddle, text or scenery.\n\nGenuinely transparent alpha outside the subject: NO glow, halo, brown backdrop, paper rectangle, cast shadow or vignette. Flat carved ink areas only. Make the whole subject occupy at most 70% of the canvas width and height, all extremities complete with empty margins. No nipples or areolas on any human-like torso. No added anatomy, weapons, regalia, scenery or magic effects unless explicitly requested above. Pose, unspecified costume and fine details are artistic interpretation. Dignified archaic presence, not cute cartoon. Single illustration, not a page of alternatives.",
+      "tool": "built-in image_gen",
+      "source": "C:\\Users\\48427\\.codex\\generated_images\\01a1c917-bba1-7aa0-b612-052ac39a9ed3\\exec-145b900d-7f95-44de-8fba-433e5ef96db8.png",
+      "source_copy": "frontend/artwork-source/haiwai-bei/taotu-v1.png",
+      "source_pages": [
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/91"
+      ],
+      "sha256": "ba0e8001972549ffb54c6696843b26ef94062cbee0505b19b8a35b93867fe919",
+      "file_inspection": {
+        "bytes": 1380700,
+        "mode": "RGBA",
+        "dimensions": [
+          1312,
+          1199
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "visible_bbox_alpha_gt16": [
+          132,
+          78,
+          1181,
+          1103
+        ],
+        "min_margin_fraction": 0.0651
+      },
+      "reference_images": [],
+      "status": "candidate_pending_review",
+      "production_ready": false
+    },
+    {
+      "name": "bo-haiwai-bei-v1",
+      "logical_name": "bo-haiwai-bei",
+      "stage": 15,
+      "pages": [
+        91
+      ],
+      "source_quote": "其名曰駮狀如白馬鋸牙食虎豹",
+      "commentary_quote": "周書曰義渠兹白兹白若白馬鋸牙食虎豹",
+      "review_note": "白马形、锯牙据正文；牙形及姿态为艺术解释，不把其他篇目的独角等特征混入。",
+      "prompt": "Use case: illustration-story. Project asset for an illustrated Shanhaijing atlas.\nMake ONE complete isolated subject on a truly transparent background, generous 8% clear margins,\nno text, seal, labels, frame, ground rectangle or watermark.\nAncient Chinese hand-carved woodblock print: bold warm black-brown contours, flat warm ivory and\nochre areas, restrained cinnabar, sparing muted mineral-green, visibly cut curved lines and sparse\nstipple. Readable at 320px. Strong decorative archaic silhouette, deliberately non-photoreal,\nno 3D, no soft digital lighting, no realistic fur rendering.\nThe ornament is artistic treatment, not added anatomy.\n\nSubject: ONE formidable adult Bo beast shaped like a WHITE HORSE, exactly one head four legs one tail, naturally proportioned small horse head, mouth slightly open to clearly reveal small saw-like serrated TEETH in the mouth. Teeth integral to horse jaw, not tusks. Ivory-white horse coat with warm dark woodcut outlines, restrained ochre details. Majestic yet anatomically clear. Text specifies white horse-like and saw teeth; no horns, no wings, no claws, no tiger or leopard or violent scene, no red blood, no saddle or rider or background.\n\nGenuinely transparent alpha outside the subject: NO glow, halo, brown backdrop, paper rectangle, cast shadow or vignette. Flat carved ink areas only. Make the whole subject occupy at most 70% of the canvas width and height, all extremities complete with empty margins. No nipples or areolas on any human-like torso. No added anatomy, weapons, regalia, scenery or magic effects unless explicitly requested above. Pose, unspecified costume and fine details are artistic interpretation. Dignified archaic presence, not cute cartoon. Single illustration, not a page of alternatives.",
+      "tool": "built-in image_gen",
+      "source": "C:\\Users\\48427\\.codex\\generated_images\\01a1c917-bba1-7aa0-b612-052ac39a9ed3\\exec-ccabc7e1-511c-4c7e-982b-892af2a6c281.png",
+      "source_copy": "frontend/artwork-source/haiwai-bei/bo-haiwai-bei-v1.png",
+      "source_pages": [
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/91"
+      ],
+      "sha256": "239b64088b86fab2865ea3c0b6bc982af81ebcc389eba5af3a14bbf208e5c886",
+      "file_inspection": {
+        "bytes": 1323313,
+        "mode": "RGBA",
+        "dimensions": [
+          1312,
+          1199
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "visible_bbox_alpha_gt16": [
+          95,
+          101,
+          1154,
+          1064
+        ],
+        "min_margin_fraction": 0.0724
+      },
+      "reference_images": [],
+      "status": "candidate_pending_review",
+      "production_ready": false
+    },
+    {
+      "name": "qiongqiong-v1",
+      "logical_name": "qiongqiong",
+      "stage": 16,
+      "pages": [
+        91
+      ],
+      "source_quote": "有素獸焉狀如馬名曰蛩蛩",
+      "commentary_quote": "即蛩蛩鉅虚也",
+      "review_note": "素兽、马形据正文；面貌姿态及确切色泽属艺术处理，不引入其他篇章未记器官。",
+      "prompt": "Use case: illustration-story. Project asset for an illustrated Shanhaijing atlas.\nMake ONE complete isolated subject on a truly transparent background, generous 8% clear margins,\nno text, seal, labels, frame, ground rectangle or watermark.\nAncient Chinese hand-carved woodblock print: bold warm black-brown contours, flat warm ivory and\nochre areas, restrained cinnabar, sparing muted mineral-green, visibly cut curved lines and sparse\nstipple. Readable at 320px. Strong decorative archaic silhouette, deliberately non-photoreal,\nno 3D, no soft digital lighting, no realistic fur rendering.\nThe ornament is artistic treatment, not added anatomy.\n\nSubject: ONE adult Qiongqiong, plain pale ivory horse-like animal with exactly one head four legs and one tail, natural proportions and restrained short plain mane, head moderate size. Sturdy compact stocky workhorse body distinct from ornate Bo, calm alert stance, monochrome pale ivory with dark brown woodcut line and sparse ochre shading. Source says pale beast like a horse; other details artistic. No horns, wings, sharp teeth, ribbons, ornamental clouds, saddle, rider, animals or background.\n\nGenuinely transparent alpha outside the subject: NO glow, halo, brown backdrop, paper rectangle, cast shadow or vignette. Flat carved ink areas only. Make the whole subject occupy at most 70% of the canvas width and height, all extremities complete with empty margins. No nipples or areolas on any human-like torso. No added anatomy, weapons, regalia, scenery or magic effects unless explicitly requested above. Pose, unspecified costume and fine details are artistic interpretation. Dignified archaic presence, not cute cartoon. Single illustration, not a page of alternatives.",
+      "tool": "built-in image_gen",
+      "source": "C:\\Users\\48427\\.codex\\generated_images\\01a1c917-bba1-7aa0-b612-052ac39a9ed3\\exec-6404cb80-a836-409f-b7d7-50153fb52b37.png",
+      "source_copy": "frontend/artwork-source/haiwai-bei/qiongqiong-v1.png",
+      "source_pages": [
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/91"
+      ],
+      "sha256": "4fc492e824e09933bd95389cb961f9e2aabbf836ed809c1a4957d1c25dbe4de5",
+      "file_inspection": {
+        "bytes": 1112344,
+        "mode": "RGBA",
+        "dimensions": [
+          1312,
+          1199
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "visible_bbox_alpha_gt16": [
+          176,
+          135,
+          1134,
+          1089
+        ],
+        "min_margin_fraction": 0.0917
+      },
+      "reference_images": [],
+      "status": "candidate_pending_review",
+      "production_ready": false
+    },
+    {
+      "name": "luoluo-v1",
+      "logical_name": "luoluo",
+      "stage": 16,
+      "pages": [
+        91
+      ],
+      "source_quote": "有青獸焉狀如虎名曰羅羅",
+      "commentary_quote": "",
+      "review_note": "青兽、虎形据正文；青色具体色阶、纹理姿态为艺术解释，不认定现代物种。",
+      "prompt": "Use case: illustration-story. Project asset for an illustrated Shanhaijing atlas.\nMake ONE complete isolated subject on a truly transparent background, generous 8% clear margins,\nno text, seal, labels, frame, ground rectangle or watermark.\nAncient Chinese hand-carved woodblock print: bold warm black-brown contours, flat warm ivory and\nochre areas, restrained cinnabar, sparing muted mineral-green, visibly cut curved lines and sparse\nstipple. Readable at 320px. Strong decorative archaic silhouette, deliberately non-photoreal,\nno 3D, no soft digital lighting, no realistic fur rendering.\nThe ornament is artistic treatment, not added anatomy.\n\nSubject: ONE adult Luoluo, imposing tiger-like animal whose main body is muted mineral BLUE-GREEN. Exactly one tiger head, four legs and one tail, natural proportionate adult tiger head and body, powerful dignified stance. Sparse dark carved tiger stripes and ivory cuts preserve clear blue-green color. Source says blue-green beast shaped like tiger; stripe pattern and stance artistic. No wings, horns, extra limbs, fire, people, prey, blood, scenery or writing.\n\nGenuinely transparent alpha outside the subject: NO glow, halo, brown backdrop, paper rectangle, cast shadow or vignette. Flat carved ink areas only. Make the whole subject occupy at most 70% of the canvas width and height, all extremities complete with empty margins. No nipples or areolas on any human-like torso. No added anatomy, weapons, regalia, scenery or magic effects unless explicitly requested above. Pose, unspecified costume and fine details are artistic interpretation. Dignified archaic presence, not cute cartoon. Single illustration, not a page of alternatives.",
+      "tool": "built-in image_gen",
+      "source": "C:\\Users\\48427\\.codex\\generated_images\\01a1c917-bba1-7aa0-b612-052ac39a9ed3\\exec-43959f43-0e02-48d6-9a2d-db9d9a13d03b.png",
+      "source_copy": "frontend/artwork-source/haiwai-bei/luoluo-v1.png",
+      "source_pages": [
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/91"
+      ],
+      "sha256": "ac2066cf14843f88942788553232d304221445dcb52db61049c472325d38ef7e",
+      "file_inspection": {
+        "bytes": 2082908,
+        "mode": "RGBA",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "alpha_extrema": [
+          0,
+          254
+        ],
+        "visible_bbox_alpha_gt16": [
+          154,
+          138,
+          1393,
+          890
+        ],
+        "min_margin_fraction": 0.0931
+      },
+      "reference_images": [],
+      "status": "candidate_pending_review",
+      "production_ready": false
+    },
+    {
+      "name": "yuqiang-v1",
+      "logical_name": "yuqiang",
+      "stage": 17,
+      "pages": [
+        91
+      ],
+      "source_quote": "北方禺彊人面鳥身珥兩青蛇踐兩青蛇",
+      "commentary_quote": "字玄水神也……一曰禺京一本云北方禺彊黒身手足乘兩龍",
+      "review_note": "人面鸟身、耳饰两青蛇、脚踏两青蛇据正文；注中黑身手足乘两龙为异本，不混画。羽色、蛇形、脸容及姿态艺术处理；须逐条核对四蛇。",
+      "prompt": "Use case: illustration-story. Project asset for an illustrated Shanhaijing atlas.\nMake ONE complete isolated subject on a truly transparent background, generous 8% clear margins,\nno text, seal, labels, frame, ground rectangle or watermark.\nAncient Chinese hand-carved woodblock print: bold warm black-brown contours, flat warm ivory and\nochre areas, restrained cinnabar, sparing muted mineral-green, visibly cut curved lines and sparse\nstipple. Readable at 320px. Strong decorative archaic silhouette, deliberately non-photoreal,\nno 3D, no soft digital lighting, no realistic fur rendering.\nThe ornament is artistic treatment, not added anatomy.\n\nSubject: ONE majestic northern deity Yuqiang in the Haiwai Beijing primary version: ONE sober dignified human FACE integrated into ONE feathered BIRD BODY, exactly TWO bird wings and TWO bird feet, no human torso, no arms. Natural moderate head size, adult strong powerful presence, no crown. Exactly FOUR separate small BLUE-GREEN snakes: TWO snakes each attached beside one ear as ear ornaments, each has one visible head and one visible tail; and TWO separate snakes under the feet, ONE complete snake beneath EACH bird foot, each one head and one tail, no shared bodies. Earsnakes do not touch footsnakes, all four readable and countable. Muted ivory ochre bird feathers with restrained cinnabar and green, no nipples. No dragons, no extra serpents, no extra wings, human hands, weapons, scenery, mountains, sun or text. The other version with black body and two dragons must not be combined. Whole subject within transparent margins.\n\nGenuinely transparent alpha outside the subject: NO glow, halo, brown backdrop, paper rectangle, cast shadow or vignette. Flat carved ink areas only. Make the whole subject occupy at most 70% of the canvas width and height, all extremities complete with empty margins. No nipples or areolas on any human-like torso. No added anatomy, weapons, regalia, scenery or magic effects unless explicitly requested above. Pose, unspecified costume and fine details are artistic interpretation. Dignified archaic presence, not cute cartoon. Single illustration, not a page of alternatives.",
+      "tool": "built-in image_gen",
+      "source": "C:\\Users\\48427\\.codex\\generated_images\\01a1c917-bba1-7aa0-b612-052ac39a9ed3\\exec-de0ace7c-7f6d-46c7-abf5-d8473ab1c29c.png",
+      "source_copy": "frontend/artwork-source/haiwai-bei/yuqiang-v1.png",
+      "source_pages": [
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/91"
+      ],
+      "sha256": "aec5604ea6e74d0afdf873866e673037e032dd43da910537f6f1676020afb21c",
+      "file_inspection": {
+        "bytes": 1659337,
+        "mode": "RGBA",
+        "dimensions": [
+          1272,
+          1236
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "visible_bbox_alpha_gt16": [
+          76,
+          163,
+          1190,
+          1104
+        ],
+        "min_margin_fraction": 0.0597
+      },
+      "reference_images": [],
+      "status": "candidate_pending_review",
+      "production_ready": false
+    },
+    {
+      "name": "fanlin-v1",
+      "logical_name": "fanlin",
+      "stage": 14,
+      "pages": [
+        90
+      ],
+      "source_quote": "范林方三百里在三桑東洲環其下",
+      "commentary_quote": "洲水中可居者環繞也",
+      "review_note": "方三百里、洲环其下据正文；林木数目树种、水道与尺度为艺术示意，不认作现代地理。",
+      "prompt": "Use case: illustration-story. Project asset for an illustrated Shanhaijing atlas.\nONE complete compact isolated mountain-and-water vignette on a genuinely transparent background,\ngenerous clear margins.\nAncient Chinese hand-carved woodblock print: bold warm black-brown contours, flat warm ivory and\nochre, restrained muted mineral-green, visibly cut curved lines and sparse stipple.\nArchaic decorative silhouette readable at 320px.\nNo photorealism, 3D, glow, digital gradients, text, labels, seals, compass arrows, frame or watermark.\n\nSubject: ONE compact symbolic Fanlin forest vignette, roughly SQUARE forested tract with a continuous ring of water and small islet-like shore shapes at its base; elevated three-quarter view, clear natural irregular silhouette on transparent background. Several simple tree canopies with restrained muted green, warm ochre land, blue-green carved water. Text says square extent and surrounding islets; exact tree species, number, water topology and scale artistic interpretation, not literal cartography. No people, animals, buildings, bridges, text, arrows, border, frame, paper or rectangle backdrop.\n\nGenuinely transparent alpha outside the subject: NO glow, halo, brown backdrop, paper rectangle, cast shadow or vignette. Flat carved ink areas only. Make the whole subject occupy at most 70% of the canvas width and height, all extremities complete with empty margins. No nipples or areolas on any human-like torso. No added anatomy, weapons, regalia, scenery or magic effects unless explicitly requested above. Pose, unspecified costume and fine details are artistic interpretation. Dignified archaic presence, not cute cartoon. Single illustration, not a page of alternatives.",
+      "tool": "built-in image_gen",
+      "source": "C:\\Users\\48427\\.codex\\generated_images\\01a1c917-bba1-7aa0-b612-052ac39a9ed3\\exec-98160179-8549-466f-813a-60567873faab.png",
+      "source_copy": "frontend/artwork-source/haiwai-bei/fanlin-v1.png",
+      "source_pages": [
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/90"
+      ],
+      "sha256": "e5beef96e043cc33faf4610d28758cce67e550784114213fe2a420e91b22c3b6",
+      "file_inspection": {
+        "bytes": 2438201,
+        "mode": "RGBA",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "alpha_extrema": [
+          0,
+          254
+        ],
+        "visible_bbox_alpha_gt16": [
+          188,
+          138,
+          1327,
+          906
+        ],
+        "min_margin_fraction": 0.1152
+      },
+      "reference_images": [],
+      "status": "candidate_pending_review",
+      "production_ready": false
+    },
+    {
+      "name": "wuyu-mountain-v1",
+      "logical_name": "wuyu-mountain",
+      "stage": 14,
+      "pages": [
+        90
+      ],
+      "source_quote": "務隅之山帝顓頊𦵏于陽九嬪𦵏于隂",
+      "commentary_quote": "",
+      "review_note": "山名及阴阳埋葬位置据正文；山形与比例纯示意；不绘陵墓建筑或推断地理方位。",
+      "prompt": "Use case: illustration-story. Project asset for an illustrated Shanhaijing atlas.\nONE complete compact isolated mountain-and-water vignette on a genuinely transparent background,\ngenerous clear margins.\nAncient Chinese hand-carved woodblock print: bold warm black-brown contours, flat warm ivory and\nochre, restrained muted mineral-green, visibly cut curved lines and sparse stipple.\nArchaic decorative silhouette readable at 320px.\nNo photorealism, 3D, glow, digital gradients, text, labels, seals, compass arrows, frame or watermark.\n\nSubject: ONE compact solitary Wuyu mountain, a restrained dignified rocky mountain mass with one peak and low shoulders, warm ivory and ochre carved cliff planes and sparse muted green. The source only names a mountain and burials on its south and north sides; leave burials as text and DO NOT add any grave, coffin, monument, emperor, person, ritual, marker, animal, building, sun, text, directional arrow or water. Peak form, vegetation and rock pattern entirely artistic, not real geography. Transparent outside irregular mountain silhouette.\n\nGenuinely transparent alpha outside the subject: NO glow, halo, brown backdrop, paper rectangle, cast shadow or vignette. Flat carved ink areas only. Make the whole subject occupy at most 70% of the canvas width and height, all extremities complete with empty margins. No nipples or areolas on any human-like torso. No added anatomy, weapons, regalia, scenery or magic effects unless explicitly requested above. Pose, unspecified costume and fine details are artistic interpretation. Dignified archaic presence, not cute cartoon. Single illustration, not a page of alternatives.",
+      "tool": "built-in image_gen",
+      "source": "C:\\Users\\48427\\.codex\\generated_images\\01a1c917-bba1-7aa0-b612-052ac39a9ed3\\exec-a9071893-179d-4a8a-ac75-5c8d42b15462.png",
+      "source_copy": "frontend/artwork-source/haiwai-bei/wuyu-mountain-v1.png",
+      "source_pages": [
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/90"
+      ],
+      "sha256": "14f849a1052c1e1b6070dd3067fad391d3ad72daf4a75652a872a02eb6a049ee",
+      "file_inspection": {
+        "bytes": 1899805,
+        "mode": "RGBA",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "alpha_extrema": [
+          0,
+          254
+        ],
+        "visible_bbox_alpha_gt16": [
+          101,
+          151,
+          1428,
+          895
+        ],
+        "min_margin_fraction": 0.0658
+      },
+      "reference_images": [],
+      "status": "candidate_pending_review",
+      "production_ready": false
+    },
+    {
+      "name": "pingqiu-v1",
+      "logical_name": "pingqiu",
+      "stage": 14,
+      "pages": [
+        90,
+        91
+      ],
+      "source_quote": "百果所生在兩山夾上谷二大丘居中名曰平丘",
+      "commentary_quote": "",
+      "review_note": "两山夹谷、中有二丘据正文；树果种类和地貌形态为示意，不将其他异物强行合入。 画中水道亦为装饰性艺术处理。",
+      "prompt": "Use case: illustration-story. Project asset for an illustrated Shanhaijing atlas.\nONE complete compact isolated mountain-and-water vignette on a genuinely transparent background,\ngenerous clear margins.\nAncient Chinese hand-carved woodblock print: bold warm black-brown contours, flat warm ivory and\nochre, restrained muted mineral-green, visibly cut curved lines and sparse stipple.\nArchaic decorative silhouette readable at 320px.\nNo photorealism, 3D, glow, digital gradients, text, labels, seals, compass arrows, frame or watermark.\n\nSubject: ONE compact isolated symbolic Pingqiu landscape: TWO rocky mountains on opposite sides with a valley between, and exactly TWO rounded hills visible in the middle of the valley, a few small fruiting trees around them. Two enclosing mountains and two hills must remain countable and visibly distinct. Muted green, ochre and ivory ancient carved woodblock. Species and exact topography artistic, not modern geography. No people, animals, buildings, sun, bridge, labels, writing, rectangular ground or frame. Complete silhouette and genuinely transparent background.\n\nGenuinely transparent alpha outside the subject: NO glow, halo, brown backdrop, paper rectangle, cast shadow or vignette. Flat carved ink areas only. Make the whole subject occupy at most 70% of the canvas width and height, all extremities complete with empty margins. No nipples or areolas on any human-like torso. No added anatomy, weapons, regalia, scenery or magic effects unless explicitly requested above. Pose, unspecified costume and fine details are artistic interpretation. Dignified archaic presence, not cute cartoon. Single illustration, not a page of alternatives.",
+      "tool": "built-in image_gen",
+      "source": "C:\\Users\\48427\\.codex\\generated_images\\01a1c917-bba1-7aa0-b612-052ac39a9ed3\\exec-17a7e54d-13fa-48bc-a4a7-b863071e3ecf.png",
+      "source_copy": "frontend/artwork-source/haiwai-bei/pingqiu-v1.png",
+      "source_pages": [
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/90",
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/91"
+      ],
+      "sha256": "f9ae213c1f7b83ecd51cbaa24b77d6ec61f97d8fd382b5b9d7335d1906a75dfd",
+      "file_inspection": {
+        "bytes": 2090547,
+        "mode": "RGBA",
+        "dimensions": [
+          1536,
+          1024
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ],
+        "visible_bbox_alpha_gt16": [
+          72,
+          245,
+          1461,
+          833
+        ],
+        "min_margin_fraction": 0.0469
+      },
+      "reference_images": [],
+      "status": "candidate_pending_review",
+      "production_ready": false
+    },
+    {
+      "name": "qizhong-country-v3",
+      "logical_name": "qizhong-country",
+      "stage": 12,
+      "pages": [
+        89,
+        90
+      ],
+      "source_quote": "跂踵國在拘纓東其為人大兩足亦大一曰大踵",
+      "commentary_quote": "其人行脚跟不着地也",
+      "review_note": "人大两足大据正文，脚跟不着地据郭注；本版前脚跟仍不够明确，待修。 复核：前足脚跟抬起不清，未通过。",
+      "prompt": "Use case: illustration-story. Project asset for an illustrated Shanhaijing atlas.\nMake ONE complete isolated subject on a truly transparent background, generous 8% clear margins,\nno text, seal, labels, frame, ground rectangle or watermark.\nAncient Chinese hand-carved woodblock print: bold warm black-brown contours, flat warm ivory and\nochre areas, restrained cinnabar, sparing muted mineral-green, visibly cut curved lines and sparse\nstipple. Readable at 320px. Strong decorative archaic silhouette, deliberately non-photoreal,\nno 3D, no soft digital lighting, no realistic fur rendering.\nThe ornament is artistic treatment, not added anatomy.\n\nSubject: ONE adult person of Qizhong country walking toward right in COMPLETE SIDE PROFILE, simple readable silhouette. Both feet are unusually LARGE, and both heels are raised so only the front portions of the two feet touch an imagined ground level. The rear foot is stepping up, the forward foot is extended forward and its heel clearly lifted; draw foot profile from side showing heel higher than toes. Exactly TWO feet and TWO legs, two hands. No actual ground line or platform. The person is dignified and powerfully built, natural adult head proportions, closed short ochre tunic, ivory trousers, hands relaxed, no nipples. Large person and big feet are source text; raised heels from Guo commentary, clothing face and pose artistic. No props, extra anatomy, animals or scenery.\n\nGenuinely transparent alpha outside the subject: NO glow, halo, brown backdrop, paper rectangle, cast shadow or vignette. Flat carved ink areas only. Make the whole subject occupy at most 70% of the canvas width and height, all extremities complete with empty margins. No nipples or areolas on any human-like torso. No added anatomy, weapons, regalia, scenery or magic effects unless explicitly requested above. Pose, unspecified costume and fine details are artistic interpretation. Dignified archaic presence, not cute cartoon. Single illustration, not a page of alternatives.",
+      "tool": "built-in image_gen",
+      "source": "C:\\Users\\48427\\.codex\\generated_images\\01a1c917-bba1-7aa0-b612-052ac39a9ed3\\exec-3fb94865-3467-4e59-bfa8-15186c408e52.png",
+      "source_copy": "frontend/artwork-source/haiwai-bei/qizhong-country-v3.png",
+      "source_pages": [
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/89",
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/90"
+      ],
+      "sha256": "f3c28abec0ab4205bd788f3671840a4a0057cf28dd6f822db537ee93ede15685",
+      "file_inspection": {
+        "bytes": 1086734,
+        "mode": "RGBA",
+        "dimensions": [
+          1199,
+          1312
+        ],
+        "alpha_extrema": [
+          0,
+          255
+        ]
+      },
+      "reference_images": [],
+      "status": "superseded_file_removed",
+      "production_ready": false,
+      "removed_project_copy": true,
+      "removed_matching_source_copy": true
+    },
+    {
+      "name": "qizhong-country-v4",
+      "logical_name": "qizhong-country",
+      "stage": 12,
+      "pages": [
+        89,
+        90
+      ],
+      "source_quote": "跂踵國在拘纓東其為人大兩足亦大一曰大踵",
+      "commentary_quote": "其人行脚跟不着地也",
+      "review_note": "人大两足大据正文，抬脚跟来自郭注；前足跟仍不明显，候选待修。",
+      "prompt": "Use case: illustration-story. Project asset for an illustrated Shanhaijing atlas.\nMake ONE complete isolated subject on a truly transparent background, generous 8% clear margins,\nno text, seal, labels, frame, ground rectangle or watermark.\nAncient Chinese hand-carved woodblock print: bold warm black-brown contours, flat warm ivory and\nochre areas, restrained cinnabar, sparing muted mineral-green, visibly cut curved lines and sparse\nstipple. Readable at 320px. Strong decorative archaic silhouette, deliberately non-photoreal,\nno 3D, no soft digital lighting, no realistic fur rendering.\nThe ornament is artistic treatment, not added anatomy.\n\nSubject: ONE adult of Qizhong country, WALKING toward right, SIDE VIEW both feet. Clearly tiptoeing: each large bare foot touches an implied invisible ground ONLY at the FRONT TOES, while the BACK HEEL IS RAISED WELL ABOVE THE TOES; draw the arch and sole diagonal from high back heel down to low front toes on each foot. One foot ahead and one behind; both heels clearly high, no ground rectangle and no shoes. Strong large body, naturally proportioned adult head, short closed ochre robe and ivory knee trousers, restrained dignified face. Exactly two arms and two legs, two big feet, no nipples, crutches, object or scenery. Text says large people and large feet, heel-raised walk from Guo commentary. Garments and appearance are artistic.\n\nGenuinely transparent alpha outside the subject: NO glow, halo, brown backdrop, paper rectangle, cast shadow or vignette. Flat carved ink areas only. Make the whole subject occupy at most 70% of the canvas width and height, all extremities complete with empty margins. No nipples or areolas on any human-like torso. No added anatomy, weapons, regalia, scenery or magic effects unless explicitly requested above. Pose, unspecified costume and fine details are artistic interpretation. Dignified archaic presence, not cute cartoon. Single illustration, not a page of alternatives.",
+      "tool": "built-in image_gen",
+      "source": "C:\\Users\\48427\\.codex\\generated_images\\01a1c917-bba1-7aa0-b612-052ac39a9ed3\\exec-939460fb-2133-4d5f-907a-291aed7480eb.png",
+      "source_copy": "frontend/artwork-source/haiwai-bei/qizhong-country-v4.png",
+      "source_pages": [
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/89",
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/90"
+      ],
+      "sha256": "0348b3b94b6ea10447f6aa456f955a3fdcd3541dc232de8a5fdabfae92576a42",
+      "file_inspection": {
+        "bytes": 1264503
+      },
+      "reference_images": [],
+      "status": "superseded_file_removed",
+      "production_ready": false,
+      "removed_project_copy": true,
+      "removed_matching_source_copy": true
+    },
+    {
+      "name": "qizhong-country-v5",
+      "logical_name": "qizhong-country",
+      "stage": 12,
+      "pages": [
+        89,
+        90
+      ],
+      "source_quote": "跂踵國在拘纓東其為人大兩足亦大一曰大踵",
+      "commentary_quote": "其人行脚跟不着地也",
+      "review_note": "人大两足大据正文；两脚跟抬起为郭注的图示解释，服饰面容姿态艺术处理。",
+      "prompt": "Use case: illustration-story. Project asset for an illustrated Shanhaijing atlas.\nMake ONE complete isolated subject on a truly transparent background, generous 8% clear margins,\nno text, seal, labels, frame, ground rectangle or watermark.\nAncient Chinese hand-carved woodblock print: bold warm black-brown contours, flat warm ivory and\nochre areas, restrained cinnabar, sparing muted mineral-green, visibly cut curved lines and sparse\nstipple. Readable at 320px. Strong decorative archaic silhouette, deliberately non-photoreal,\nno 3D, no soft digital lighting, no realistic fur rendering.\nThe ornament is artistic treatment, not added anatomy.\n\nSubject: A dignified adult representative of Qizhong country walking ON TIPTOE. Side view facing right, two BIG BARE FEET, very clear profile of the arch of each foot; feet must be plantar-flexed like a ballet dancer on demi-pointe: TOES POINT STRAIGHT DOWN and the HEEL protrudes clearly UP and BACK high above the toes on EACH foot. Both soles angled at 50 degrees to horizontal, two separate feet. No ground line, no footwear. Person has a mature natural-sized head and strong body, exactly two arms and two legs, modest knee-length robe and trousers; no nipples, no accessories. This is one artistic interpretation of the source's large feet and Guo commentary 'heels do not touch ground'. Complete body with margin.\n\nGenuinely transparent alpha outside the subject: NO glow, halo, brown backdrop, paper rectangle, cast shadow or vignette. Flat carved ink areas only. Make the whole subject occupy at most 70% of the canvas width and height, all extremities complete with empty margins. No nipples or areolas on any human-like torso. No added anatomy, weapons, regalia, scenery or magic effects unless explicitly requested above. Pose, unspecified costume and fine details are artistic interpretation. Dignified archaic presence, not cute cartoon. Single illustration, not a page of alternatives.",
+      "tool": "built-in image_gen",
+      "source": "C:\\Users\\48427\\.codex\\generated_images\\01a1c917-bba1-7aa0-b612-052ac39a9ed3\\exec-d704329c-0fd8-4562-aaf6-c531e4d1c3e5.png",
+      "source_copy": "frontend/artwork-source/haiwai-bei/qizhong-country-v5.png",
+      "source_pages": [
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/89",
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/90"
+      ],
+      "sha256": "92593b72291c0027caff70d97b08a23ae61a4cc58aa5b20b8282cf4e687c4887",
+      "file_inspection": {
+        "bytes": 820945
+      },
+      "reference_images": [],
+      "status": "candidate_pending_review",
+      "production_ready": false
+    }
+  ],
+  "selected_candidates": {
+    "zhuyin": "zhulong-existing",
+    "yimu": "yimu-v1",
+    "rouli": "rouli-v1",
+    "gonggong-snake": "gonggong-snake-v1",
+    "nieer-tigers": "nieer-tigers-v1",
+    "gonggong-terrace": "gonggong-terrace-v1",
+    "xiangliu": "xiangliu-existing",
+    "bofu-country": "bofu-country-v1",
+    "juying-country": "juying-country-v1",
+    "qizhong-country": "qizhong-country-v5",
+    "ousi-woman": "ousi-woman-v1",
+    "denglin": "denglin-two-trees-v1",
+    "jishi-mountain": "jishi-mountain-v1",
+    "kuafu": "kuafu-existing",
+    "sansang": "sansang-existing",
+    "taotu": "taotu-v1",
+    "bo-haiwai-bei": "bo-haiwai-bei-v1",
+    "qiongqiong": "qiongqiong-v1",
+    "luoluo": "luoluo-v1",
+    "yuqiang": "yuqiang-v1",
+    "fanlin": "fanlin-v1",
+    "wuyu-mountain": "wuyu-mountain-v1",
+    "pingqiu": "pingqiu-v1",
+    "shenmu": "shenmu-v1"
+  },
+  "continuation": {
+    "planned_total_phases": 17,
+    "completed_phases": 17,
+    "remaining_phases": 0,
+    "next_phase": null,
+    "next_subjects": [],
+    "note": "深目国按底本暂选单眼并记录异文，跂踵采用双足脚跟抬起的v5；均待用户审看。"
+  },
+  "storage_policy": {
+    "generation_mode": "one_asset_at_a_time",
+    "min_free_gib": {
+      "C": 10,
+      "D": 20
+    },
+    "reuse_existing": "优先复用符合原文的项目素材并核验，减少新增文件。"
+  },
+  "validation": {
+    "status": "first_pass_complete_pending_user_review",
+    "new_png_rgba_transparency_checked": true,
+    "new_png_sha256_checked": true,
+    "website_integrated": false,
+    "published": false,
+    "note": "深目国按底本暂用单眼并保留一曰异文；跂踵v5画出抬脚跟；候选待用户审看。",
+    "phase9to13_png_rgba_and_sha256_checked": true,
+    "phase14to17_png_rgba_and_sha256_checked": true
+  },
+  "storage_summary": {
+    "project_png_files": 20,
+    "project_png_bytes": 32827561,
+    "project_png_mib": 31.31,
+    "stage4to8_new_mib": 8.52,
+    "generated_cache_copies_retained": true,
+    "stage9to13_new_mib": 10.76,
+    "stage14to17_new_mib": 13.34
+  },
+  "cleanup_history": [
+    {
+      "scope": "当前批次明确被替代的候选",
+      "project_files_removed": 5,
+      "matching_cache_files_removed": 5,
+      "selected_files_preserved": true
+    }
+  ],
+  "selection_review": {
+    "date": "2026-11-12",
+    "rules": "一国通常保留一个代表人物；跨篇明确特征不冲突时可复用；异文记录不当成定论。",
+    "scope": "海外南经、海外西经、海外北经现有候选；依据既有逐图记录及缩略图复审，不宣称全文校勘或用户最终认可。",
+    "selected_names": 24,
+    "selection_pending_user_review": true,
+    "note": "文本异说和被清理历史版本的文件路径保留为来源记录；源文件清理状态另列。"
+  }
+}

@@ -189,6 +189,7 @@ for (const name of (process.env.ATLAS_BROWSERS || 'chromium,webkit').split(','))
     }, creatureMarkers.map(([, variants]) => variants.map.path));
     for (const [, variants] of creatureMarkers) assert.ok([...requested].some(path => path.endsWith(variants.map.path)), 'Map uses the dedicated marker variant');
     if (name === 'chromium') {
+      // A refined full replaces the old card derivative in the published set; compare against the published source.
       await page.evaluate(async pairs => {
         const section = document.createElement('section'); section.id = 'artwork-review';
         Object.assign(section.style, { position: 'relative', padding: '24px', background: '#f7f1df', color: '#30291f', width: '760px' });
@@ -201,7 +202,7 @@ for (const name of (process.env.ATLAS_BROWSERS || 'chromium,webkit').split(','))
           section.append(row);
         }
         document.body.append(section);
-      }, creatureMarkers.map(([path, variants]) => ({ name: world.beasts.find(item => `/data/atlas/myth-icons/${item.artwork}` === path).name, old: previews[path].card.path, next: variants.map.path })));
+      }, creatureMarkers.map(([path, variants]) => ({ name: world.beasts.find(item => `/data/atlas/myth-icons/${item.artwork}` === path).name, old: refined[path].full?.path || previews[path].card.path, next: variants.map.path })));
       await page.locator('#artwork-review').screenshot({ path: filename('map-icons-before-after.png') });
     }
     await page.goto(`${base}?chapter=00&lang=zh`);

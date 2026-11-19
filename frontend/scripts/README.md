@@ -34,7 +34,7 @@ node scripts/with-preview.mjs --base /mythmap/ -- node scripts/verify-bestiary.m
 ## 素材工具：assets/
 
 - `prepare-nanshan-artwork.py`：导出各山经已审核插画；使用`--chapter`选择篇目。
-- `prepare-refined-artwork.py`：从保留原图生成精修插画与地图小图标。
+- `prepare-refined-artwork.py`：从保留原图生成精修插画与地图小图标。`--only <名字>` 只重建指定条目；`generation.json` 的 `variants` 决定输出变体，`source_frame` 中的变体保留原图比例并加透明边（其余用方图），`source` 可让条目复用另一份原图文件。
 - `prepare-animation-landscapes.py`：从 `artwork-source/animation-landscapes/generation.json` 导出动画底景运行时 WebP；`--check` 只核对既有文件与记录，不重写。
 - `optimize-assets.py`：生成优化图像及对应清单。
 

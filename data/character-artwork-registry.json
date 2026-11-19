@@ -2473,8 +2473,8 @@
         "unidentified_figures": "背景与群像未具名人物不补造身份"
       },
       {
-        "published_asset": "/data/atlas/optimized/myth-icons/beasts/beast-jiuweihu.webp",
-        "sha256": "227410e218dfb7ef6fdd5a24dd252ed9a679811febbae96856c5d737a4c70881",
+        "published_asset": "/data/atlas/refined/jiuweihu-map-v1-full.webp",
+        "sha256": "ccca59f82b653c39c0cfe2c754a3a3445380b22b8b14b79313a1e9af547a0859",
         "entry_ids": [
           "beast-jiuweihu"
         ],
@@ -7766,7 +7766,7 @@
         "name": "九尾狐",
         "group": "bestiary",
         "status": "configured_illustration",
-        "published_asset": "/data/atlas/optimized/myth-icons/beasts/beast-jiuweihu.webp"
+        "published_asset": "/data/atlas/refined/jiuweihu-map-v1-full.webp"
       },
       {
         "entry_id": "beast-chiru",

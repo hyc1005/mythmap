@@ -1,0 +1,243 @@
+{
+  "batch": "haiwai-dong-opening",
+  "scope": "海外东经开篇，候选素材准备，不接入网页。",
+  "prompt_template": "docs/artwork-prompt-template.md",
+  "source_review": {
+    "edition": "四部丛刊景明成化本，郭璞传",
+    "chapter": "海外东经第九",
+    "scan_pages_visually_checked": [
+      92
+    ],
+    "note": "仅开篇影印已看；后续逐阶段核对。丘名保留𨲠丘与嗟丘异文。"
+  },
+  "phases": [
+    {
+      "phase": 1,
+      "label": "𨲠丘、青马与视肉",
+      "status": "in_progress"
+    },
+    {
+      "phase": 2,
+      "label": "大人国",
+      "status": "first_pass_complete"
+    },
+    {
+      "phase": 3,
+      "label": "奢比之尸",
+      "status": "first_pass_complete"
+    },
+    {
+      "phase": 4,
+      "label": "君子国",
+      "status": "planned"
+    },
+    {
+      "phase": 5,
+      "label": "𧈫𧈫",
+      "status": "planned"
+    },
+    {
+      "phase": 6,
+      "label": "天吴",
+      "status": "planned"
+    },
+    {
+      "phase": 7,
+      "label": "青丘国九尾狐",
+      "status": "planned"
+    },
+    {
+      "phase": 8,
+      "label": "竖亥",
+      "status": "planned"
+    },
+    {
+      "phase": 9,
+      "label": "黑齿国与汤谷扶桑",
+      "status": "planned"
+    },
+    {
+      "phase": 10,
+      "label": "雨师妾",
+      "status": "planned"
+    },
+    {
+      "phase": 11,
+      "label": "玄股国",
+      "status": "planned"
+    },
+    {
+      "phase": 12,
+      "label": "毛民国、劳民国",
+      "status": "planned"
+    },
+    {
+      "phase": 13,
+      "label": "勾芒",
+      "status": "planned"
+    }
+  ],
+  "assets": [
+    {
+      "name": "qingma-v1",
+      "logical_name": "qingma",
+      "stage": 1,
+      "source_quote": "𨲠丘爰有遺玉青馬視肉楊栁甘柤甘華甘果所生",
+      "source_pages": [
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/92"
+      ],
+      "review_note": "青马据正文；青的具体色阶、马体姿态与纹理为艺术解释，不推定品种。",
+      "prompt": "Use case: illustration-story. Project asset for an illustrated Shanhaijing atlas.\nMake ONE complete isolated subject on a truly transparent background, generous 8% clear margins,\nno text, seal, labels, frame, ground rectangle or watermark.\nAncient Chinese hand-carved woodblock print: bold warm black-brown contours, flat warm ivory and\nochre areas, restrained cinnabar, sparing muted mineral-green, visibly cut curved lines and sparse\nstipple. Readable at 320px. Strong decorative archaic silhouette, deliberately non-photoreal,\nno 3D, no soft digital lighting, no realistic fur rendering.\nThe ornament is artistic treatment, not added anatomy.\n\nSubject: ONE adult Qing horse from the opening of Haiwai Dongjing, a dignified horse with a muted blue-green coat (a plausible artistic interpretation of qing), one head, four normal legs, one tail, proportionate natural horse head. Restrained dark mane and carved ivory accents; subtle ochre highlights only. Complete silhouette and clear margins. Source names a qing horse but does not specify particular breed, pattern, horns or wings; color shade and pose are artistic interpretation. No rider, saddle, jewelry, horns, wings, scenery, people, text or extra anatomy.\n\nGenuinely transparent alpha outside the subject: NO glow, halo, brown backdrop, paper rectangle, cast shadow or vignette. Flat carved ink areas only. Make the whole subject occupy at most 70% of the canvas width and height, all extremities complete with empty margins. No nipples or areolas on any human-like torso. No added anatomy, weapons, regalia, scenery or magic effects unless explicitly requested above. Pose, unspecified costume and fine details are artistic interpretation. Dignified archaic presence, not cute cartoon. Single illustration, not a page of alternatives.",
+      "tool": "built-in image_gen",
+      "source": "C:/Users/48427/.codex/generated_images/01a1c917-bba1-7aa0-b612-052ac39a9ed3/exec-46711cca-ac31-4468-84d4-5034a9a9b34e.png",
+      "source_copy": "frontend/artwork-source/haiwai-dong/qingma-v1.png",
+      "sha256": "ecb8c13642e9193c43246dc0913ef02b35db520c1d2200cd71d590ead3eeab0f",
+      "file_inspection": {
+        "bytes": 1194324
+      },
+      "reference_images": [],
+      "status": "candidate_pending_review",
+      "production_ready": false
+    },
+    {
+      "name": "shirou-existing",
+      "logical_name": "shirou",
+      "stage": 1,
+      "source_quote": "𨲠丘爰有遺玉青馬視肉",
+      "source_pages": [
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/92"
+      ],
+      "source_copy": "frontend/artwork-source/haiwai-nan/shirou-v2.png",
+      "sha256": "9814b9e9801988c1b19ca3f0b674da90bc562807361d1a7205caf369ae189df9",
+      "reused_existing": true,
+      "generated": false,
+      "status": "candidate_pending_review",
+      "production_ready": false,
+      "review_note": "东经正文仅列视肉名称；复用海外南经依据郭注制作的两目肉形示意。郭注解释不冒充本段正文，具体身份仍待核。"
+    },
+    {
+      "name": "daren-country-v1",
+      "logical_name": "daren-country",
+      "stage": 2,
+      "pages": [
+        92
+      ],
+      "source_quote": "大人國在其北為人大坐而削舡",
+      "commentary_quote": "",
+      "review_note": "人大、坐而削船据正文；大人比例相对船只为示意，面容服饰、工具与具体削造方式为艺术解释。",
+      "prompt": "Use case: illustration-story. Project asset for an illustrated Shanhaijing atlas.\nMake ONE complete isolated subject on a truly transparent background, generous 8% clear margins,\nno text, seal, labels, frame, ground rectangle or watermark.\nAncient Chinese hand-carved woodblock print: bold warm black-brown contours, flat warm ivory and\nochre areas, restrained cinnabar, sparing muted mineral-green, visibly cut curved lines and sparse\nstipple. Readable at 320px. Strong decorative archaic silhouette, deliberately non-photoreal,\nno 3D, no soft digital lighting, no realistic fur rendering.\nThe ornament is artistic treatment, not added anatomy.\n\nSubject: ONE adult representative of Daren country, a large imposing but natural-proportioned mature person seated on the ground while carving ONE small wooden boat. He holds a simple small woodcarving tool in one hand and steadies an unmistakable long hollow wooden boat with the other; the action is visible but nonviolent and safe, no weapons or blood. Person has normal-sized adult head relative to torso, distinctive square mature face, low dark hair, calm focused dignified expression, modest closed ochre-ivory robe, no nipples. The boat is smaller than the large person to illustrate text's large people; exact scale, tool, face and clothes artistic. One person two hands two feet, one boat, no other people, water, scenery, sun, building, crown, extra tools or text.\n\nGenuinely transparent alpha outside the subject: NO glow, halo, brown backdrop, paper rectangle, cast shadow or vignette. Flat carved ink areas only. Make the whole subject occupy at most 70% of the canvas width and height, all extremities complete with empty margins. No nipples or areolas on any human-like torso. No added anatomy, weapons, regalia, scenery or magic effects unless explicitly requested above. Pose, unspecified costume and fine details are artistic interpretation. Dignified archaic presence, not cute cartoon. Single illustration, not a page of alternatives.",
+      "tool": "built-in image_gen",
+      "source": "C:/Users/48427/.codex/generated_images/01a1c917-bba1-7aa0-b612-052ac39a9ed3/exec-b1c4fa6d-c78f-435e-8b7b-afe6aeef3022.png",
+      "source_copy": "frontend/artwork-source/haiwai-dong/daren-country-v1.png",
+      "source_pages": [
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/92"
+      ],
+      "sha256": "191fcc6e604034272385b6de699417a875fd7c166ff6f38278fc83b4e96c3110",
+      "file_inspection": {
+        "bytes": 1953644
+      },
+      "status": "superseded_file_removed",
+      "production_ready": false,
+      "removed_project_copy": true,
+      "removed_matching_source_copy": true
+    },
+    {
+      "name": "daren-country-v2",
+      "logical_name": "daren-country",
+      "stage": 2,
+      "pages": [
+        92
+      ],
+      "source_quote": "大人國在其北為人大坐而削舡",
+      "commentary_quote": "",
+      "review_note": "坐而削船、人大据正文。旁边普通成人和船的具体尺度仅供视觉对照，不表明经文记载参照人物或身高倍数；面容衣饰、工具和姿势为艺术解释。",
+      "prompt": "Revise this exact Shanhaijing ancient woodblock giant image to make scale immediately understandable. Preserve the giant's recognizable mature broad face, hair, ochre closed robe and calm dignified presence; he sits carving ONE full-sized wooden canoe. Add ONE very small ordinary adult as a scale reference, standing beside the canoe, about one quarter the height the seated giant would be if standing, and looking at the boat. This tiny ordinary person is merely a visual scale comparison, not an additional Daren-country character or source claim. The ordinary canoe is long enough for that normal-sized person to sit in, so it looks like a real boat, not a toy. The giant is clearly much larger than both, while his own head and body have natural adult proportions, not an oversized head. Giant's hands visibly carve the canoe with a small tool. One giant plus one ordinary reference person only, no more people. Full bodies, canoe and extremities within margins. Ancient Chinese hand-carved woodblock warm dark brown, ivory and ochre, muted green and cinnabar, flat cuts, non-photoreal. No modern basketball hoop, phone, buildings, water, labels, seals, blood, nudity or nipples. True transparent alpha outside shapes, no shadows or glow. Scale comparison and clothing are artistic, no precise height ratio implied by the text.",
+      "tool": "built-in image_gen",
+      "source": "C:/Users/48427/.codex/generated_images/01a1c917-bba1-7aa0-b612-052ac39a9ed3/exec-4e91cf92-c374-4590-aacd-93e56df6539f.png",
+      "source_copy": "frontend/artwork-source/haiwai-dong/daren-country-v2.png",
+      "source_pages": [
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/92"
+      ],
+      "sha256": "4849e853442ee17b4efc1adfb44af401086ec9bb4d0eebe15e82ee68629c4bfd",
+      "file_inspection": {
+        "bytes": 2071921
+      },
+      "status": "candidate_pending_review",
+      "production_ready": false,
+      "reference_images": [
+        "frontend/artwork-source/haiwai-dong/daren-country-v1.png"
+      ],
+      "historical_reference_images_removed": [
+        "frontend/artwork-source/haiwai-dong/daren-country-v1.png"
+      ]
+    },
+    {
+      "name": "shebi-v2",
+      "logical_name": "shebi",
+      "stage": 3,
+      "pages": [
+        92
+      ],
+      "source_quote": "奢比之尸在其北獸身人面大耳珥兩青蛇一曰肝榆之尸在大人北",
+      "commentary_quote": "亦神名也；蛇貫耳也",
+      "review_note": "兽身、人面、大耳、耳饰两青蛇据正文；蛇贯耳据郭注；兽种、四足、面貌及色彩为艺术解释。肝榆为一曰异文，不另造第二人物。 已缩小人面相对兽身的比例，大耳与两条青蛇保留；具体兽形为艺术解释。",
+      "prompt": "Edit this exact Shebi woodblock animal. Correct ONLY exaggerated anatomy proportions: reduce the entire human face and head to about 65% of current size relative to the beast body, making a powerful adult quadruped with a normally proportioned human face integrated into its neck. Keep TWO distinctly LARGE human ears relative to that smaller face, and keep exactly TWO separate small blue-green snakes threaded through the ears, one each, with heads and tails intact. Preserve one beast body, four legs, one tail, warm woodcut colors, no extra anatomy, no nipples, same dignified expression. Full subject, transparent background, no text or extra objects.",
+      "initial_prompt": "Use case: illustration-story. Project asset for an illustrated Shanhaijing atlas.\nMake ONE complete isolated subject on a truly transparent background, generous 8% clear margins,\nno text, seal, labels, frame, ground rectangle or watermark.\nAncient Chinese hand-carved woodblock print: bold warm black-brown contours, flat warm ivory and\nochre areas, restrained cinnabar, sparing muted mineral-green, visibly cut curved lines and sparse\nstipple. Readable at 320px. Strong decorative archaic silhouette, deliberately non-photoreal,\nno 3D, no soft digital lighting, no realistic fur rendering.\nThe ornament is artistic treatment, not added anatomy.\n\nSubject: ONE dignified formidable Shebi, a mythic being with ONE adult HUMAN FACE, TWO prominently LARGE EARS, and ONE quadrupedal BEAST BODY. Exactly TWO BLUE-GREEN snakes worn through the ears, one in each ear, each snake with one head and one tail, distinctly separated, not on shoulders. Warm ochre animal body and restrained brown carved fur, a single natural tail, four legs. The exact beast species, legs and colors are artistic interpretation; primary text states beast body, human face, large ears and two green snakes. Mature strong face, moderate head proportional to body; no extra human torso or arms, no crown, no wings, no extra snakes, no buildings, violence or blood, no text, no nipples or areolas. One subject only, full body with generous transparent margins.\n\nGenuinely transparent alpha outside the subject: NO glow, halo, brown backdrop, paper rectangle, cast shadow or vignette. Flat carved ink areas only. Make the whole subject occupy at most 70% of the canvas width and height, all extremities complete with empty margins. No nipples or areolas on any human-like torso. No added anatomy, weapons, regalia, scenery or magic effects unless explicitly requested above. Pose, unspecified costume and fine details are artistic interpretation. Dignified archaic presence, not cute cartoon. Single illustration, not a page of alternatives.",
+      "tool": "built-in image_gen",
+      "source": "C:/Users/48427/.codex/generated_images/01a1c917-bba1-7aa0-b612-052ac39a9ed3/exec-a54fe785-2771-4bcf-8369-25f8ae76a002.png",
+      "source_copy": "frontend/artwork-source/haiwai-dong/shebi-v2.png",
+      "reference_images": [
+        "C:/Users/48427/.codex/generated_images/01a1c917-bba1-7aa0-b612-052ac39a9ed3/exec-7f605fee-8e3e-46f4-ab50-0d24fd6a215e.png"
+      ],
+      "source_pages": [
+        "https://zh.wikisource.org/wiki/Page:Sibu_Congkan0466-郭璞-山海經-2-2.djvu/92"
+      ],
+      "sha256": "feed135ff6d9ec29566865db359f23dc2030b5a44df3a1db7accd81e5c36c843",
+      "file_inspection": {
+        "bytes": 2032691
+      },
+      "status": "candidate_pending_review",
+      "production_ready": false
+    }
+  ],
+  "selected_candidates": {
+    "qingma": "qingma-v1",
+    "shirou": "shirou-existing",
+    "daren-country": "daren-country-v2",
+    "shebi": "shebi-v2"
+  },
+  "continuation": {
+    "planned_total_phases": 13,
+    "completed_phases": 2,
+    "remaining_phases": 11,
+    "current_phase": 1,
+    "next_subjects": [
+      "𨲠丘其他名物核对",
+      "君子国"
+    ]
+  },
+  "storage_policy": {
+    "generation_mode": "one_asset_at_a_time",
+    "min_free_gib": {
+      "C": 10,
+      "D": 20
+    },
+    "reuse_existing": "一国一代表，跨篇对照原文相容时复用"
+  },
+  "validation": {
+    "website_integrated": false,
+    "published": false,
+    "status": "phase1_in_progress"
+  },
+  "art_direction": {
+    "scale_comparison": "大小人国使用直观比例参照，优先选与原文场景相容的物件或普通成人；明确属于视觉示意，不写成原文事实。",
+    "normal_heads": "人物头身比例正常，避免无依据的放大头部。"
+  },
+  "cleanup_history": [
+    {
+      "scope": "大人国v1由比例参照版v2替代",
+      "project_files_removed": 1,
+      "matching_cache_files_removed": 1
+    }
+  ]
+}

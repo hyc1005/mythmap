@@ -36,6 +36,30 @@
     }
   },
   "/data/atlas/myth-icons/beasts/beast-jiuweihu.webp": {
+    "full": {
+      "path": "/data/atlas/refined/jiuweihu-map-v1-full.webp",
+      "bytes": 171288,
+      "dimensions": [
+        1280,
+        902
+      ]
+    },
+    "card": {
+      "path": "/data/atlas/refined/jiuweihu-map-v1-card.webp",
+      "bytes": 27824,
+      "dimensions": [
+        320,
+        226
+      ]
+    },
+    "preview": {
+      "path": "/data/atlas/refined/jiuweihu-map-v1-preview.webp",
+      "bytes": 46918,
+      "dimensions": [
+        480,
+        338
+      ]
+    },
     "map": {
       "path": "/data/atlas/refined/jiuweihu-map-v1-map.webp",
       "bytes": 8232,

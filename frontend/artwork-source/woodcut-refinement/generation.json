@@ -63,9 +63,44 @@
         "Use case: precise-object-edit. Correct the attached map-icon fox. This EDIT TARGET currently has exactly SEVEN visible tails, which is an anatomical mistake. Add exactly TWO additional tails so the result has EXACTLY NINE distinct visible tail tips, all attached naturally behind the same fox. Keep the existing seven tails and all four legs, face and ears. Put one additional long tail tip in the open UPPER-RIGHT gap between the current top upright tail and its right-facing neighbor, and one additional long tail tip in the LOWER-RIGHT gap between the last two existing lower tails. Distinguish the two new tips using clear transparent separations from their neighbors. Count NINE tails before finishing; no tails hidden behind the body, no extra tenth tail, leg or ear treated as a tail. Keep the bold cream-and-dark-ink simplified woodcut outline and restrained vermilion accents; keep the animal's identity and composition, no detail hatching. Genuine transparent background with full extremities and clear margins. No text, digits, background panel, badge, scenery or watermark.",
         "Precise edit of the attached fox map emblem. There are EIGHT existing visible tails in this image. Keep those eight tails completely intact. ADD ONE SINGLE NEW TAIL in the empty lower-right gap between the bottommost tail tip and the second tail from the bottom. The new tail must have a pointed red-and-cream tip extending far to the right into that gap, with transparent space separating it from the tails above and below, and a long curved base joining the fox's rump. Final count must be exactly NINE pointed tail tips, numbered mentally from top to bottom: 1,2,3,4,5,6,7,8,9. Do not draw numerals. Do not remove or merge any of the eight existing tails. Keep all four legs, ears, face, pose, bold black outline, cream body and vermilion tips. Genuine transparent alpha, all extremities fully visible, no text or background. The only substantive change is adding ONE extra visibly separate ninth tail."
       ],
-      "review": "九条独立尾尖、四足已目视核对；前两版尾数未通过，原生成文件保留。",
+      "variants": [
+        "full",
+        "card",
+        "preview",
+        "map"
+      ],
+      "source_frame": [
+        "full",
+        "card",
+        "preview"
+      ],
+      "review": "九条独立尾尖与四足已逐一目视核对（前两版尾数未通过）；full、card、preview 由同一原图派生，完整保留九条尾尖；地图继续使用既有 128px 小图，旧版插画文件保留。",
       "sourcePath": "frontend/artwork-source/woodcut-refinement/jiuweihu-map-v1.png",
       "publishedVariants": {
+        "full": {
+          "path": "/data/atlas/refined/jiuweihu-map-v1-full.webp",
+          "bytes": 171288,
+          "dimensions": [
+            1280,
+            902
+          ]
+        },
+        "card": {
+          "path": "/data/atlas/refined/jiuweihu-map-v1-card.webp",
+          "bytes": 27824,
+          "dimensions": [
+            320,
+            226
+          ]
+        },
+        "preview": {
+          "path": "/data/atlas/refined/jiuweihu-map-v1-preview.webp",
+          "bytes": 46918,
+          "dimensions": [
+            480,
+            338
+          ]
+        },
         "map": {
           "path": "/data/atlas/refined/jiuweihu-map-v1-map.webp",
           "bytes": 8232,
