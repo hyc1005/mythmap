@@ -678,6 +678,7 @@ try {
       if (touch) await chapterPage.touchscreen.tap(x, y);
       else await chapterPage.mouse.move(x, y);
       await chapterPage.locator('.ink-hover-card b').filter({ hasText: record.name }).waitFor();
+      if (!touch) await chapterPage.locator('.ink-hover-card').hover();
       await chapterPage.locator('.preview-art').evaluate(image => image.decode());
       assert.equal(await chapterPage.locator('.preview-art').getAttribute('src'), new URL(publishedArtwork(record.artwork, 'preview'), chapterPage.url()).pathname);
       await chapterPage.waitForTimeout(600);
@@ -687,8 +688,9 @@ try {
       assert.ok(text.x >= frame.x - 1 && text.y >= frame.y - 1 && text.x + text.width <= frame.x + frame.width + 1 && text.y + text.height <= frame.y + frame.height + 1);
       assert.ok(art.x >= text.x && art.y >= text.y && art.x + art.width <= text.x + text.width && art.y + art.height <= text.y + text.height);
       await chapterPage.locator('.myth-map-wrap').screenshot({ path: new URL(`${event.id}-${width}x${height}.png`, output).pathname.replace(/^\/([A-Za-z]:)/, '$1') });
-      await chapterPage.locator('.ink-hover-card').hover();
-      await chapterPage.getByRole('button', { name: '展开原文与出处 ↗', exact: true }).click();
+      const readSource = chapterPage.getByRole('button', { name: '展开原文与出处 ↗', exact: true });
+      if (touch) await readSource.tap();
+      else await readSource.click();
       assert.equal(await chapterPage.getByRole('dialog').getAttribute('aria-label'), record.name);
       await chapterPage.locator('.drawer-art').evaluate(image => image.decode());
       assert.equal(await chapterPage.locator('.drawer-art').getAttribute('src'), new URL(publishedArtwork(record.artwork), chapterPage.url()).pathname);
