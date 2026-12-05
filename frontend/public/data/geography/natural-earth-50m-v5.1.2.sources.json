@@ -39,7 +39,7 @@
     "simplification_degrees": 0.01,
     "preserve_topology": true,
     "coordinate_decimals": 5,
-    "script_sha256_lf": "85033432baac7c4ba9c201948851df77bc7caa94bb7ee8c8633496ff594552d7"
+    "script_sha256_lf": "fe72e394a1ecac723bead3ba63dc2d1fbd5003dd60669e50ed306bd9c4e1e8d3"
   },
   "output": {
     "path": "frontend/public/data/geography/natural-earth-50m-v5.1.2.geojson",

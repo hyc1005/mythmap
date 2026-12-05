@@ -30,6 +30,9 @@
 ```bash
 python data/build_source_inventory.py --check
 python data/build_overseas_south.py --check
+python data/build_semantic_tags.py --check
+python data/prepare_nanshan_scans.py --check
+python data/build_geography_basemap.py --check
 python data/audit_shanhaijing.py --check
 ```
 
@@ -37,13 +40,15 @@ python data/audit_shanhaijing.py --check
 
 ## 历史图谱复现
 
-- `build_myth_atlas.py`在`output/legacy-atlas/`生成旧图谱的目录和图层；`render_myth_atlas.py`从该目录读取数据，复现旧版静态图。
+- `build_myth_atlas.py`在`output/legacy-atlas/`生成旧图谱的目录和图层。底图使用仓库中以 SHA-256 固定的 1:110m 文件。显式联网更新地名时，查询失败会列出未完成的地点并中止本次构建。`render_myth_atlas.py`从输出目录读取数据，复现旧版静态图。
 
 五山经共480段阅读已接入；海经十三篇仍有缺口，当前实现不等于十八篇逐字校勘完成。每次内容更新后运行上述清单检查和对应浏览器验收。
 
-已停用的中山初始计划工具和Natural Earth底图生成链已移除；当前中山维护入口是`build_zhongshan.py`，底图配置是`frontend/src/geography-map-config.js`。旧版本可从Git历史恢复。
+中山维护入口是 `build_zhongshan.py`。当前 Natural Earth 1:50m 底图由 `build_geography_basemap.py` 生成。重建使用 Shapely 2.1.2 和 GEOS 3.13.1，`--check` 只需要标准库。地图视图配置在 `frontend/src/geography-map-config.js`。
 
-古籍英文引文的后续修订集中于`english_review.py`，绑定原文并由上述主构建器及南山阅读/实体补全构建器应用。运行`python data/english_review.py`核对现行66条译文和中文依据；更新原文时须同步复核译文。
+古籍英文引文的后续修订集中于 `english_review.py`，由主构建器及南山阅读与实体补全构建器应用。运行 `python data/english_review.py` 核对当前译文、注文和中文依据。
+
+异兽语义标签从当期经文和元数据生成。人工审核保存在 `bestiary-semantic-reviews.json`，以记录内容摘要绑定。南山扫描下载需要 requests、Beautiful Soup 和 Pillow，`--check` 只需要标准库。修复已有扫描时，下载内容必须与已登记的摘要一致。
 
 
 ## 轻量检出与原图分发

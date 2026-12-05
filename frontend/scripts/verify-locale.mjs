@@ -41,7 +41,7 @@ async function selectChapter(page, chapter) {
 async function assertEnglish(page) {
   const untranslated = await page.evaluate(() => [...document.querySelectorAll('main *, .detail-drawer *')]
     .filter(element => !element.children.length && element.getClientRects().length
-      && !element.closest('.original-text,.seal,.language-switch,.beast-placeholder,[lang="zh-CN"]')
+      && !element.closest('.original-text,.seal,.language-switch,.beast-placeholder,[lang="zh-CN"],[lang="lzh"]')
       && /[\u3400-\u9fff]/.test(element.textContent))
     .map(element => element.textContent));
   assert.deepEqual(untranslated, [], 'English UI and descriptions have no untranslated Chinese');
@@ -69,9 +69,8 @@ try {
     const page = await context.newPage();
     page.on('pageerror', error => errors.push(error.stack || error.message));
     page.on('response', response => {
-      if (response.status() >= 400 && !response.url().endsWith('/api/world')) errors.push(response.url());
+      if (response.status() >= 400) errors.push(response.url());
     });
-    await page.route('**/api/world', route => route.fulfill({ contentType: 'application/json', body: world }));
     await page.goto(base + '/?lang=en');
     await page.locator('.onboarding-skip').click();
     await page.getByText('Reduced motion enabled', { exact: true }).waitFor();

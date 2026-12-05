@@ -1,9 +1,77 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
 import { chromium, firefox, webkit } from 'playwright';
+import { watchRuntimeServices } from './static-requests.mjs';
 
 const base = process.env.ATLAS_URL;
 if (!base) throw new Error('Run through with-preview.mjs');
 const splash = page => page.locator('#splash-dialog');
+const worldBytes = await readFile(new URL('../public/data/myth-world.json', import.meta.url));
+const worldVersion = createHash('sha256').update(worldBytes).digest('hex');
+const world = JSON.parse(worldBytes);
+const brokenWorlds = [
+  ['404', { status: 404 }],
+  ['invalid JSON', { body: '{' }],
+  ['empty object', { json: {} }],
+  ['missing revision', { json: { ...world, revision: undefined } }],
+  ['missing coordinate note', { json: { ...world, coordinate_note: undefined } }],
+  ['wrong chapter order', { json: { ...world, stages: [...world.stages].reverse() } }],
+  ['previous revision', { json: { ...world, revision: 'previous-release' } }],
+];
+
+async function verifyBootFailures(context) {
+  for (const [index, [label, response]] of brokenWorlds.entries()) {
+    const page = await context.newPage();
+    const url = `${base}?chapter=01&lang=zh&${index % 2 ? 'nosplash' : 'splash=1'}#world`;
+    try {
+      await page.route('**/data/myth-world.json*', async route => {
+        const version = new URL(route.request().url()).searchParams.get('v');
+        await route.fulfill(version === worldVersion ? { contentType: 'application/json', ...response } : { status: 409 });
+      }, { times: 1 });
+      const dataResponse = page.waitForResponse(request => new URL(request.url()).pathname.endsWith('/data/myth-world.json'));
+      await page.goto(url);
+      assert.equal(new URL((await dataResponse).url()).searchParams.get('v'), worldVersion, 'World data URL matches the build content');
+      const retry = page.getByRole('button', { name: '重新加载' });
+      await retry.waitFor();
+      assert.ok(await retry.evaluate(button => button === document.activeElement), label);
+      await page.locator('#splash-placeholder').click();
+      await page.keyboard.press('Escape');
+      assert.ok(await retry.isVisible() && await retry.isEnabled(), label);
+      if (index < 2) {
+        await retry.click();
+        if (index === 0) {
+          await page.locator('#splash-enter').filter({ hasText: '进入网站' }).press('Enter');
+          await splash(page).waitFor({ state: 'detached' });
+        }
+        await page.locator('.brand-replay').waitFor();
+        const expected = new URL(url);
+        const actual = new URL(page.url());
+        assert.equal(actual.pathname, expected.pathname, 'Reload preserves the Pages base path');
+        assert.equal(actual.hash, expected.hash, 'Reload preserves the anchor');
+        assert.deepEqual([...actual.searchParams].sort(), [...expected.searchParams].sort(), 'Reload preserves the query parameters');
+      }
+    } finally {
+      await page.close();
+    }
+  }
+
+  const slowPage = await context.newPage();
+  let releaseResponse;
+  const pendingResponse = new Promise(resolve => { releaseResponse = resolve; });
+  try {
+    await slowPage.route('**/data/myth-world.json*', async route => {
+      await pendingResponse;
+      await route.abort().catch(() => {});
+    });
+    await slowPage.goto(`${base}?nosplash`, { waitUntil: 'domcontentloaded' });
+    await slowPage.getByRole('button', { name: '重新加载' }).waitFor({ timeout: 30_000 });
+    assert.equal(await slowPage.locator('.brand-replay').count(), 0);
+  } finally {
+    releaseResponse();
+    await slowPage.close();
+  }
+}
 
 for (const name of (process.env.ATLAS_BROWSERS || 'chromium,webkit').split(',')) {
   const browser = await ({ chromium, firefox, webkit }[name]).launch();
@@ -23,6 +91,7 @@ for (const name of (process.env.ATLAS_BROWSERS || 'chromium,webkit').split(','))
     };
 
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const unexpectedRequests = watchRuntimeServices(context);
 
     // 1. First visit: any click in the window ends the opening.
     const page = await openSplash(context);
@@ -45,7 +114,8 @@ for (const name of (process.env.ATLAS_BROWSERS || 'chromium,webkit').split(','))
 
     // 3. The enter button and Escape keep working.
     const buttonPage = await openSplash(context, '?splash=1');
-    await buttonPage.locator('#splash-enter').click();
+    assert.ok(await buttonPage.locator('#splash-enter').evaluate(button => button === document.activeElement), 'The enter action receives focus');
+    await buttonPage.keyboard.press('Enter');
     await splash(buttonPage).waitFor({ state: 'detached', timeout: 15000 });
     assert.equal(await buttonPage.evaluate(() => document.documentElement.dataset.splash), 'done', 'Enter button still closes the splash');
     await buttonPage.close();
@@ -93,9 +163,11 @@ for (const name of (process.env.ATLAS_BROWSERS || 'chromium,webkit').split(','))
     assert.equal(await filmPage.locator('a.back-home').count(), 0, 'Skip returns to the atlas');
     await filmPage.close();
 
+    await verifyBootFailures(context);
+    assert.deepEqual(unexpectedRequests, [], 'The app does not request a runtime API or online tiles');
     await context.close();
     assert.deepEqual(errors, []);
-    console.log(`PASS ${name}: click-anywhere skip, enter button, Escape, explicit skip, deep links, reduced motion and replay without remount`);
+    console.log(`PASS ${name}: splash controls, replay without remount, malformed and stale world data, startup deadline, and reload with deep links`);
   } finally {
     await browser.close();
   }

@@ -58,14 +58,18 @@ const stableCamera = page => page.evaluate(() => new Promise((resolve, reject) =
   };
   requestAnimationFrame(tick);
 }));
-async function sealPoint(page, name, active) {
-  return page.locator('.myth-map-canvas').evaluate((node, { name, active }) => {
+async function jingweiPoint(page, sealName) {
+  return page.locator('.myth-map-canvas').evaluate((node, sealName) => {
     const view = JSON.parse(node.dataset.view), box = node.getBoundingClientRect();
+    const x = view.size[0] / 2 + (900 - view.center[0]) / view.resolution;
+    const y = view.size[1] / 2 - (245 - view.center[1]) / view.resolution;
+    if (!sealName) return { x: box.left + x, y: box.top + y };
     const context = document.createElement('canvas').getContext('2d');
-    context.font = `${active ? 'bold 14px' : '13px'} ${document.documentElement.lang === 'en' ? '"Source Sans 3 Variable", Arial, sans-serif' : '"Noto Serif SC", SimSun, serif'}`;
-    return { x: box.left + view.size[0] / 2 + (900 - view.center[0]) / view.resolution - context.measureText(name).width / 2 - 9,
-      y: box.top + view.size[1] / 2 - (245 - view.center[1]) / view.resolution - 20 };
-  }, { name, active });
+    context.font = `bold 14px ${document.documentElement.lang === 'en' ? '"Source Sans 3 Variable", Arial, sans-serif' : '"Noto Serif SC", SimSun, serif'}`;
+    const halfLabel = context.measureText(sealName).width / 2;
+    const offsetX = Math.min(Math.max(0, halfLabel + 20 - x), view.size[0] - x - halfLabel - 8);
+    return { x: box.left + x + offsetX - halfLabel - 9, y: box.top + y - 20 };
+  }, sealName);
 }
 async function sealInk(page, point) {
   return page.evaluate(({ x, y }) => [...document.querySelectorAll('.myth-map-canvas .ol-layer canvas')].reduce((sum, node) => {
@@ -80,7 +84,8 @@ async function sealInk(page, point) {
 try {
   for (const locale of ['zh', 'en']) for (const width of [1440, 390, 320, 844]) {
     console.log(`Checking reading seals ${locale} ${width}: ${width === 390 ? 'touch' : 'mouse'}`);
-    const context = await browser.newContext({ viewport: { width, height: width === 844 ? 390 : 1000 }, reducedMotion: 'reduce', hasTouch: width <= 390 });
+    const height = width === 844 ? 390 : 1000;
+    const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce', hasTouch: width <= 390 });
     const page = await context.newPage();
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(`${base}?chapter=03&lang=${locale}&item=03-04`);
@@ -101,16 +106,16 @@ try {
     else await page.mouse.click(box.x + box.width - 20, box.y + 20);
     await page.locator('.ink-hover-card').waitFor({ state: 'hidden' }); await settle(page);
     const view = await stableCamera(page);
-    let idlePoint, idleInk;
-    const paintDeadline = Date.now() + 5000;
-    do {
-      await settle(page);
-      idlePoint = await sealPoint(page, name, false);
-      idleInk = await sealInk(page, idlePoint);
-    } while (idleInk <= 4 && Date.now() < paintDeadline);
-    assert.ok(idleInk > 4, 'A red seal is actually painted beside the name');
+    const idlePoint = await jingweiPoint(page);
+    const inkBeforePreview = await sealInk(page, await jingweiPoint(page, name));
     if (width === 390) await page.touchscreen.tap(idlePoint.x, idlePoint.y);
-    else await page.mouse.move(idlePoint.x, idlePoint.y);
+    else {
+      if (width > 768 && height > 480) {
+        await page.mouse.move(idlePoint.x, idlePoint.y);
+        await page.locator('.ink-hover-card').waitFor();
+      }
+      await page.mouse.click(idlePoint.x, idlePoint.y);
+    }
     await page.locator('.ink-hover-card').waitFor(); await settle(page);
     assert.equal(await page.locator('.preview-body p').textContent(), storySummary('03-04', locale), 'Preview starts with the plain-language story');
     assert.equal(await page.locator('.ink-hover-card>.content-origin').getAttribute('data-origin'), 'shanhaijing');
@@ -122,9 +127,15 @@ try {
       const r = node.getBoundingClientRect(), c = node.closest('.ink-hover-card').getBoundingClientRect();
       return r.top >= c.top && r.bottom <= c.bottom && r.left >= c.left && r.right <= c.right && (node.tagName !== 'BUTTON' || r.height >= 44 && r.width >= 44);
     })), 'Artwork stays inside the card and actions retain 44px targets');
-    assert.equal(await page.locator('.ink-hover-card b').textContent(), name, 'The seal selects its own entry');
+    assert.equal(await page.locator('.ink-hover-card b').textContent(), name, 'The marker selects its own entry');
     assert.equal(await stableCamera(page), view, 'Reading feedback does not move the map');
-    assert.ok(await sealInk(page, await sealPoint(page, name, true)) > idleInk, 'Hover and touch gently strengthen the seal');
+    let activeInk;
+    const paintDeadline = Date.now() + 5000;
+    do {
+      await settle(page);
+      activeInk = await sealInk(page, await jingweiPoint(page, name));
+    } while (activeInk <= inkBeforePreview + 4 && Date.now() < paintDeadline);
+    assert.ok(activeInk > inkBeforePreview + 4, 'Selecting an entry paints its red location seal');
     await page.locator('.map-reading-hint').waitFor();
     assert.ok(await page.locator('.map-reading-hint').evaluate(node => node.getBoundingClientRect().right <= innerWidth), 'The idle map shows its complete reading hint');
     await page.locator('.myth-map-wrap').screenshot({ path: filename(`reading-seal-active-${locale}-${width}.png`) });
@@ -133,7 +144,7 @@ try {
     assert.ok(await page.locator('.myth-map-wrap').evaluate(node => node === document.activeElement), 'Closing a preview returns focus to the map');
     assert.equal(await stableCamera(page), view, 'Closing the preview preserves the camera');
     await page.locator('.myth-map-canvas').scrollIntoViewIfNeeded();
-    const reopenPoint = await sealPoint(page, name, false);
+    const reopenPoint = await jingweiPoint(page);
     await page.mouse.click(reopenPoint.x, reopenPoint.y);
     await page.locator('.ink-hover-card').waitFor();
     await page.waitForTimeout(350); // OpenLayers confirms a single click after its double-click window.
@@ -157,7 +168,7 @@ try {
       await page.mouse.wheel(0, 2200);
       await stableCamera(page);
       await settle(page);
-      const storyPoint = await sealPoint(page, name, false);
+      const storyPoint = await jingweiPoint(page);
       await page.mouse.click(storyPoint.x, storyPoint.y);
       await page.locator('.ink-hover-card').waitFor();
       await page.waitForTimeout(350);

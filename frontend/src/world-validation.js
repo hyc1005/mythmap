@@ -6,13 +6,17 @@ const text = value => typeof value === 'string' && value.trim().length > 0;
 const point = value => Array.isArray(value) && value.length === 2 && value.every(Number.isFinite)
   && value[0] >= 0 && value[0] <= 1200 && value[1] >= 0 && value[1] <= 800;
 
-export function validateWorld(data, bundled) {
-  requireValue(data && data.revision === bundled.revision, 'incompatible revision');
+const chapterOrder = ['00', '01', '02', '03', '04', '05', '06', '07'];
+
+export function validateWorld(data, expectedRevision) {
+  requireValue(text(data?.revision), 'missing revision');
+  requireValue(!expectedRevision || data.revision === expectedRevision, 'incompatible revision');
+  requireValue(text(data.coordinate_note), 'missing coordinate note');
   requireValue(data.coordinate_system === 'diagram-units', 'coordinate system');
   const groups = ['stages', 'regions', 'terrain', 'places', 'relations', 'domains', 'beasts', 'natural_features', 'passages', 'text_entities'];
   for (const key of groups) requireValue(Array.isArray(data[key]), `${key} must be an array`);
-  requireValue(data.stages.length === bundled.stages.length && data.stages.every((stage, i) => stage?.id === bundled.stages[i].id), 'chapter order');
-  const chapters = new Set(data.stages.map(stage => stage.id));
+  requireValue(data.stages.length === chapterOrder.length && chapterOrder.every((id, i) => data.stages[i]?.id === id), 'chapter order');
+  const chapters = new Set(chapterOrder);
   const ids = new Set();
   for (const key of groups.filter(key => key !== 'relations')) {
     for (const record of data[key]) {
@@ -43,7 +47,9 @@ export function validateWorld(data, bundled) {
   for (const item of data.natural_features) requireValue(places.has(item.context_place_id) && !('x' in item) && !('y' in item), `${item.id}: context place/diagram coordinates`);
   for (const item of [...data.beasts, ...data.text_entities, ...data.natural_features]) {
     if (item.context_place_id) requireValue(places.has(item.context_place_id), `${item.id}: unknown context place`);
-    for (const id of item.context_place_ids || []) requireValue(places.has(id), `${item.id}: unknown additional place`);
+    if (item.context_place_ids !== undefined) {
+      requireValue(Array.isArray(item.context_place_ids) && item.context_place_ids.every(id => places.has(id)), `${item.id}: unknown additional place`);
+    }
   }
   for (const relation of data.relations) requireValue(relation && places.has(relation.from) && places.has(relation.to) && text(relation.label), 'relation endpoint/label');
   return data;

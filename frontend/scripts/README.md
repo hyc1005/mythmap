@@ -19,7 +19,7 @@
 | `verify-paper-interactions.mjs`（`npm run verify:paper`） | Chromium/WebKit 的纸色标签、语言宽度、折叠/键盘/快速反向及全文 1.2 秒显现；当前为本地入口，尚未加入 Actions 矩阵 |
 | `verify-nanshan.mjs`、`verify-xishan.mjs`／`verify-xishan-complete.mjs`、`verify-beishan.mjs`、`verify-dongshan.mjs`、`verify-zhongshan.mjs` | 各山经的内容与交互回归 |
 | `verify-repairs.mjs`、`verify-discovery.mjs`、`verify-ux.mjs`、`verify-playback-speed.mjs` | 修复项、发现入口、操作与播放倍率 |
-| `mock-tianditu.mjs` | 浏览器测试的模拟瓦片助手；不是线上底图 |
+| `static-requests.mjs` | 记录浏览器测试中出现的旧 API 或在线地图请求 |
 | `publish-files.mjs` | Vite发布资源清单助手；不是独立验收命令 |
 
 ```bash

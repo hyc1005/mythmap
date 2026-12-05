@@ -2,9 +2,11 @@ import GeoJSON from 'ol/format/GeoJSON';
 import VectorSource from 'ol/source/Vector';
 import { Fill, Stroke, Style, Text } from 'ol/style';
 import { assetUrl } from './asset-url';
+import { fetchJson } from './fetch-json';
 
 export const naturalEarthPath = '/data/geography/natural-earth-50m-v5.1.2.geojson';
 export const naturalEarthFeatureCount = 2293;
+const BASEMAP_TIMEOUT_MS = 20_000;
 const format = new GeoJSON();
 // Let the same paper grain show through land and water without changing geometry.
 const land = new Style({ fill: new Fill({ color: 'rgba(249,237,211,.67)' }), stroke: new Stroke({ color: '#625140', width: 1 }) });
@@ -33,11 +35,10 @@ export function naturalEarthLabelStyle(feature, resolution, locale) {
 
 export function createNaturalEarthSource(signal, onLoad, onError) {
   const source = new VectorSource({ attributions: '<a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth</a>' });
+  const url = new URL(assetUrl(naturalEarthPath), location.href);
+  url.searchParams.set('v', import.meta.env.BASEMAP_VERSION);
   source.setLoader((extent, resolution, projection, success, failure) => {
-    fetch(assetUrl(naturalEarthPath), { signal }).then(response => {
-      if (!response.ok) throw new Error('Local basemap unavailable');
-      return response.json();
-    }).then(data => {
+    fetchJson(url, BASEMAP_TIMEOUT_MS, signal).then(data => {
       if (signal.aborted) return;
       if (data.type !== 'FeatureCollection' || data.features?.length !== naturalEarthFeatureCount) throw new Error('Local basemap data mismatch');
       const features = format.readFeatures(data, { dataProjection: 'EPSG:4326', featureProjection: projection });

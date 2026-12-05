@@ -1,5 +1,6 @@
 import { captureBrowserFailure } from './browser-diagnostics.mjs';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFile, mkdir } from 'node:fs/promises';
 import { chromium, firefox, webkit } from 'playwright';
 import { mockNaturalEarth } from './mock-natural-earth.mjs';
@@ -10,6 +11,8 @@ import { referenceCollection, validReference, groupReferences, unlocatedStories,
 const base = process.env.ATLAS_URL;
 if (!base) throw new Error('Run through with-preview.mjs');
 const catalog = JSON.parse(await readFile(new URL('../public/data/atlas/catalog.json', import.meta.url), 'utf8'));
+const basemap = await readFile(new URL('../public/data/geography/natural-earth-50m-v5.1.2.geojson', import.meta.url));
+const basemapVersion = createHash('sha256').update(basemap).digest('hex');
 
 assert.equal(catalog.candidates.filter(validReference).length, 28);
 const references = geographicReferences(catalog);
@@ -414,6 +417,19 @@ for (const name of (process.env.ATLAS_BROWSERS || 'chromium,webkit').split(','))
     await geo(page).locator('[data-basemap-state=ready]').waitFor();
     assert.equal(await geo(page).locator('.geo-load-status').count(), 0);
 
+    network.hold = new Promise(resolve => { releaseTiles = resolve; });
+    try {
+      await page.goto(`${base}?chapter=03&lang=zh`);
+      await mode(page, 'zh', true);
+      const retry = geo(page).getByRole('button', { name: '重试地理底图' });
+      await retry.waitFor({ timeout: 30_000 });
+      assert.equal(await rows(page).count(), 3, 'Place references survive a timed-out basemap');
+      network.hold = null;
+      releaseTiles();
+      await retry.click();
+      await geo(page).locator('[data-basemap-state=ready]').waitFor();
+    } finally { network.hold = null; releaseTiles(); }
+
     await page.goto(`${base}?chapter=03&lang=zh`);
     await page.evaluate(() => { Element.prototype.requestFullscreen = () => Promise.reject(new Error('Injected fullscreen denial')); });
     await page.locator('.map-fullscreen').click(); await page.locator('.is-fallback-fullscreen').waitFor();
@@ -421,9 +437,10 @@ for (const name of (process.env.ATLAS_BROWSERS || 'chromium,webkit').split(','))
     await page.keyboard.press('Escape'); await page.locator('.is-fallback-fullscreen').waitFor({ state: 'detached' });
     assert.deepEqual(network.externalRequests, [], 'Local basemap never requests external map tiles');
     assert.ok(network.requests > 0);
+    assert.deepEqual([...network.versions], [basemapVersion], 'Basemap loads and retries use the version of the distributed file');
     assert.deepEqual(errors, []);
     await context.close();
-    console.log(`PASS ${name}: shared modes/fullscreen, nationwide local Natural Earth coverage (real vector data), independent cameras, bilingual layouts, initial-view reset, nearby clusters with unchanged exports, collapsible evidence/keyboard/state, compact tools, linked place selection/focus, coincident accounts, measurement and local-data failure/malformed-data recovery/slow loading`);
+    console.log(`PASS ${name}: shared modes and fullscreen, local Natural Earth coverage, evidence and exports, versioned requests, and recovery from missing, malformed or timed-out basemap data`);
   } catch (error) {
     await captureBrowserFailure(browser, `geography-${name}`, error);
     throw error;

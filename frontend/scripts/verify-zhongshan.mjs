@@ -6,7 +6,6 @@ import {resolve,sep} from 'node:path';
 import {chromium,webkit} from 'playwright';
 import {worldEntries} from '../src/entries.js';
 import {readExploration} from '../src/exploration.js';
-import {mockTianditu} from './mock-tianditu.mjs';
 
 const json=async path=>JSON.parse(await readFile(new URL(path,import.meta.url),'utf8'));
 const [world,english,inventory,review,scans,snapshot,catalog,generation]=await Promise.all([
@@ -260,7 +259,6 @@ for (const engine of (process.env.ATLAS_BROWSERS || 'chromium,webkit').split(','
   const browser = await ({ chromium, webkit }[engine]).launch();
   try {
     const context = await browser.newContext({ viewport: sizes[1], reducedMotion: 'reduce' });
-    await mockTianditu(context);
     await context.route('https://atlas.test/**', async route => {
       const url = new URL(route.request().url());
       if (!url.pathname.startsWith('/mythmap/')) return route.fulfill({ status: 404, body: 'Wrong base' });

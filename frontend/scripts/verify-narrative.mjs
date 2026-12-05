@@ -196,7 +196,7 @@ try {
     layoutPage.on("pageerror",error=>failures.push(error.message));
     layoutPage.on("response", response => {
       const url = new URL(response.url());
-      if (url.origin === new URL(atlasUrl).origin && response.status() >= 400 && !url.pathname.endsWith('/api/world')) failures.push("HTTP " + response.status() + " " + url.pathname);
+      if (url.origin === new URL(atlasUrl).origin && response.status() >= 400) failures.push("HTTP " + response.status() + " " + url.pathname);
     });
     await installClock(layoutPage);
     await enterAtlas(layoutPage, atlasUrl);
@@ -232,10 +232,11 @@ try {
     await notes.locator('summary').press('Enter');
     await fullNotes.waitFor({ state: 'hidden' });
     await layoutPage.getByRole('button', { name: '播放盘古序章', exact: true }).click();
+    await layoutPage.locator('.pangu-player-wrap').scrollIntoViewIfNeeded();
     await layoutPage.getByRole("button",{name:"暂停盘古序章",exact:true}).waitFor();
     assert.equal(await layoutPage.locator(".myth-intro, .source-note").count(),0);
     assert.equal(await layoutPage.locator("#reading-notes h2").textContent(),"读图与依据");
-    assert.deepEqual(await layoutPage.locator(".myth-header nav a").allTextContents(),["地图","异兽谱","专题巡山录","读图与依据"]);
+    assert.deepEqual(await layoutPage.locator(".myth-header nav a").allTextContents(),["地图","海外南经","异兽谱","专题巡山录","读图与依据"]);
     await layoutPage.screenshot({path:new URL("page-structure-"+width+"x"+height+".png",output).pathname.replace(/^\/([A-Za-z]:)/,"$1")});
     await layoutPage.locator('.bestiary-toggle').click();
     assert.equal(await layoutPage.locator('.beast-group').count(), 36, 'Another batch exposes 24 more name groups');
@@ -346,6 +347,7 @@ try {
   await enterAtlas(page, atlasUrl);
   await page.getByRole('button', { name: '00 盘古开天', exact: true }).waitFor();
   await page.getByRole('button', { name: '播放盘古序章', exact: true }).click();
+    await page.locator('.pangu-player-wrap').scrollIntoViewIfNeeded();
     await page.getByRole('button', { name: '暂停盘古序章', exact: true }).waitFor();
   assert.equal(await page.locator('.timeline-steps button').count(), 8);
   assert.equal(await page.locator('.pangu-layer').first().evaluate(img => img.complete && img.naturalWidth > 0), true);
@@ -365,7 +367,8 @@ try {
   });
   assert.deepEqual([suirenAtlas.width, suirenAtlas.height], [1536, 1024]);
   assert.ok(suirenAtlas.cells.every(cell => cell.visible > 1000 && cell.corners.every(alpha => alpha === 0)), 'six Suiren frames have visible art with transparent margins');
-  assert.equal(await page.getByRole('checkbox').count(), 0);
+  assert.equal(await page.locator('.myth-map-wrap input[type="checkbox"]').count(), 0, 'The prologue omits map layer toggles');
+  assert.equal(await page.getByRole('checkbox', { name: '简化动画', exact: true }).count(), 1, 'Reading notes retain the motion preference');
   await page.locator('.myth-map-wrap').screenshot({ path: new URL('00-pangu-desktop.png', output).pathname.replace(/^\/([A-Za-z]:)/, '$1') });
 
   const panguRatePage = await browser.newPage();
@@ -600,9 +603,12 @@ try {
   });
   await enterAtlas(assetFailure, atlasUrl);
   await assetFailure.locator('.pangu-static-poster').waitFor();
+  await assetFailure.getByRole('button', { name: '播放盘古序章', exact: true }).click();
+  await assetFailure.locator('.pangu-player-wrap').scrollIntoViewIfNeeded();
   await assetFailure.getByRole('button', { name: '重试盘古动态场景', exact: true }).waitFor();
   assert.equal(await assetFailure.getByRole('button', { name: '重试盘古动态场景', exact: true }).count(), 1);
   await assetFailure.getByRole('button', { name: '重试盘古动态场景', exact: true }).click();
+  await assetFailure.locator('.pangu-player-wrap').scrollIntoViewIfNeeded();
   await assetFailure.locator('.pangu-composition').waitFor();
   assert.equal(await assetFailure.locator('.pangu-layer').count(), 3);
   await assetFailure.close();
@@ -670,8 +676,9 @@ try {
       const x = canvasBounds.x + actualView.size[0] / 2 + (record.layout_hint[0] - center[0]) / resolution;
       const y = canvasBounds.y + actualView.size[1] / 2 - (record.layout_hint[1] - center[1]) / resolution;
       if (touch) await chapterPage.touchscreen.tap(x, y);
-      else { await chapterPage.mouse.move(x, y); await chapterPage.mouse.click(x, y); }
+      else await chapterPage.mouse.move(x, y);
       await chapterPage.locator('.ink-hover-card b').filter({ hasText: record.name }).waitFor();
+      if (!touch) await chapterPage.locator('.ink-hover-card').hover();
       await chapterPage.locator('.preview-art').evaluate(image => image.decode());
       assert.equal(await chapterPage.locator('.preview-art').getAttribute('src'), new URL(publishedArtwork(record.artwork, 'preview'), chapterPage.url()).pathname);
       await chapterPage.waitForTimeout(600);
@@ -681,14 +688,20 @@ try {
       assert.ok(text.x >= frame.x - 1 && text.y >= frame.y - 1 && text.x + text.width <= frame.x + frame.width + 1 && text.y + text.height <= frame.y + frame.height + 1);
       assert.ok(art.x >= text.x && art.y >= text.y && art.x + art.width <= text.x + text.width && art.y + art.height <= text.y + text.height);
       await chapterPage.locator('.myth-map-wrap').screenshot({ path: new URL(`${event.id}-${width}x${height}.png`, output).pathname.replace(/^\/([A-Za-z]:)/, '$1') });
-      await chapterPage.locator('.ink-hover-card').hover();
-      await chapterPage.getByRole('button', { name: '展开原文与出处 ↗', exact: true }).click();
+      const readSource = chapterPage.getByRole('button', { name: '展开原文与出处 ↗', exact: true });
+      if (touch) await readSource.tap();
+      else await readSource.click();
       assert.equal(await chapterPage.getByRole('dialog').getAttribute('aria-label'), record.name);
       await chapterPage.locator('.drawer-art').evaluate(image => image.decode());
       assert.equal(await chapterPage.locator('.drawer-art').getAttribute('src'), new URL(publishedArtwork(record.artwork), chapterPage.url()).pathname);
       assert.equal(await chapterPage.locator('.source-link').getAttribute('href'), record.source_url);
       assert.equal(await chapterPage.locator('.preview-art').count(), 0);
       await chapterPage.getByRole('button', { name: '关闭', exact: true }).click();
+      const priorPreview = chapterPage.locator('.ink-hover-card');
+      if (await priorPreview.isVisible()) {
+        await priorPreview.locator('.preview-close').click();
+        await priorPreview.waitFor({ state: 'hidden' });
+      }
     }
     await selectChapter(chapterPage, '04 五帝后期');
     assert.equal(await chapterPage.locator('.preview-art').count(), 0);

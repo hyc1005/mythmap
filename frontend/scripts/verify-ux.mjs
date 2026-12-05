@@ -4,7 +4,6 @@ import { chromium, firefox, webkit } from 'playwright';
 import { storySummary } from '../src/story-summaries.js';
 import { readGeography, explorationUrl } from '../src/exploration.js';
 import { geographicReferences } from '../src/geography.js';
-import { mockTianditu } from './mock-tianditu.mjs';
 import { browserDiagnostics } from './browser-diagnostics.mjs';
 
 const base = process.env.ATLAS_URL;
@@ -31,7 +30,6 @@ for (const name of (process.env.ATLAS_BROWSERS || 'chromium,webkit').split(','))
   try {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
     captureFailure = browserDiagnostics(context, `ux-${name}`);
-    await mockTianditu(context);
     const page = await context.newPage(), errors = [];
     let phase = 'search';
     page.on('pageerror', error => errors.push({ phase, message: (error.stack || error.message).replace(/tk=[^&\s]+/g, 'tk=[redacted]') }));

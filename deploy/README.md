@@ -11,6 +11,7 @@ site/                 # 构建产物（index.html、assets/、data/、字体、�
 一键部署.sh           # Linux 双击入口
 Deploy.ps1            # Windows 检查与启动脚本
 deploy.sh             # Linux / macOS 检查与启动脚本
+serve.py              # 本地静态服务及首页探测
 SHA256SUMS            # site/ 全文件摘要
 README.md             # 本说明
 ```
@@ -25,7 +26,7 @@ README.md             # 本说明
 一键部署.cmd 8090
 ```
 
-首次运行会检查 PowerShell、Python 3、必需文件、SHA256SUMS、端口，然后要求确认。关闭窗口或按 `Ctrl+C` 停止。
+首次运行会检查 PowerShell、Python 3.10+、文件和端口，然后要求确认。首页探测成功后打开浏览器。关闭窗口或按 `Ctrl+C` 停止。
 
 ### macOS / Linux：双击或终端
 
@@ -48,12 +49,12 @@ powershell -ExecutionPolicy Bypass -File .\Deploy.ps1 -Mode copy -Target D:\www\
 ./deploy.sh copy /var/www/mythmap
 ```
 
-首次运行会检查 Python 3、必需文件、SHA256SUMS、端口/目标目录，然后要求确认。`FORCE=1` / `-Force` 可跳过确认。
+复制模式检查文件、SHA-256 和目标目录，无需 Python。`FORCE=1` / `-Force` 可跳过确认。
 
 ## 检查了什么
 
-- 环境：PowerShell 5.1+ 或 bash + Python 3。
-- 完整性：`site/index.html`、`site/opening-film.html`、`site/data/myth-world.json`、`site/assets` 存在；`SHA256SUMS` 全量匹配。
+- 环境使用 PowerShell 5.1+ 或 Bash。启动本地服务还需 Python 3.10+。
+- 校验要求 `site/` 文件集合与 `SHA256SUMS` 完全一致，每个文件的 SHA-256 都必须匹配。
 - 目标：端口未被占用；复制目标可写且为空（否则需 `-Force`/`FORCE=1`）。
 - 确认：显示站点大小和校验文件数，人工确认后才启动/复制。
 
@@ -74,7 +75,7 @@ location / {
 
 `site/` 内是构建产物；不要把它提交回源码仓库。
 
-在仓库根目录运行 `powershell -ExecutionPolicy Bypass -File deploy/make-package.ps1` 可用 Python 3 创建部署 ZIP。默认输出到 `output/deploy/static-日期-提交号/`。再次打包时可用 `-OutputDirectory` 指定新目录。
+在仓库根目录安装前端依赖后，运行 `powershell -ExecutionPolicy Bypass -File deploy/make-package.ps1` 创建部署 ZIP。默认输出到 `output/deploy/static-日期-提交号/`。再次打包时可用 `-OutputDirectory` 指定新目录。打包器会复核归档的文件列表和摘要，`-SkipBuild` 使用暂存区原有清单进行校验。
 
 ## 回滚
 

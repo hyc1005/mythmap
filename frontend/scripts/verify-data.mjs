@@ -5,7 +5,8 @@ import { readExploration, explorationUrl } from '../src/exploration.js';
 import { validateWorld } from '../src/world-validation.js';
 import { playbackState } from '../src/playback.js';
 import { contentOrigin } from '../src/content-provenance.js';
-import { geographicReferences } from '../src/geography.js';
+import { geographicReferences, validReference } from '../src/geography.js';
+import { httpsUrl } from '../src/external-url.js';
 
 const read = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
 const world = await read('../public/data/myth-world.json');
@@ -56,6 +57,9 @@ for (const [id, translation] of Object.entries(english)) {
   }
 }
 const catalog = await read('../public/data/atlas/catalog.json');
+const associations = await read('../src/geography-associations.json');
+const overseas = await read('../src/overseas-south.json');
+assert.ok(httpsUrl(overseas.revision), 'Overseas South: HTTPS revision URL');
 assert.equal(contentOrigin('01-01').family, 'other_classic', 'Pangu is not attributed to the Shanhaijing');
 assert.equal(contentOrigin('01-02').family, 'other_classic', 'Nuwa creating humans keeps its actual book family');
 assert.equal(contentOrigin('03-04').family, 'shanhaijing');
@@ -70,11 +74,12 @@ const animations = await read('../public/data/atlas/story-animations.json');
 const journey = await read('../public/data/atlas/kuafu-journey.json');
 const optimized = await read('../src/optimized-assets.json');
 const previews = await read('../src/preview-assets.json');
-validateWorld(world, world);
+validateWorld(world);
 for (const mutate of [data => data.domains[0].place_id = 'missing', data => data.places[0].x = NaN,
-  data => data.stages[1].extent = [20, 0, 10, 50], data => data.beasts[0].name = '', data => data.revision = 'incompatible']) {
+  data => data.stages[1].extent = [20, 0, 10, 50], data => data.beasts[0].name = '', data => delete data.revision,
+  data => data.revision = 'incompatible', data => delete data.coordinate_note, data => data.stages.reverse()]) {
   const invalid = structuredClone(world); mutate(invalid);
-  assert.throws(() => validateWorld(invalid, world), /Invalid world/);
+  assert.throws(() => validateWorld(invalid, world.revision), /Invalid world/);
 }
 assert.equal(playbackState({ error: true, ready: true }), 'error');
 assert.equal(playbackState({ ready: true, reduced: true }), 'manual');
@@ -82,10 +87,11 @@ assert.equal(playbackState({ ready: true, complete: true, reduced: true }), 'com
 assert.equal(playbackState({ ready: true, blocked: true }), 'paused');
 
 function unique(items, name) {
-  const ids = items.map(item => item.id).filter(Boolean);
+  const ids = items.map(item => item.id);
+  assert.ok(ids.every(id => typeof id === 'string' && id.trim()), `${name}: missing ID`);
   assert.equal(new Set(ids).size, ids.length, `${name}: duplicate ID`);
 }
-for (const [name, items] of Object.entries(world)) if (Array.isArray(items)) unique(items, name);
+for (const [name, items] of Object.entries(world)) if (Array.isArray(items) && name !== 'relations') unique(items, name);
 for (const [name, items] of Object.entries(catalog)) if (Array.isArray(items)) unique(items, name);
 unique(animations.stories, 'animations');
 const stages = new Set(world.stages.map(stage => stage.id));
@@ -93,6 +99,35 @@ const events = new Set(catalog.events.map(event => event.id));
 const places = new Set(world.places.map(place => place.id));
 const people = new Set(catalog.people.map(person => person.id));
 const sources = new Set(catalog.sources.map(source => source.id));
+const eventById = new Map(catalog.events.map(event => [event.id, event]));
+const candidateIds = new Set(catalog.candidates.map(item => item.id));
+assert.deepEqual(catalog.stages.map(stage => stage.id), world.stages.map(stage => stage.id), 'Catalog chapter order');
+assert.ok(associations.evidence_updates && Object.getPrototypeOf(associations.evidence_updates) === Object.prototype, 'Geography evidence updates must be an object');
+for (const id of Object.keys(associations.evidence_updates)) assert.ok(candidateIds.has(id), `Unknown geography evidence update: ${id}`);
+const rawReferences = [...catalog.candidates, ...associations.features];
+unique(rawReferences, 'geographic references');
+for (const item of rawReferences) {
+  const props = item.properties;
+  const event = eventById.get(props.entity_id);
+  assert.ok(event && stages.has(props.stage_id) && props.stage_id === event.properties.stage_id, `${item.id}: invalid event or chapter`);
+  assert.ok(validReference(item), `${item.id}: invalid geometry or verification status`);
+  assert.ok(httpsUrl(props.coordinate_source), `${item.id}: invalid coordinate source URL`);
+  for (const id of props.source_ids || []) assert.ok(sources.has(id), `${item.id}: unknown source ${id}`);
+}
+assert.equal(references.length, rawReferences.length, 'Every geographic reference remains valid after evidence updates');
+for (const item of references) {
+  const props = item.properties;
+  assert.ok(Array.isArray(props.evidence), `${item.id}: invalid evidence list`);
+  for (const evidence of props.evidence) assert.ok(httpsUrl(evidence.url), `${item.id}: invalid evidence URL`);
+  if (props.account) {
+    assert.ok(Array.isArray(props.account.source_urls) && props.account.source_urls.length > 0, `${item.id}: missing account sources`);
+    assert.ok(props.account.source_urls.every(url => props.evidence.some(evidence => evidence.url === url)), `${item.id}: unresolved account source`);
+  }
+  assert.equal(props.stage_id, eventById.get(props.entity_id)?.properties.stage_id, `${item.id}: invalid merged event or chapter`);
+  assert.ok(httpsUrl(props.coordinate_source), `${item.id}: invalid merged coordinate source URL`);
+}
+unique(overseas.records, 'Overseas South excerpts');
+assert.ok(world.beasts.some(record => record.id === 'beast-bifang'), 'Overseas South Bifang cross-reference resolves');
 for (const stage of catalog.stages) for (const id of stage.event_ids) {
   assert.ok(events.has(id), `${stage.id}: unknown event ${id}`);
   assert.equal(catalog.events.find(event => event.id === id).properties.stage_id, stage.id);

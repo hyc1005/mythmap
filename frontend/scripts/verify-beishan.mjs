@@ -7,7 +7,6 @@ import { resolve } from 'node:path';
 import { chromium, webkit } from 'playwright';
 import { worldEntries } from '../src/entries.js';
 import { readExploration } from '../src/exploration.js';
-import { mockTianditu } from './mock-tianditu.mjs';
 
 const json = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
 const [world, english, inventory, review, scans, snapshot, catalog] = await Promise.all([
@@ -314,7 +313,6 @@ for (const engine of (process.env.ATLAS_BROWSERS || 'chromium,webkit').split(','
   try {
     const context = await bounded(browser.newContext({ viewport: sizes[1], reducedMotion: 'reduce' }), 'Northern context setup');
     captureFailure = browserDiagnostics(context, `northern-${engine}`);
-    await bounded(mockTianditu(context), 'Northern basemap mock setup');
     await bounded(context.addInitScript(origin => {
       if (location.origin === origin) localStorage.setItem('shanhai-onboarding-v1', '1');
     }, new URL(base).origin), 'Northern init script');

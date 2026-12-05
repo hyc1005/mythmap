@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from datetime import date
 import hashlib
 import json
 from pathlib import Path
@@ -14,6 +15,10 @@ ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / 'output/legacy-atlas'
 ATLAS = PUBLIC / 'atlas'
 RAW = ROOT / 'data/myth-atlas-inputs'
+BASEMAP_HASHES = {
+    'ne_110m_land.geojson': 'e3111cf443bd8c3bdf559f00bcd5b2368b0c0e038f1b1f8c7d06034be1b6198d',
+    'ne_110m_rivers_lake_centerlines.geojson': 'ea65af3cd9dc139bff9b13eac83a89a854e3d6abb07f196f0ed31ce8ebc0835b',
+}
 REVISION = 'myth-atlas-2026-09-30-v1'
 TITLES = ['创世阶段', '三皇五氏', '炎黄时期', '五帝后期', '禹夏时期', '夏商之际', '周穆王西巡']
 SUBTITLES = ['混沌初分 · 天地成形', '取火构木 · 文明起源', '部落传说 · 战争与追寻', '颛顼尧舜 · 日月与息壤', '治水涂山 · 禹启叙事', '有穷少康 · 夏商之际', '西征山海 · 昆仑瑶池']
@@ -75,18 +80,23 @@ def fetch_json(url: str):
         return json.load(response)
 
 
+def verify_basemap_inputs():
+    for name, expected in BASEMAP_HASHES.items():
+        path = RAW / name
+        if not path.is_file() or hashlib.sha256(path.read_bytes().replace(b'\r\n', b'\n')).hexdigest() != expected:
+            raise ValueError(f'{name}: restore the pinned Natural Earth source from the repository')
+
+
 def prepare_inputs(source: Path):
+    verify_basemap_inputs()
     RAW.mkdir(parents=True, exist_ok=True)
     for file in sorted(source.glob('*.geojson')):
         dest = RAW / file.name
         if not dest.exists():
             shutil.copy2(file, dest)
-    for kind in ['land', 'rivers_lake_centerlines']:
-        dest = RAW / f'ne_110m_{kind}.geojson'
-        if not dest.exists():
-            write(dest, fetch_json(f'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_{kind}.geojson'))
     cache_path = RAW / 'modern-reference-places.json'
     cache = read(cache_path) if cache_path.exists() else {}
+    failed = []
     for label in dict.fromkeys(label for regions in REGIONS.values() for label, _ in regions):
         if label in cache and cache[label].get('query') == REFERENCE_QUERIES.get(label, label):
             continue
@@ -94,13 +104,19 @@ def prepare_inputs(source: Path):
         url = 'https://nominatim.openstreetmap.org/search?' + urllib.parse.urlencode({'q': query, 'format': 'jsonv2', 'limit': 1, 'countrycodes': 'cn'})
         try:
             result = fetch_json(url)
-            cache[label] = {'query': query, 'query_url': url, 'accessed_on': '2026-09-30', 'result': result[0] if result else None}
-        except Exception as exc:
+            if not isinstance(result, list):
+                raise ValueError('Expected a place result list')
+            cache[label] = {'query': query, 'query_url': url, 'accessed_on': date.today().isoformat(), 'result': result[0] if result else None}
+        except (OSError, ValueError) as exc:
+            failed.append(label)
             print(f'No verified reference for {label}: {exc}', flush=True)
+            time.sleep(1.1)
             continue
         write(cache_path, cache)
         print(f'Reference: {label}', flush=True)
         time.sleep(1.1)
+    if failed:
+        raise ValueError('Place refresh did not complete: ' + ', '.join(failed))
 
 
 def collection(features, note=''):
@@ -108,6 +124,7 @@ def collection(features, note=''):
 
 
 def build():
+    verify_basemap_inputs()
     from shapely.geometry import box, mapping, shape
 
     originals = [f for i in range(1, 9) for file in RAW.glob(f'{i:02d}_*.geojson') for f in read(file)['features']]
