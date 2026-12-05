@@ -676,7 +676,7 @@ try {
       const x = canvasBounds.x + actualView.size[0] / 2 + (record.layout_hint[0] - center[0]) / resolution;
       const y = canvasBounds.y + actualView.size[1] / 2 - (record.layout_hint[1] - center[1]) / resolution;
       if (touch) await chapterPage.touchscreen.tap(x, y);
-      else { await chapterPage.mouse.move(x, y); await chapterPage.mouse.click(x, y); }
+      else await chapterPage.mouse.move(x, y);
       await chapterPage.locator('.ink-hover-card b').filter({ hasText: record.name }).waitFor();
       await chapterPage.locator('.preview-art').evaluate(image => image.decode());
       assert.equal(await chapterPage.locator('.preview-art').getAttribute('src'), new URL(publishedArtwork(record.artwork, 'preview'), chapterPage.url()).pathname);
@@ -695,6 +695,11 @@ try {
       assert.equal(await chapterPage.locator('.source-link').getAttribute('href'), record.source_url);
       assert.equal(await chapterPage.locator('.preview-art').count(), 0);
       await chapterPage.getByRole('button', { name: '关闭', exact: true }).click();
+      const priorPreview = chapterPage.locator('.ink-hover-card');
+      if (await priorPreview.isVisible()) {
+        await priorPreview.locator('.preview-close').click();
+        await priorPreview.waitFor({ state: 'hidden' });
+      }
     }
     await selectChapter(chapterPage, '04 五帝后期');
     assert.equal(await chapterPage.locator('.preview-art').count(), 0);
