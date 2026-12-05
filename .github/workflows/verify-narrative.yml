@@ -2,6 +2,11 @@ name: Verify complete story playback
 
 on:
   workflow_call:
+    outputs:
+      world_sha:
+        value: ${{ jobs.build.outputs.world_sha }}
+      basemap_sha:
+        value: ${{ jobs.build.outputs.basemap_sha }}
 
 permissions:
   contents: read
@@ -37,6 +42,8 @@ jobs:
           python ../data/audit_shanhaijing.py --check
           python ../data/build_source_inventory.py --check
           python ../data/build_overseas_south.py --check
+          python ../data/build_semantic_tags.py --check
+          python ../data/prepare_nanshan_scans.py --check
           python ../data/english_review.py
           python ../data/build_geography_basemap.py --check
       - run: npm run verify:assets
@@ -84,6 +91,8 @@ jobs:
     timeout-minutes: 15
     outputs:
       base: ${{ steps.path.outputs.base }}
+      world_sha: ${{ steps.data.outputs.world_sha }}
+      basemap_sha: ${{ steps.data.outputs.basemap_sha }}
     defaults:
       run:
         working-directory: frontend
@@ -116,6 +125,11 @@ jobs:
           echo "base=$base" >> "$GITHUB_OUTPUT"
       - run: npm run build -- --base "${{ steps.path.outputs.base }}"
       - run: npm run verify:publish
+      - name: Record the verified data digests
+        id: data
+        run: |
+          echo "world_sha=$(sha256sum dist/data/myth-world.json | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+          echo "basemap_sha=$(sha256sum dist/data/geography/natural-earth-50m-v5.1.2.geojson | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
       - name: Upload browser verification build
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

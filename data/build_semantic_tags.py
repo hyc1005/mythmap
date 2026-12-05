@@ -13,14 +13,17 @@ Rules follow docs/depth-roadmap.md 4.2:
 - tag each field separately so commentary text is not glued onto the passage
 """
 
-import io
+import argparse
+import hashlib
 import json
 import re
+from pathlib import Path
 
-ROOT = r'D:\testfileplace\gpttry02\webgisfinal'
-WORLD = ROOT + r'\frontend\public\data\myth-world.json'
-META = ROOT + r'\frontend\src\bestiary-metadata.json'
-OUT = ROOT + r'\frontend\src\bestiary-semantic-tags.json'
+ROOT = Path(__file__).resolve().parents[1]
+WORLD = ROOT / 'frontend/public/data/myth-world.json'
+META = ROOT / 'frontend/src/bestiary-metadata.json'
+OUT = ROOT / 'frontend/src/bestiary-semantic-tags.json'
+REVIEWS = ROOT / 'data/bestiary-semantic-reviews.json'
 
 VARIANT = str.maketrans({
     '禦': '御', '見': '见', '動': '动', '訛': '讹', '靣': '面', '蟲': '虫',
@@ -100,18 +103,18 @@ def dedupe(items):
     return sorted(result, key=lambda item: (item['tag'], item['match']))
 
 
-def previous_entries():
-    try:
-        with io.open(OUT, encoding='utf-8') as handle:
-            return json.load(handle).get('entries', {})
-    except FileNotFoundError:
-        return {}
+def review_digest(entry):
+    content = {key: entry[key] for key in ('basis', 'effect', 'omen')}
+    return hashlib.sha256(json.dumps(content, sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
 
 
 def main():
-    world = json.load(io.open(WORLD, encoding='utf-8'))
-    meta = json.load(io.open(META, encoding='utf-8'))
-    previous = previous_entries()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--check', action='store_true')
+    args = parser.parse_args()
+    world = json.loads(WORLD.read_bytes())
+    meta = json.loads(META.read_bytes())
+    reviews = json.loads(REVIEWS.read_bytes())
     items = world['beasts'] + [item for item in world.get('text_entities', []) if item.get('kind') == 'deity']
 
     entries = {}
@@ -140,12 +143,11 @@ def main():
             'effect': effects,
             'omen': omens,
         }
-        old = previous.get(item['id'])
-        if (old and old.get('status') == 'reviewed' and old.get('basis') == derived['basis']
-                and old.get('effect') == effects and old.get('omen') == omens):
+        review = reviews.get(item['id'])
+        if review and review['sha256'] == review_digest(derived):
             derived['status'] = 'reviewed'
-            derived['reviewed_at'] = old.get('reviewed_at')
-            derived['review_method'] = old.get('review_method')
+            derived['reviewed_at'] = review['reviewed_at']
+            derived['review_method'] = review['review_method']
         entries[item['id']] = derived
 
     output = {
@@ -155,12 +157,17 @@ def main():
         'entries': dict(sorted(entries.items())),
     }
 
-    io.open(OUT, 'w', encoding='utf-8', newline='\n').write(json.dumps(output, ensure_ascii=False, indent=2) + '\n')
+    rendered = json.dumps(output, ensure_ascii=False, indent=2) + '\n'
+    if args.check:
+        if OUT.read_text(encoding='utf-8') != rendered:
+            parser.exit(1, 'Published bestiary semantic tags are out of date.\n')
+    else:
+        OUT.write_text(rendered, encoding='utf-8', newline='\n')
 
     print('entries with tags: %d / %d' % (len(entries), len(items)))
     print('entries with effect tags: %d' % sum(1 for record in entries.values() if record['effect']))
     print('entries with omen tags: %d' % sum(1 for record in entries.values() if record['omen']))
-    print('output bytes: %d' % len(io.open(OUT, 'rb').read()))
+    print('output bytes: %d' % len(rendered.encode()))
 
 
 if __name__ == '__main__':
