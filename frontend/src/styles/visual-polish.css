@@ -385,6 +385,14 @@
   }
 }
 
+@media (min-width: 769px) and (max-height: 480px) {
+  .is-map-fullscreen .fullscreen-dock,
+  .is-map-fullscreen .fullscreen-dock:has(.map-reading-actions) {
+    max-block-size: 42svh;
+    overflow-y: auto;
+  }
+}
+
 @media (hover: hover) and (pointer: fine) {
   .explore-toolbar :is(.map-fullscreen, .map-fit, .map-share):not(:disabled):hover {
     border-color: var(--border-control);
