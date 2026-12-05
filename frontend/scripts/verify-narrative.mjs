@@ -196,7 +196,7 @@ try {
     layoutPage.on("pageerror",error=>failures.push(error.message));
     layoutPage.on("response", response => {
       const url = new URL(response.url());
-      if (url.origin === new URL(atlasUrl).origin && response.status() >= 400 && !url.pathname.endsWith('/api/world')) failures.push("HTTP " + response.status() + " " + url.pathname);
+      if (url.origin === new URL(atlasUrl).origin && response.status() >= 400) failures.push("HTTP " + response.status() + " " + url.pathname);
     });
     await installClock(layoutPage);
     await enterAtlas(layoutPage, atlasUrl);

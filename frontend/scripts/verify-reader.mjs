@@ -6,7 +6,6 @@ import { chromium, firefox, webkit } from 'playwright';
 import { worldEntries } from '../src/entries.js';
 import { searchIndex, searchEntries } from '../src/search.js';
 import { relatedEntries } from '../src/entry-relations.js';
-import { mockTianditu } from './mock-tianditu.mjs';
 
 const base = process.env.ATLAS_URL;
 if (!base) throw new Error('Run through with-preview.mjs');
@@ -41,11 +40,10 @@ for (const name of (process.env.ATLAS_BROWSERS||'chromium,webkit').split(',')) {
   try {
     const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
     captureFailure = browserDiagnostics(context, `southern-reader-${name}`);
-    await mockTianditu(context);
     const page=await context.newPage(),errors=[],failed=[],requested=[];
     page.on('pageerror',e=>errors.push(e.message));
     page.on('request',r=>requested.push(r.url()));
-    page.on('response',r=>{if(r.status()>=400 && !r.url().includes('/api/'))failed.push(r.url());});
+    page.on('response',r=>{if(r.status()>=400)failed.push(r.url());});
     await page.goto(`${base}?chapter=02&lang=zh`);
     assert.ok(!requested.some(url=>/nanshan\/(tangting|xun|danxue)-v1\.webp/.test(url)), 'Directory does not preload full scenes');
     await page.evaluate(()=>localStorage.setItem('shanhai-reading-v1',JSON.stringify({version:1,read:['beast-guan'],favorites:['beast-guan']})));

@@ -6,7 +6,6 @@ import { worldEntries } from '../src/entries.js';
 import { searchEntries, searchIndex } from '../src/search.js';
 import { entryRelations, relatedEntries } from '../src/entry-relations.js';
 import { readExploration } from '../src/exploration.js';
-import { mockTianditu } from './mock-tianditu.mjs';
 import { resolve, sep } from 'node:path';
 
 if (JSON.parse(await readFile(new URL('../public/data/myth-world.json', import.meta.url), 'utf8')).passages.filter(p => p.source_book === 2).length === 82) {
@@ -617,7 +616,6 @@ for (const name of (process.env.ATLAS_BROWSERS || 'chromium,webkit').split(','))
   const browser = await ({ chromium, webkit }[name]).launch();
   try {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
-    await mockTianditu(context);
     if (process.env.ATLAS_STATIC_DIR) {
       const root = resolve(process.env.ATLAS_STATIC_DIR);
       const address = new URL(base);

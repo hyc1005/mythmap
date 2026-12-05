@@ -7,7 +7,6 @@ import { worldEntries } from '../src/entries.js';
 import { searchEntries, searchIndex } from '../src/search.js';
 import { readExploration } from '../src/exploration.js';
 import { entryRelations, relatedEntries } from '../src/entry-relations.js';
-import { mockTianditu } from './mock-tianditu.mjs';
 
 const base = process.env.ATLAS_URL;
 if (!base) throw new Error('Run through with-preview.mjs');
@@ -71,7 +70,6 @@ for (const name of (process.env.ATLAS_BROWSERS || 'chromium,webkit').split(','))
   try {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
     captureFailure = browserDiagnostics(context, `southern-cards-${name}`);
-    await mockTianditu(context);
     const page = await context.newPage(), errors = [], requests = [], failed = [];
     page.on('pageerror', e => errors.push(e.message));
     page.on('request', r => requests.push(r.url()));

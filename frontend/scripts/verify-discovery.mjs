@@ -5,7 +5,6 @@ import { chromium, firefox, webkit } from 'playwright';
 import { searchEntries, searchIndex, highlightTerms } from '../src/search.js';
 import { animationForEvent } from '../src/chapter-stories.js';
 import { entryRelations, relatedEntries } from '../src/entry-relations.js';
-import { mockTianditu } from './mock-tianditu.mjs';
 
 const base = process.env.ATLAS_URL;
 if (!base) throw new Error('Run through with-preview.mjs');
@@ -48,7 +47,6 @@ for (const name of (process.env.ATLAS_BROWSERS || 'chromium,webkit').split(','))
   try {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
     captureFailure = browserDiagnostics(context, `discovery-${name}`);
-    await mockTianditu(context);
     const page = await context.newPage(), errors = [];
     const navigate = async url => {
       await page.goto(url, { waitUntil: 'domcontentloaded' });

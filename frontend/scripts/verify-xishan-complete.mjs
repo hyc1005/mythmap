@@ -6,7 +6,6 @@ import { resolve, sep } from 'node:path';
 import { chromium, webkit } from 'playwright';
 import { worldEntries } from '../src/entries.js';
 import { searchEntries, searchIndex } from '../src/search.js';
-import { mockTianditu } from './mock-tianditu.mjs';
 
 const json = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
 const [world, english, inventory, review, relations, generation] = await Promise.all([
@@ -94,7 +93,6 @@ for(const engine of engines){
  try{
   const context=await browser.newContext({viewport:viewportSizes[1],reducedMotion:'reduce'});
   captureFailure = browserDiagnostics(context, `western-${engine}`);
-  await mockTianditu(context);
   await context.route('https://atlas.test/**',async route=>{
    const u=new URL(route.request().url());
    if(!u.pathname.startsWith('/mythmap/'))return route.fulfill({status:404,body:'Wrong base'});
