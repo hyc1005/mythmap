@@ -41,7 +41,7 @@ async function verifyBootFailures(context) {
       if (index < 2) {
         await retry.click();
         if (index === 0) {
-          await page.locator('#splash-enter').filter({ hasText: '进入网站' }).click();
+          await page.locator('#splash-enter').filter({ hasText: '进入网站' }).press('Enter');
           await splash(page).waitFor({ state: 'detached' });
         }
         await page.locator('.brand-replay').waitFor();
@@ -114,7 +114,8 @@ for (const name of (process.env.ATLAS_BROWSERS || 'chromium,webkit').split(','))
 
     // 3. The enter button and Escape keep working.
     const buttonPage = await openSplash(context, '?splash=1');
-    await buttonPage.locator('#splash-enter').click();
+    assert.ok(await buttonPage.locator('#splash-enter').evaluate(button => button === document.activeElement), 'The enter action receives focus');
+    await buttonPage.keyboard.press('Enter');
     await splash(buttonPage).waitFor({ state: 'detached', timeout: 15000 });
     assert.equal(await buttonPage.evaluate(() => document.documentElement.dataset.splash), 'done', 'Enter button still closes the splash');
     await buttonPage.close();

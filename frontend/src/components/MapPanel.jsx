@@ -605,7 +605,7 @@ export default function MapPanel({ world, stageIndex, activeLayers, selectedId, 
     } catch { job.cancel(); setExportStatus('导出失败，请重试'); }
   };
   const currentRecord = visibleRecords.find(record => record.id === currentLocationId);
-  const previewId = sampleRoute && compactTools ? null : hoverId || pinnedId;
+  const previewId = sampleRoute && compactTools ? pinnedId : hoverId || pinnedId;
   const hoverRecord = !selectedId && visibleRecords.find(record => record.id === previewId);
   const hoverStoryId = hoverRecord && chapterStoryOptions.find(story => story.id === hoverRecord.id || story.source_event_id === hoverRecord.id || story.event_id === hoverRecord.id)?.id;
 

@@ -337,9 +337,12 @@
   background: var(--surface-base);
 }
 
-.is-map-fullscreen .fullscreen-dock .fullscreen-control-slot:empty,
-.is-map-fullscreen .fullscreen-dock .fullscreen-preview-slot:empty {
+.is-map-fullscreen .fullscreen-dock .fullscreen-control-slot:empty {
   display: none;
+}
+
+.is-map-fullscreen .fullscreen-dock .fullscreen-preview-slot {
+  min-block-size: 54px;
 }
 
 .is-map-fullscreen .fullscreen-dock .fullscreen-control-slot,
@@ -373,6 +376,12 @@
     max-height: 36svh;
     overflow-y: auto;
     padding: 8px 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .is-map-fullscreen .fullscreen-dock .fullscreen-preview-slot {
+    min-block-size: 84px;
   }
 }
 
