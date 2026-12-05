@@ -367,7 +367,8 @@ try {
   });
   assert.deepEqual([suirenAtlas.width, suirenAtlas.height], [1536, 1024]);
   assert.ok(suirenAtlas.cells.every(cell => cell.visible > 1000 && cell.corners.every(alpha => alpha === 0)), 'six Suiren frames have visible art with transparent margins');
-  assert.equal(await page.getByRole('checkbox').count(), 0);
+  assert.equal(await page.locator('.myth-map-wrap input[type="checkbox"]').count(), 0, 'The prologue omits map layer toggles');
+  assert.equal(await page.getByRole('checkbox', { name: '简化动画', exact: true }).count(), 1, 'Reading notes retain the motion preference');
   await page.locator('.myth-map-wrap').screenshot({ path: new URL('00-pangu-desktop.png', output).pathname.replace(/^\/([A-Za-z]:)/, '$1') });
 
   const panguRatePage = await browser.newPage();
@@ -602,9 +603,12 @@ try {
   });
   await enterAtlas(assetFailure, atlasUrl);
   await assetFailure.locator('.pangu-static-poster').waitFor();
+  await assetFailure.getByRole('button', { name: '播放盘古序章', exact: true }).click();
+  await assetFailure.locator('.pangu-player-wrap').scrollIntoViewIfNeeded();
   await assetFailure.getByRole('button', { name: '重试盘古动态场景', exact: true }).waitFor();
   assert.equal(await assetFailure.getByRole('button', { name: '重试盘古动态场景', exact: true }).count(), 1);
   await assetFailure.getByRole('button', { name: '重试盘古动态场景', exact: true }).click();
+  await assetFailure.locator('.pangu-player-wrap').scrollIntoViewIfNeeded();
   await assetFailure.locator('.pangu-composition').waitFor();
   assert.equal(await assetFailure.locator('.pangu-layer').count(), 3);
   await assetFailure.close();
