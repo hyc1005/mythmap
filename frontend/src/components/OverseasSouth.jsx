@@ -1,6 +1,9 @@
 import { useEffect } from 'react';
 import { useLocale } from '../i18n';
 import book from '../overseas-south.json';
+import { httpsUrl } from '../external-url';
+
+const editionUrl = httpsUrl(book.revision);
 
 export default function OverseasSouth({ reading, onOpen }) {
   const { locale } = useLocale();
@@ -25,7 +28,9 @@ export default function OverseasSouth({ reading, onOpen }) {
       <span className="section-eyebrow">03 · {label('海经试读', 'Overseas Excerpts')}</span>
       <h2 id="overseas-south-title">{label('海外南经', 'Overseas South')}</h2>
       <p>{label('卷六 · 卷首四段选读。从四海的方位读到羽民、司夜神人与畢方。', 'Volume six · Four opening excerpts, from the bearings of the Four Seas to the Feathered People, the night guardians and Bifang.')}</p>
-      <a href={book.revision}>{label('查看四部丛刊本录文', 'Open the fixed edition transcription')}</a>
+      {editionUrl
+        ? <a href={editionUrl}>{label('查看四部丛刊本录文', 'Open the fixed edition transcription')}</a>
+        : <span>{label('四部丛刊本录文', 'Fixed edition transcription')}</span>}
     </header>
     <ol>{book.records.map(record => {
       const pages = [...new Set(record.lines.map(line => line.page))];

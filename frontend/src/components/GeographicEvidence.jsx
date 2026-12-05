@@ -2,6 +2,12 @@ import BlurRevealText, { RevealDetails } from './BlurRevealText';
 import { useLocale } from '../i18n';
 import { associationLabel, referenceNarrative } from '../geography';
 import ContentOrigin from './ContentOrigin';
+import { httpsUrl } from '../external-url';
+
+function EvidenceLink({ value, children }) {
+  const href = httpsUrl(value);
+  return href ? <a href={href} target="_blank" rel="noreferrer">{children}</a> : <span>{children}</span>;
+}
 
 export default function GeographicEvidence({ record }) {
   const { t, locale } = useLocale();
@@ -30,12 +36,12 @@ export default function GeographicEvidence({ record }) {
       {!info.evidence.some(evidence => evidence.excerpt) && <p><BlurRevealText variant="prose" revealKey={`geo:${record.id}:prose-9:${locale}`}>{t('暂无可核对的原文摘录。')}</BlurRevealText></p>}
     </RevealDetails>
     <RevealDetails className="geo-evidence-section" data-evidence-section="sources"><summary><BlurRevealText variant="inline" revealKey="components/GeographicEvidence.jsx:summary" text={t('出处与核验状态')} /></summary>
-      {info.account?.source_urls.map(url => {
+      {info.account?.source_urls?.map(url => {
         const evidence = info.evidence.find(item => item.url === url);
-        return <a key={url} href={url} target="_blank" rel="noreferrer">{t('摘要依据')} · {locale === 'en' ? evidence.title_en : evidence.title}</a>;
+        return evidence && <EvidenceLink key={url} value={url}>{t('摘要依据')} · {locale === 'en' ? evidence.title_en : evidence.title}</EvidenceLink>;
       })}
       {info.evidence.map(evidence => <div key={evidence.url}>
-        <a href={evidence.url} target="_blank" rel="noreferrer">{locale === 'en' ? evidence.title_en : evidence.title}</a>
+        <EvidenceLink value={evidence.url}>{locale === 'en' ? evidence.title_en : evidence.title}</EvidenceLink>
         <p className="geo-source-meta"><BlurRevealText variant="prose" revealKey={`geo:${record.id}:prose-10:${locale}`}>{t(evidence.publisher)}{evidence.published_on && <> · {t('发布')} {evidence.published_on}</>} · {t('核对')} {evidence.checked_at}</BlurRevealText></p>
         {evidence.locator && <p className="geo-source-meta"><BlurRevealText variant="prose" revealKey={`geo:${record.id}:prose-11:${locale}`}>{t('定位')}：{locale === 'en' ? evidence.locator_en : evidence.locator}</BlurRevealText></p>}
         {evidence.review_scope && <p className="geo-source-meta"><BlurRevealText variant="prose" revealKey={`geo:${record.id}:prose-12:${locale}`}>{t(evidence.review_scope === 'page_text' ? '核对范围：网页正文' : '核对范围：搜索索引片段，原页暂无法完整读取')}</BlurRevealText></p>}
@@ -45,7 +51,7 @@ export default function GeographicEvidence({ record }) {
     <RevealDetails className="geo-evidence-section" data-evidence-section="coordinates"><summary><BlurRevealText variant="inline" revealKey="components/GeographicEvidence.jsx:summary" text={t('坐标与精度依据')} /></summary>
       <p><BlurRevealText variant="prose" revealKey={`geo:${record.id}:prose-14:${locale}`}>{record.geometry.coordinates.map(number => number.toFixed(3)).join(', ')}° · {t('参考坐标，非事件发生点')}</BlurRevealText></p>
       <p><BlurRevealText variant="prose" revealKey={`geo:${record.id}:prose-15:${locale}`}>{t(info.location_precision === 'county_representative' ? '县域代表点，非具体遗址或山顶' : '区域代表点，非精确事件位置')}</BlurRevealText></p>
-      <a href={info.coordinate_source} target="_blank" rel="noreferrer">{t('坐标来源（OpenStreetMap）')}</a>
+      <EvidenceLink value={info.coordinate_source}>{t('坐标来源（OpenStreetMap）')}</EvidenceLink>
     </RevealDetails>
   </>;
 }

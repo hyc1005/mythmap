@@ -1,8 +1,10 @@
 """Extract the published Overseas South pilot from the fixed transcription."""
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / 'data/shanhaijing-reference.json'
@@ -25,6 +27,17 @@ SECTIONS = (
      'The guardians link arms and watch over the night. This account gives Bifang a human face and one foot. Compare it with the separate Western Mountains account.'),
 )
 
+SOURCE_ANCHORS = {
+    'four-seas': 'f87472e8c39a9f4ca919bad0111551c35b619d0051efb3360cf18c01210a0a82',
+    'south-mountain': '5feba2f4ff8d349b2f728f80d3469f638e996579c75a2400c6648a928314b1e4',
+    'feathered-people': '0551367158149e24864c04231322a675c9091fbdcc4c0489046cd252eda20c72',
+    'night-watch': '3f09c8834c8c3b07291efc53a5eafd74617c4b9fb8c586a0695f37f3428e1926',
+}
+
+
+def text(value):
+    return isinstance(value, str) and bool(value.strip())
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -32,14 +45,27 @@ def main():
     args = parser.parse_args()
     source = json.loads(SOURCE.read_bytes())
     volume = next(volume for volume in source['chapters'] if volume['number'] == 6)
-    assert volume['title'] == '海外南经'
+    revision = urlsplit(volume['revision_url'])
+    if (volume['title'] != '海外南经' or revision.scheme != 'https'
+            or revision.netloc != 'zh.wikisource.org'
+            or not parse_qs(revision.query).get('oldid', [''])[0].isdigit()):
+        parser.exit(1, 'The Overseas South transcription must point to a fixed Wikisource revision.\n')
     records = []
     for slug, zh, en, start, end, note_zh, note_en in SECTIONS:
         lines = volume['lines'][start:end]
-        assert len(lines) == end - start and all(line['text'] and line['page'] for line in lines)
+        if not all(map(text, (zh, en, note_zh, note_en))) or len(lines) != end - start:
+            parser.exit(1, f'{slug}: missing title, note or source lines.\n')
+        excerpt = [{key: line[key] for key in ('text', 'annotations', 'page')} for line in lines]
+        if not all(text(line['text']) and text(line['page']) and line['page'].startswith('Page:')
+                   and isinstance(line['annotations'], list) and all(map(text, line['annotations']))
+                   for line in excerpt):
+            parser.exit(1, f'{slug}: invalid text, annotations or facsimile page.\n')
+        anchor = hashlib.sha256(json.dumps(excerpt, ensure_ascii=False, separators=(',', ':')).encode()).hexdigest()
+        if anchor != SOURCE_ANCHORS[slug]:
+            parser.exit(1, f'{slug}: source changed. Review the excerpt and page anchors before rebuilding.\n')
         records.append({'id': 'overseas-south-' + slug, 'title': {'zh': zh, 'en': en},
                         'note': {'zh': note_zh, 'en': note_en},
-                        'lines': [{key: line[key] for key in ('text', 'annotations', 'page')} for line in lines]})
+                        'lines': excerpt})
     output = json.dumps({'revision': volume['revision_url'], 'records': records}, ensure_ascii=False, indent=2) + '\n'
     if args.check:
         if OUTPUT.read_text(encoding='utf-8') != output:
