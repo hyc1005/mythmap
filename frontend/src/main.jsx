@@ -1,3 +1,7 @@
+import { validateWorld } from './world-validation';
+import { fetchJson } from './fetch-json';
+
+const WORLD_TIMEOUT_MS = 20_000;
 const query = new URLSearchParams(location.search);
 const seenKey = 'shanhai-splash:v12:seen';
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -14,7 +18,7 @@ const dialog = document.getElementById('splash-dialog');
 const stage = document.getElementById('splash-stage');
 const placeholder = document.getElementById('splash-placeholder');
 const enter = document.getElementById('splash-enter');
-let engine, ended = false, appMounted = false, exiting = false, timer, returnFocus;
+let engine, ended = false, appMounted = false, appFailed = false, exiting = false, timer, returnFocus;
 
 function openSplash() {
   ended = false;
@@ -36,7 +40,7 @@ function openSplash() {
 
 async function playSplash(modulePromise = import('./splash').catch(() => null)) {
   const splash = await modulePromise;
-  if (exiting || ended) return;
+  if (exiting || ended || appFailed) return;
   if (!splash) { finish(); return; }
   try {
     engine = splash.mountSplash(stage, finish);
@@ -66,7 +70,7 @@ function closeSplash() {
 }
 
 function finish() {
-  if (ended || exiting) return;
+  if (ended || exiting || appFailed) return;
   exiting = true;
   clearTimeout(timer);
   engine?.pause();
@@ -82,13 +86,27 @@ function finish() {
 }
 
 function showAppError() {
+  appFailed = true;
   clearTimeout(timer);
   engine?.destroy();
+  engine = null;
+  if (!dialog.isConnected) document.body.append(dialog);
+  document.documentElement.dataset.splash = 'error';
+  document.documentElement.classList.add('splash-lock');
   placeholder.hidden = false;
+  placeholder.setAttribute('role', 'alert');
   placeholder.textContent = '山海暂未展开，请重试';
   enter.disabled = false;
   enter.textContent = '重新加载';
   enter.onclick = () => location.reload();
+  if (!dialog.open) dialog.showModal();
+  enter.focus();
+}
+
+async function loadWorld() {
+  const url = new URL('data/myth-world.json', new URL(import.meta.env.BASE_URL, location.origin));
+  url.searchParams.set('v', import.meta.env.WORLD_VERSION);
+  return validateWorld(await fetchJson(url, WORLD_TIMEOUT_MS), import.meta.env.WORLD_REVISION);
 }
 
 async function boot() {
@@ -100,18 +118,11 @@ async function boot() {
   }
   const splashModule = shouldPlay ? import('./splash').catch(() => null) : null;
   try {
-    const [app, world] = await Promise.all([import('./app-entry'),
-      fetch(new URL('data/myth-world.json', new URL(import.meta.env.BASE_URL, location.origin))).then(response => {
-        if (!response.ok) throw new Error('World data unavailable');
-        return response.json();
-      })]);
+    const [app, world] = await Promise.all([import('./app-entry'), loadWorld()]);
     await app.mountApp(world);
-    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     appMounted = true;
   } catch (error) {
     console.error('主站加载失败', error);
-    if (!dialog.isConnected) document.body.append(dialog);
-    if (!dialog.open) dialog.showModal();
     showAppError();
     return;
   }
