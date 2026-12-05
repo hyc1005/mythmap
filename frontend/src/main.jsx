@@ -2,10 +2,14 @@ const query = new URLSearchParams(location.search);
 const seenKey = 'shanhai-splash:v12:seen';
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let seen = false;
-try { seen = localStorage.getItem(seenKey) === '1'; } catch {}
+let simpleMotion = false;
+try {
+  seen = localStorage.getItem(seenKey) === '1';
+  simpleMotion = localStorage.getItem('shanhai-simple-motion') === '1';
+} catch {}
 const deepLink = Boolean(location.hash || [...query.keys()].some(key => !['splash', 'nosplash'].includes(key)));
-const shouldPlay = query.get('splash') !== '0' && !query.has('nosplash') && !reducedMotion
-  && (query.get('splash') === '1' || (!seen && !deepLink && !navigator.connection?.saveData));
+const shouldPlay = query.get('splash') !== '0' && !query.has('nosplash') && !reducedMotion && !simpleMotion
+  && (query.get('splash') === '1' || (!seen && !deepLink && !matchMedia('(max-width: 768px)').matches && !navigator.connection?.saveData));
 const dialog = document.getElementById('splash-dialog');
 const stage = document.getElementById('splash-stage');
 const placeholder = document.getElementById('splash-placeholder');
@@ -96,8 +100,12 @@ async function boot() {
   }
   const splashModule = shouldPlay ? import('./splash').catch(() => null) : null;
   try {
-    const { mountApp } = await import('./app-entry');
-    mountApp();
+    const [app, world] = await Promise.all([import('./app-entry'),
+      fetch(new URL('data/myth-world.json', new URL(import.meta.env.BASE_URL, location.origin))).then(response => {
+        if (!response.ok) throw new Error('World data unavailable');
+        return response.json();
+      })]);
+    await app.mountApp(world);
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     appMounted = true;
   } catch (error) {
@@ -115,7 +123,7 @@ async function boot() {
 dialog.addEventListener('cancel', event => { event.preventDefault(); finish(); });
 dialog.addEventListener('click', () => { if (dialog.open) finish(); });
 window.addEventListener('splash:replay', () => {
-  if (!appMounted || dialog.open) return;
+  if (!appMounted || dialog.open || reducedMotion || document.documentElement.hasAttribute('data-simple-motion')) return;
   openSplash();
   playSplash();
 });

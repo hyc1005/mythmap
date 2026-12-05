@@ -68,8 +68,7 @@ html[lang='zh-CN'] :is(h1, h2, h3, .story-entry b, .beast-card>b, .timeline-curr
   .is-map-fullscreen .kuafu-journey { right: 94px; }
   .is-map-fullscreen .pangu-player-controls { flex-wrap: wrap; max-width: calc(100% - 100px); }
   .is-prologue .map-fullscreen { bottom: 62px; }
-  .is-prologue .prologue-caption { max-width: calc(100% - 155px); }
-  .is-map-fullscreen .fullscreen-dock { height: 166px; }
+  .is-map-fullscreen .fullscreen-dock { height: auto; }
   .is-map-fullscreen .fullscreen-dock .journey-actions>button, .is-map-fullscreen .map-entry-list summary { min-height: 44px; }
   .is-map-fullscreen .map-entry-list ul { max-height: 35vh; }
   .exploration-guide { align-items: flex-start; }

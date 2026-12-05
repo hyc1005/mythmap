@@ -72,15 +72,39 @@ export function bestiarySearchFields(entry) {
 
 export function filterBestiary(entries, { role = 'beast', book = '', form = '', feature = '', reading = '', query = '', effect = '', omen = '' } = {}, marks = { read: [], favorites: [] }) {
   const value = normalize(query), terms = value.split(' ').filter(Boolean);
+  return matchingBestiary(entries, { role, book, form, feature, reading, effect, omen }, terms, marks)
+    .map((entry, order) => ({ entry, order, score: Number(notability[entry.id]) || 0, rank: !value ? 0 : entry.shortNames.some(name => normalize(name) === value) ? 0
+      : entry.nameAliases.some(name => normalize(name) === value) ? 1 : entry.nameAliases.some(name => normalize(name).includes(value)) ? 2 : 3 }))
+    .sort((a, b) => a.rank - b.rank || b.score - a.score || a.order - b.order).map(item => item.entry);
+}
+
+function matchingBestiary(entries, { role, book, form, feature, reading, effect, omen }, terms, marks) {
   return entries.filter(item => (!role || item.role === role) && (!book || item.bookKey === book)
     && (!form || item.formGroup === form) && (!feature || item.featureTags.includes(feature))
     && (!effect || semanticTags.entries[item.id]?.effect.some(tag => tag.tag === effect))
     && (!omen || semanticTags.entries[item.id]?.omen.some(tag => tag.tag === omen))
     && (!reading || reading === 'read' && marks.read.includes(item.id) || reading === 'unread' && !marks.read.includes(item.id) || reading === 'favorites' && marks.favorites.includes(item.id))
-    && terms.every(term => normalize(bestiarySearchFields(item).join(' ')).includes(term)))
-    .map((entry, order) => ({ entry, order, score: Number(notability[entry.id]) || 0, rank: !value ? 0 : entry.shortNames.some(name => normalize(name) === value) ? 0
-      : entry.nameAliases.some(name => normalize(name) === value) ? 1 : entry.nameAliases.some(name => normalize(name).includes(value)) ? 2 : 3 }))
-    .sort((a, b) => a.rank - b.rank || b.score - a.score || a.order - b.order).map(item => item.entry);
+    && (!terms.length || terms.every(term => normalize(bestiarySearchFields(item).join(' ')).includes(term))));
+}
+
+export function bestiaryFacetCounts(entries, filters, marks) {
+  const terms = normalize(filters.query).split(' ').filter(Boolean);
+  const facets = {
+    book: entry => [entry.bookKey],
+    form: entry => [entry.formGroup],
+    feature: entry => entry.featureTags,
+    effect: entry => semanticTags.entries[entry.id]?.effect.map(tag => tag.tag) || [],
+    omen: entry => semanticTags.entries[entry.id]?.omen.map(tag => tag.tag) || [],
+    reading: entry => [marks.read.includes(entry.id) ? 'read' : 'unread', ...(marks.favorites.includes(entry.id) ? ['favorites'] : [])],
+  };
+  return Object.fromEntries(Object.entries(facets).map(([field, values]) => {
+    const matching = matchingBestiary(entries, { ...filters, [field]: '' }, terms, marks);
+    const counts = new Map([['', matching.length]]);
+    for (const entry of matching) for (const value of new Set(values(entry))) {
+      if (value) counts.set(value, (counts.get(value) || 0) + 1);
+    }
+    return [field, counts];
+  }));
 }
 
 export function groupBestiary(entries) {

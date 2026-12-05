@@ -11,9 +11,9 @@ console.log(`Locale verification: ${fullAccounts ? 'full independent-account cov
 const world = await readFile(new URL('../public/data/myth-world.json', import.meta.url), 'utf8');
 const ssr = await createServer({ server: { middlewareMode: true }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] } });
 try {
-  const { localize } = await ssr.ssrLoadModule('/src/i18n.jsx');
+  const { localize, loadEnglishContent } = await ssr.ssrLoadModule('/src/i18n.jsx');
   const original = JSON.parse(world);
-  const translated = localize(original, 'en');
+  const translated = localize(original, 'en', await loadEnglishContent());
   assert.equal(localize(original, 'zh'), original, 'Chinese source data is preserved');
   for (const group of ['regions', 'places', 'domains', 'relations', 'beasts', 'natural_features', 'text_entities']) {
     assert.deepEqual(translated[group].map(item => item.id), original[group].map(item => item.id));

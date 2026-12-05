@@ -1,0 +1,103 @@
+:root {
+  --paper-control: var(--surface-elevated, #faf6ea);
+  --paper-control-hover: var(--surface-hover, #efe7d3);
+  --paper-control-selected: #eadbc1;
+  --paper-control-edge: var(--control-edge, #847357);
+  --paper-control-shadow: var(--shadow-float, 0 12px 28px rgba(47, 40, 32, 0.13), 0 2px 6px rgba(47, 40, 32, 0.06));
+}
+
+:is(.myth-app, .explore-sheet, .detail-drawer) select:not([multiple]):not([size]),
+:is(.myth-app, .explore-sheet, .detail-drawer) .paper-menu > summary {
+  box-sizing: border-box;
+  min-height: 44px;
+  max-width: 100%;
+  border: 1px solid var(--paper-control-edge);
+  border-radius: 2px;
+  background-color: var(--paper-control);
+  color: var(--ink);
+  font-family: inherit;
+  transition: none;
+}
+
+:is(.myth-app, .explore-sheet, .detail-drawer) select:not([multiple]):not([size]) {
+  appearance: none;
+  padding-inline: .65rem 1.85rem;
+  background-image: linear-gradient(45deg, transparent 50%, var(--verm) 50%), linear-gradient(135deg, var(--verm) 50%, transparent 50%);
+  background-position: right .9rem center, right .6rem center;
+  background-size: .3rem .3rem;
+  background-repeat: no-repeat;
+  text-overflow: ellipsis;
+}
+
+:is(.myth-app, .explore-sheet, .detail-drawer) select:not([multiple]):not([size]):disabled {
+  opacity: .6;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  :is(.myth-app, .explore-sheet, .detail-drawer) select:not([multiple]):not([size]):hover:enabled,
+  :is(.myth-app, .explore-sheet, .detail-drawer) .paper-menu > summary:hover { background-color: var(--paper-control-hover); }
+}
+
+:is(.myth-app, .explore-sheet, .detail-drawer) .paper-menu > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding-inline: .65rem;
+  list-style: none;
+  cursor: pointer;
+}
+.paper-menu > summary::-webkit-details-marker { display: none; }
+.paper-menu > summary::after {
+  content: '';
+  width: .42rem;
+  height: .42rem;
+  margin: -.2rem .12rem 0 0;
+  border-right: 1.5px solid var(--verm);
+  border-bottom: 1.5px solid var(--verm);
+  transform: rotate(45deg);
+}
+:is(.myth-app, .explore-sheet, .detail-drawer) .paper-menu[open] > summary {
+  border-color: var(--verm);
+  background-color: var(--paper-control-selected);
+}
+.paper-menu[open] > summary::after { transform: rotate(225deg); margin-block: .2rem 0; }
+
+.myth-app .myth-map-wrap .paper-menu[open] > .paper-menu-panel {
+  border: 1px solid var(--paper-control-edge);
+  border-block-start: 2px solid var(--verm);
+  border-radius: 2px;
+  background: var(--paper-control);
+  box-shadow: var(--paper-control-shadow);
+}
+
+@supports (appearance: base-select) and selector(::picker(select)) {
+  :is(.myth-app, .explore-sheet, .detail-drawer) select:not([multiple]):not([size]),
+  :is(.myth-app, .explore-sheet, .detail-drawer) select:not([multiple]):not([size])::picker(select) { appearance: base-select; }
+  :is(.myth-app, .explore-sheet, .detail-drawer) select:not([multiple]):not([size]) { background-image: none; padding-inline: .65rem; }
+  :is(.myth-app, .explore-sheet, .detail-drawer) select:not([multiple]):not([size])::picker-icon { color: var(--verm); }
+  :is(.myth-app, .explore-sheet, .detail-drawer) select:not([multiple]):not([size])::picker(select) {
+    max-inline-size: min(28rem, calc(100vw - 1.5rem));
+    max-block-size: min(24rem, 65vh);
+    padding: .25rem;
+    border: 1px solid var(--paper-control-edge);
+    border-block-start: 2px solid var(--verm);
+    border-radius: 2px;
+    background: var(--paper-control);
+    box-shadow: var(--paper-control-shadow);
+    color: var(--ink);
+  }
+  :is(.myth-app, .explore-sheet, .detail-drawer) select:not([multiple]):not([size]) option {
+    min-height: 44px;
+    padding: .45rem .6rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  :is(.myth-app, .explore-sheet, .detail-drawer) select:not([multiple]):not([size]) option:checked { background: var(--paper-control-selected); }
+  :is(.myth-app, .explore-sheet, .detail-drawer) select:not([multiple]):not([size]) option:is(:hover, :focus-visible) { background: var(--paper-control-hover); }
+}
+
+@media (forced-colors: active) {
+  :is(.myth-app, .explore-sheet, .detail-drawer) select:not([multiple]):not([size]) { appearance: auto; background-image: none; }
+}

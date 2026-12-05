@@ -33,11 +33,15 @@ import { storySummary } from '../story-summaries';
 import { chapterStoryIds } from '../chapter-stories';
 import { drawMapLayers } from '../map-export';
 import { paperLayer } from '../paper-layer';
-import GeographyMap from './GeographyMap';
+const GeographyMap = lazy(() => import('./GeographyMap'));
 const PanguOpening = lazy(() => import('../animations/PanguOpening'));
 const KuafuJourney = lazy(() => import('../animations/KuafuJourney'));
 const StoryAnimation = lazy(() => import('../animations/StoryAnimation'));
 const readingSeal = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14"><path d="M1.5 1.5h11v11h-11zM4 4h6v6H4zM7 4v6M4 7h6" fill="none" stroke="#a44431" stroke-width="1.3" stroke-linejoin="round"/></svg>');
+
+const kuafuRoute = kuafuJourney.phases.filter(phase => phase.path.length > 1).flatMap(phase => phase.path);
+const routeStroke = new Style({ stroke: new Stroke({ color: '#943724', width: 2.5, lineDash: [7, 5] }) });
+const routeStops = kuafuJourney.nodes.filter(node => node.id === 'rivers' || node.id === 'end');
 
 class PanguLoadBoundary extends Component {
   state = { failed: false };
@@ -92,13 +96,14 @@ function beastMarker(record, active, resolution = 1) {
 }
 
 export default function MapPanel({ world, stageIndex, activeLayers, selectedId, pausedForOverlay = false, onSelect, onFullscreenTargetChange, onJourneyBusyChange, onFullscreenStageChange, chapterTransition, storyRequest, onActiveEventChange, onManualStoryChange, readingNote, readingControls, locateId, storyItems, onRecordsChange, reading, collectionItems, tourPlaying = null, onTourPlaybackChange, onPlaybackChange, geographyMode, onGeographyModeChange, geographyEventId, onGeographyEventChange, geographyReferenceId, onGeographyReferenceChange, geographyLocateRequest, geographyFromSearch, onGeographyReturnToSearch, geographySnapshot, onGeographySnapshot }) {
-  const { t, locale } = useLocale();
-  const externalPaused = tourPlaying === false || pausedForOverlay || geographyMode || Boolean(chapterTransition);
+  const { t, locale, content } = useLocale();
+  const [mapVisible, setMapVisible] = useState(true);
+  const externalPaused = tourPlaying === false || pausedForOverlay || geographyMode || !mapVisible || Boolean(chapterTransition);
   const [geographyVisited, setGeographyVisited] = useState(geographyMode);
   useEffect(() => { if (geographyMode) setGeographyVisited(true); }, [geographyMode]);
   const onUserPlaybackChange = tourPlaying === null ? undefined : onTourPlaybackChange;
-  const catalog = useMemo(() => localize(rawCatalog, locale), [locale]);
-  const animationCatalog = useMemo(() => localize(rawAnimationCatalog, locale), [locale]);
+  const catalog = useMemo(() => localize(rawCatalog, locale, content), [locale, content]);
+  const animationCatalog = useMemo(() => localize(rawAnimationCatalog, locale, content), [locale, content]);
   const reducedMotion = useReducedMotion();
   const [exportStatus, setExportStatus] = useState('');
   const [compactTools, setCompactTools] = useState(() => window.matchMedia('(max-width: 768px), (max-height: 480px)').matches);
@@ -210,8 +215,33 @@ export default function MapPanel({ world, stageIndex, activeLayers, selectedId, 
   const [shortMap, setShortMap] = useState(false);
   const [controlContainer, setControlContainer] = useState(null);
   const mapFrame = useRef(null);
+  useEffect(() => {
+    if (!mapFrame.current || typeof IntersectionObserver !== 'function') return;
+    const observer = new IntersectionObserver(([entry]) => setMapVisible(entry.isIntersecting));
+    observer.observe(mapFrame.current);
+    return () => observer.disconnect();
+  }, []);
   const activeRecordId = useRef(null);
-  activeRecordId.current = hoverId || pinnedId || selectedId;
+  const kuafuPlaying = activeJourneyId === kuafuJourney.event_id;
+  const sampleRoute = chapterId === kuafuJourney.stage_id && (!activeJourneyId || kuafuPlaying);
+  const currentLocationId = selectedId || pinnedId || activeJourneyRef.current || (sampleRoute ? kuafuJourney.event_id : null);
+  activeRecordId.current = currentLocationId || hoverId;
+  useEffect(() => {
+    const layer = mapInstance?.getLayers().getArray().find(item => item.get('kuafuRoute'));
+    if (!layer) return;
+    layer.setVisible(sampleRoute);
+    if (!sampleRoute) return;
+    const stops = new Map(routeStops.map(node => [node.id, new Style({
+      image: new CircleStyle({ radius: 3, fill: new Fill({ color: '#943724' }), stroke: new Stroke({ color: '#f4ead2', width: 1.5 }) }),
+      text: new Text({ text: locale === 'en' ? (node.id === 'rivers' ? 'He and Wei' : 'Staff becomes a grove') : (node.id === 'rivers' ? '河、渭' : '弃杖成林'),
+        offsetX: -8, offsetY: -9, textAlign: 'right', font: `13px ${mapFontRef.current}`,
+        fill: new Fill({ color: '#672e22' }), stroke: new Stroke({ color: '#f4ead2', width: 4 }) }),
+    })]));
+    layer.setStyle(feature => {
+      const stop = feature.get('stop');
+      return stop ? (kuafuPlaying ? null : stops.get(stop)) : routeStroke;
+    });
+  }, [mapInstance, sampleRoute, kuafuPlaying, locale]);
   const visibleRecords = useMemo(() => {
     if (isPrologue) return [];
     const storyRecords = (catalog.events || []).filter(item => item.properties.stage_id === chapterId && item.properties.map_visible).map(item => ({
@@ -254,11 +284,14 @@ export default function MapPanel({ world, stageIndex, activeLayers, selectedId, 
           return new Style({ image: new Icon({ src: assetUrl(path), scale: feature.get('width') / width, anchor: [0.5, 1], opacity: feature.get('opacity') }) });
         } }),
         new VectorLayer({ source: relationSource.current, style: feature => feature.get('arrow') ? new Style({
-          text: new Text({ text: '▲', font: 'bold 12px sans-serif', fill: new Fill({ color: '#a83f2b' }), stroke: new Stroke({ color: '#f4ead2', width: 3 }) }),
+          text: new Text({ text: '▲', font: 'bold 12px sans-serif', fill: new Fill({ color: '#635747' }), stroke: new Stroke({ color: '#f4ead2', width: 3 }) }),
         }) : new Style({
-          stroke: new Stroke({ color: '#a83f2b', width: 1.5, lineDash: [7, 7] }),
-          text: new Text({ text: obscuredLabel(feature.getGeometry().getCoordinateAt(.5), feature.get('label')) ? '' : feature.get('label'), placement: 'line', font: `12px ${mapFontRef.current}`, fill: new Fill({ color: '#943b2b' }), stroke: new Stroke({ color: '#f4ead2', width: 4 }), overflow: true }),
+          stroke: new Stroke({ color: '#635747', width: 1.25 }),
+          text: new Text({ text: obscuredLabel(feature.getGeometry().getCoordinateAt(.5), feature.get('label')) ? '' : feature.get('label'), placement: 'line', font: `12px ${mapFontRef.current}`, fill: new Fill({ color: '#504435' }), stroke: new Stroke({ color: '#f4ead2', width: 4 }), overflow: true }),
         }) }),
+        new VectorLayer({ source: new VectorSource({ features: [new Feature(new LineString(kuafuRoute)),
+          ...routeStops.map(node => new Feature({ geometry: new Point(node.position), stop: node.id }))] }),
+          style: routeStroke, visible: false, properties: { kuafuRoute: true } }),
         new VectorLayer({ source: pointSource.current, style: feature => {
           const record = feature.get('record');
           if (record.id === activeJourneyRef.current) return null;
@@ -268,7 +301,7 @@ export default function MapPanel({ world, stageIndex, activeLayers, selectedId, 
           const symbol = new Style({
             zIndex: active ? 30 : record.kind === 'place' ? 20 : 10,
             image: image ? beastMarker(record, active, map.current?.getView().getResolution()) :
-              new CircleStyle({ radius: active ? 8 : 5, fill: new Fill({ color: chapterRange ? 'rgba(83, 124, 134, .64)' : record.kind === 'place' ? '#526052' : record.kind === 'domain' ? '#946737' : '#a44431' }), stroke: new Stroke({ color: '#f0e4c9', width: 2 }) }),
+              new CircleStyle({ radius: active ? 7 : record.kind === 'story' ? 5 : 4, fill: new Fill({ color: active ? '#943724' : chapterRange ? '#788482' : '#5a4d3d' }), stroke: new Stroke({ color: '#f4ead2', width: active ? 2 : 1 }) }),
           });
           if (!active || !image) return symbol;
           return [new Style({ zIndex: 29, image: new CircleStyle({ radius: 24, fill: new Fill({ color: '#a4443110' }), stroke: new Stroke({ color: '#a44431', width: 1.5 }) }) }), symbol];
@@ -287,9 +320,13 @@ export default function MapPanel({ world, stageIndex, activeLayers, selectedId, 
           const dimmed = !active && (Boolean(activeJourneyRef.current) || obscuredLabel(feature.getGeometry().getCoordinates(), record.name, record.kind === 'beast' ? 18 : -20));
           const font = `${active ? 'bold 14px' : '13px'} ${mapFontRef.current}`;
           const offsetY = record.kind === 'beast' ? 18 : -20;
+          const halfLabel = active ? labelWidth(record.name, font) / 2 : 0;
+          const pixel = active && map.current?.getPixelFromCoordinate(feature.getGeometry().getCoordinates());
+          const width = map.current?.getSize()?.[0];
+          const offsetX = pixel && width ? Math.min(Math.max(0, halfLabel + 20 - pixel[0]), width - pixel[0] - halfLabel - 8) : 0;
           return new Style({ zIndex: active ? 40 : 1,
-            image: new Icon({ src: readingSeal, scale: (active ? 12.5 : 11) / 14, displacement: [-labelWidth(record.name, font) / 2 - 9, -offsetY], opacity: dimmed ? .45 : active ? 1 : .9 }),
-            text: new Text({ text: record.name, offsetY, font, fill: new Fill({ color: dimmed ? '#66543c99' : '#392d20' }), stroke: new Stroke({ color: dimmed ? '#f5ecd599' : '#f5ecd5', width: 4 }), padding: [3, 5, 3, 5] }) });
+            image: active ? new Icon({ src: readingSeal, scale: 12.5 / 14, displacement: [offsetX - halfLabel - 9, -offsetY] }) : undefined,
+            text: new Text({ text: record.name, offsetX, offsetY, font, fill: new Fill({ color: dimmed ? '#66543c99' : '#392d20' }), stroke: new Stroke({ color: dimmed ? '#f5ecd599' : '#f5ecd5', width: 4 }), padding: [3, 5, 3, 5] }) });
         } }),
       ],
       interactions: defaultInteractions({ mouseWheelZoom: false }).extend([new MouseWheelZoom({ maxDelta: 0.38, duration: 380 })]),
@@ -412,7 +449,6 @@ export default function MapPanel({ world, stageIndex, activeLayers, selectedId, 
   useEffect(() => {
     if (!selectedId) return;
     setHoverId(null);
-    setPinnedId(null);
   }, [selectedId]);
 
   useEffect(() => {
@@ -494,12 +530,28 @@ export default function MapPanel({ world, stageIndex, activeLayers, selectedId, 
     if (!activeMap) return;
     setCameraMode('overview');
     if (animate) activeMap.dispatchEvent('journey:user-view');
-    const bounds = [...stages[stageIndex].extent];
-    for (const record of visibleRecords) {
-      bounds[0] = Math.min(bounds[0], record.x); bounds[1] = Math.min(bounds[1], record.y);
-      bounds[2] = Math.max(bounds[2], record.x); bounds[3] = Math.max(bounds[3], record.y);
+    const anchorRecords = visibleRecords.filter(record => Number.isFinite(record.x) && Number.isFinite(record.y));
+    let bounds;
+    if (anchorRecords.length >= 2) {
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (const record of anchorRecords) {
+        minX = Math.min(minX, record.x); minY = Math.min(minY, record.y);
+        maxX = Math.max(maxX, record.x); maxY = Math.max(maxY, record.y);
+      }
+      bounds = [
+        Math.max(EXTENT[0], minX - 85),
+        Math.max(EXTENT[1], minY - 55),
+        Math.min(EXTENT[2], maxX + 85),
+        Math.min(EXTENT[3], maxY + 55),
+      ];
+    } else {
+      bounds = [...stages[stageIndex].extent];
+      for (const record of anchorRecords) {
+        bounds[0] = Math.min(bounds[0], record.x); bounds[1] = Math.min(bounds[1], record.y);
+        bounds[2] = Math.max(bounds[2], record.x); bounds[3] = Math.max(bounds[3], record.y);
+      }
     }
-    activeMap.getView().fit(bounds, { duration: animate && !reducedMotion && !activeJourneyId ? 320 : 0, padding: [54, 64, 54, 64] });
+    activeMap.getView().fit(bounds, { duration: animate && !reducedMotion && !activeJourneyId ? 320 : 0, padding: [38, 48, 38, 48] });
   };
   const exportStage = async () => {
     if (exportJob.current) return;
@@ -552,7 +604,9 @@ export default function MapPanel({ world, stageIndex, activeLayers, selectedId, 
       activeMap.renderSync();
     } catch { job.cancel(); setExportStatus('导出失败，请重试'); }
   };
-  const hoverRecord = !selectedId && visibleRecords.find(record => record.id === (hoverId || pinnedId));
+  const currentRecord = visibleRecords.find(record => record.id === currentLocationId);
+  const previewId = sampleRoute && compactTools ? null : hoverId || pinnedId;
+  const hoverRecord = !selectedId && visibleRecords.find(record => record.id === previewId);
   const hoverStoryId = hoverRecord && chapterStoryOptions.find(story => story.id === hoverRecord.id || story.source_event_id === hoverRecord.id || story.event_id === hoverRecord.id)?.id;
 
 
@@ -572,7 +626,35 @@ export default function MapPanel({ world, stageIndex, activeLayers, selectedId, 
       {hoverStoryId && <button type="button" onClick={() => { onManualStoryChange(); setJourneyId(hoverStoryId); setCameraMode('story'); setCameraRequest(value => value + 1); closePreview(); }} aria-label={t('播放故事动画')}>{t('播放动画')}</button>}
     </div>
   </div>;
-  const legend = <small className="map-range-legend"><i className="legend-story" />{t("故事示意")}<i className="legend-place" />{t("篇目地点")}<i />{t("篇目山列")}<span>{t("兽形图标：异兽")}</span><span className="map-reading-hint"><img src={readingSeal} alt="" />{t('朱印旁的名称可点阅')}</span></small>;
+  const label = (zh, en) => locale === 'en' ? en : zh;
+  const legend = <ul className="woodcut-legend" aria-label={label('木刻地图图例', 'Woodcut map legend')}>
+    <li className="map-reading-hint"><i className="woodcut-seal" aria-hidden="true" />{label('当前地点', 'Current location')}</li>
+    <li><i className="woodcut-dot" aria-hidden="true" />{label('其他条目', 'Other entries')}</li>
+    <li><i className="woodcut-relation" aria-hidden="true" />{label('篇目方位', 'Textual bearings')}</li>
+    {sampleRoute && <li><i className="woodcut-route" aria-hidden="true" />{label('故事路线 · 示意', 'Story route · schematic')}</li>}
+  </ul>;
+  const caption = !isPrologue && !geographyMode && <div className="woodcut-caption">
+    <div className="woodcut-caption-content" aria-live="polite" aria-atomic="true">
+      {currentRecord ? <><strong>{currentRecord.name}</strong><span>{currentRecord.raw?.properties.source_text || currentRecord.source || currentRecord.region}</span></>
+        : <span>{label('选一个地点，查看它的出处。', 'Select a location to see its source.')}</span>}
+    </div>
+    <div className="woodcut-caption-actions">
+      <select aria-label={label('选择地图地点', 'Select map location')} value={currentRecord?.id || ''} onChange={event => {
+        const record = visibleRecords.find(item => item.id === event.target.value);
+        if (!record) return;
+        setHoverId(null);
+        setPinnedId(record.id);
+        if (Number.isFinite(record.x) && Number.isFinite(record.y)) {
+          mapInstance?.dispatchEvent('journey:user-view');
+          mapInstance?.getView().setCenter([record.x, record.y]);
+        }
+      }}>
+        <option value="" disabled>{label('选择地图地点', 'Select map location')}</option>
+        {visibleRecords.map(record => <option value={record.id} key={record.id}>{record.name}</option>)}
+      </select>
+      <button type="button" disabled={!currentRecord} onClick={event => onSelect(currentRecord.id, event.currentTarget)}>{t('原文与出处 ↗')}</button>
+    </div>
+  </div>;
   const layerStatus = <div className="map-layer-summary" role="status">{activeLayers.beasts && <span>{availableBeasts.length ? t("异兽图层 · ") + mappedBeastCount + t(" 条已关联") : t("本章暂无异兽")}{!availableBeasts.length && <button onClick={activeLayers.onGoToFirstBeast}>{t("前往第 3 章 ↗")}</button>}</span>}{activeLayers.divine && <span>{t("神域已显示")}</span>}</div>;
   const fullscreenButton = <button className="map-fullscreen" onClick={toggleFullscreen} aria-pressed={isFullscreen} aria-label={isFullscreen ? t("退出地图全屏") : t("地图全屏")}>{isFullscreen ? t("退出全屏") : t("全屏展示")}</button>;
 
@@ -584,10 +666,10 @@ export default function MapPanel({ world, stageIndex, activeLayers, selectedId, 
       <button type="button" onClick={() => { onFullscreenStageChange(stageIndex - 1); mapFrame.current?.focus({ preventScroll: true }); }} disabled={stageIndex === 0}>{t("← 上一章")}</button>
       <span><small>{stages[stageIndex].id} / {String(stages.length - 1).padStart(2, '0')}</small><b><BlurRevealText revealKey={`fullscreen:${chapterId}`} variant="inline" text={stages[stageIndex].title} /></b></span>
       <button type="button" onClick={() => { onFullscreenStageChange(stageIndex + 1); mapFrame.current?.focus({ preventScroll: true }); }} disabled={stageIndex >= stages.length - 1}>{t("下一章 →")}</button>
-    </div>{modeControls}{!geographyMode && !isPrologue && mapControls}{isFullscreen && !isPrologue && entries}{fullscreenButton}</header>}
-    {!isFullscreen && <header className="explore-toolbar">{modeControls}{fullscreenButton}{!geographyMode && !isPrologue && mapControls}</header>}
+    </div>{modeControls}<div className="fullscreen-toolbar-context">{!geographyMode && !isPrologue && mapControls}{isFullscreen && !isPrologue && entries}</div>{fullscreenButton}</header>}
+    {!isFullscreen && <header className="explore-toolbar">{modeControls}{!geographyMode && !isPrologue && mapControls}{fullscreenButton}</header>}
     <div className="map-surface" hidden={geographyMode}><div ref={target} className="myth-map-canvas" />
-{isPrologue && <div className="prologue-scene">
+{isPrologue && <div className="prologue-scene" style={{ backgroundImage: `url(${assetUrl('/data/atlas/myth-paper.webp')})` }}>
       {prologueSkipped ? <ArtworkImage src={assetUrl(stages[stageIndex].scene)} className="pangu-static-poster" alt={t('盘古开天')} /> : <PanguLoadBoundary key={panguRetry} onError={() => handlePlayback('error')} fallback={<AnimationFailure onStatus={handlePlayback} onSkip={() => { setPrologueSkipped(true); handlePlayback('completed'); }} />}>
         <Suspense fallback={<PanguPoster scene={stages[stageIndex].scene} controlContainer={controlContainer} onRetry={() => setPanguRetry(value => value + 1)} />}>
           <PanguOpening active={isPrologue} key={storyRequest.serial} autoStart={storyRequest.chapterId === chapterId && storyRequest.id === '00-opening'} selected={Boolean(selectedId) || pausedForOverlay} onStatusChange={handlePlayback} externalPaused={externalPaused} tourPlaying={tourPlaying} onUserPlaybackChange={onUserPlaybackChange} onSkip={() => { setPrologueSkipped(true); handlePlayback('completed'); }} controlContainer={controlContainer} />
@@ -608,7 +690,7 @@ export default function MapPanel({ world, stageIndex, activeLayers, selectedId, 
     </>}
     <ChapterNotice change={chapterTransition} title={stages[stageIndex].title} />
     </div>
-    {geographyVisited && <div className="geography-main" hidden={!geographyMode}><GeographyMap readingActions={geographyMode ? readingActions : null} catalog={catalog} chapterId={chapterId} currentEventId={geographyEventId} currentReferenceId={geographyReferenceId} onReferenceChange={onGeographyReferenceChange} locateRequest={geographyLocateRequest} fromSearch={geographyFromSearch} onReturnToSearch={onGeographyReturnToSearch} visible={geographyMode} transitioning={chapterTransition} isFullscreen={isFullscreen} snapshot={geographySnapshot} onSnapshot={onGeographySnapshot} onEventChange={onGeographyEventChange} onOpen={(id, trigger) => onSelect(id, trigger)} /></div>}
-    <MapPlayback readingActions={!geographyMode ? readingActions : null} hidden={geographyMode} isFullscreen={isFullscreen} isPrologue={isPrologue} activeJourneyId={activeJourneyId} onSelect={onSelect} controlRef={setControlContainer} preview={preview} legend={legend} layerStatus={layerStatus} readingNote={readingNote} />
+    {geographyVisited && <div className="geography-main" hidden={!geographyMode}><AnimationBoundary fallback={<p role="alert"><button type="button" onClick={() => location.reload()}>{t('重新加载页面')}</button></p>}><Suspense fallback={<p role="status">{t('场景载入中…')}</p>}><GeographyMap readingActions={geographyMode ? readingActions : null} catalog={catalog} chapterId={chapterId} currentEventId={geographyEventId} currentReferenceId={geographyReferenceId} onReferenceChange={onGeographyReferenceChange} locateRequest={geographyLocateRequest} fromSearch={geographyFromSearch} onReturnToSearch={onGeographyReturnToSearch} visible={geographyMode} transitioning={chapterTransition} isFullscreen={isFullscreen} snapshot={geographySnapshot} onSnapshot={onGeographySnapshot} onEventChange={onGeographyEventChange} onOpen={(id, trigger) => onSelect(id, trigger)} /></Suspense></AnimationBoundary></div>}
+    <MapPlayback readingActions={!geographyMode ? readingActions : null} hidden={geographyMode} isFullscreen={isFullscreen} isPrologue={isPrologue} activeJourneyId={activeJourneyId} onSelect={onSelect} controlRef={setControlContainer} preview={preview} legend={legend} caption={caption} layerStatus={layerStatus} readingNote={readingNote} />
   </section></>;
 }

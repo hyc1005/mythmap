@@ -4,10 +4,10 @@ import { useLocale } from '../i18n';
 import ExploreSheet from './ExploreSheet';
 import ContentOrigin from './ContentOrigin';
 import { highlightTerms, searchEntries, searchIndex } from '../search';
-import originalWorld from '../../public/data/myth-world.json';
+import overseasSouth from '../overseas-south.json';
 import originalCatalog from '../../public/data/atlas/catalog.json';
 
-export default function GlobalSearch({ open, state, onStateChange, onClose, onChoose, returnFocus, world, catalog }) {
+export default function GlobalSearch({ open, state, onStateChange, onClose, onChoose, returnFocus, world, originalWorld, catalog }) {
   const { t, locale } = useLocale();
   const { query, kind, limit } = state;
   const resultList = useRef(null), remembered = useRef(state), keywordInput = useRef(null);
@@ -32,7 +32,7 @@ export default function GlobalSearch({ open, state, onStateChange, onClose, onCh
     target.focus({ preventScroll: true });
     if (next >= 0) target.scrollIntoView({ block: 'nearest' });
   };
-  const index = useMemo(() => searchIndex(world, catalog, originalWorld, originalCatalog, locale, t), [world, catalog, locale, t]);
+  const index = useMemo(() => searchIndex(world, catalog, originalWorld, originalCatalog, locale, t, overseasSouth.records), [world, catalog, originalWorld, locale, t]);
   const results = useMemo(() => searchEntries(index, query, kind), [index, query, kind]);
   const otherResults = useMemo(() => kind !== 'all' && !results.length ? searchEntries(index, query, 'all') : [], [index, query, kind, results.length]);
   useEffect(() => {
@@ -43,7 +43,7 @@ export default function GlobalSearch({ open, state, onStateChange, onClose, onCh
   }, [open]);
   if (!open) return null;
   const labels = { story: '故事', beast: '异兽', source: '出处', place: '地点与神域', plant: '草木', water: '水域', material: '物产', passage: '经文段落', animal: '动物记载', valley: '谷地', wind: '风的记述', deity: '山神', rite: '祭礼', geography: '现代地点资料' };
-  const ids = [...new Set(results.filter(item => !['source', 'geography'].includes(item.kind)).map(item => item.id))];
+  const ids = [...new Set(results.filter(item => !item.overseas && !['source', 'geography'].includes(item.kind)).map(item => item.id))];
   return <ExploreSheet title={t('全站搜索')} onClose={onClose} returnFocus={returnFocus} initialFocus=".global-search-input" className="global-search-dialog" onWheel={forwardWheel}>
     <div className="global-search-tools">
       <label>{t('搜索故事、异兽与现代地点')}<input ref={keywordInput} className="global-search-input" type="search" maxLength={120} autoComplete="off" value={query} onChange={event => setQuery(event.target.value)} onKeyDown={moveResultFocus} aria-describedby="search-keyboard-help" placeholder={t('输入故事、地名、形貌或典籍')} /></label>

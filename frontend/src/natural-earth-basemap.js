@@ -6,10 +6,11 @@ import { assetUrl } from './asset-url';
 export const naturalEarthPath = '/data/geography/natural-earth-50m-v5.1.2.geojson';
 export const naturalEarthFeatureCount = 2293;
 const format = new GeoJSON();
-const land = new Style({ fill: new Fill({ color: 'rgba(243,235,216,.94)' }), stroke: new Stroke({ color: '#756e59', width: .85 }) });
-const lake = new Style({ fill: new Fill({ color: '#b5c2b4' }), stroke: new Stroke({ color: '#7c9690', width: .6 }) });
-const majorRiver = new Style({ stroke: new Stroke({ color: '#78958d', width: 1.25 }) });
-const river = new Style({ stroke: new Stroke({ color: '#78958d', width: .85 }) });
+// Let the same paper grain show through land and water without changing geometry.
+const land = new Style({ fill: new Fill({ color: 'rgba(249,237,211,.67)' }), stroke: new Stroke({ color: '#625140', width: 1 }) });
+const lake = new Style({ fill: new Fill({ color: 'rgba(109,131,119,.36)' }), stroke: new Stroke({ color: '#566f63', width: .65 }) });
+const majorRiver = new Style({ stroke: new Stroke({ color: '#526f63', width: 1.3 }) });
+const river = new Style({ stroke: new Stroke({ color: '#667c6f', width: .9 }) });
 const labelStyles = new Map();
 const zoomAt = resolution => Math.log2(156543.033928 / resolution);
 
@@ -24,8 +25,9 @@ export function naturalEarthLabelStyle(feature, resolution, locale) {
   const text = locale === 'zh' ? feature.get('name_zh') || feature.get('name_en') : feature.get('name_en');
   if (!text) return null;
   const key = `${locale}:${feature.get('kind')}:${text}`;
-  if (!labelStyles.has(key)) labelStyles.set(key, new Style({ text: new Text({ text, placement: feature.get('kind') === 'river' ? 'line' : 'point', font: '12px sans-serif', overflow: false,
-    fill: new Fill({ color: '#53756d' }), stroke: new Stroke({ color: '#f3ebd8', width: 3 }) }) }));
+  if (!labelStyles.has(key)) labelStyles.set(key, new Style({ text: new Text({ text, placement: feature.get('kind') === 'river' ? 'line' : 'point',
+    font: locale === 'zh' ? '12px "Noto Serif SC", SimSun, serif' : '12px "Lora Variable", Georgia, serif', overflow: false,
+    fill: new Fill({ color: '#425c51' }), stroke: new Stroke({ color: '#f3ebd8', width: 3 }) }) }));
   return labelStyles.get(key);
 }
 

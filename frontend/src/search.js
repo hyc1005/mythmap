@@ -6,13 +6,15 @@ import { contentOrigin } from './content-provenance.js';
 const normalize = value => String(value || '').normalize('NFKC').toLocaleLowerCase().replace(/\s+/g, ' ').trim();
 const strings = values => values.flat(Infinity).filter(value => typeof value === 'string' && value.trim());
 
-export function searchIndex(world, catalog, originalWorld, originalCatalog, locale = 'zh', translate = value => value) {
+export function searchIndex(world, catalog, originalWorld, originalCatalog, locale = 'zh', translate = value => value, overseasPassages = []) {
   const records = [];
+  const originalEntries = new Map(['beasts', 'places', 'domains', 'natural_features', 'passages', 'text_entities']
+    .flatMap(group => (originalWorld[group] || []).map(item => [item.id, item])));
   const events = catalog.events.filter(item => world.stages.some(stage => stage.id === item.properties.stage_id));
   const add = (record, fields) => records.push({ ...record, origin: record.origin || contentOrigin(record), fields: strings(fields), text: normalize(strings([record.name, record.alias, record.nameAliases, record.shortNames, fields]).join(' ')), order: records.length });
   for (const [group, kind] of [['beasts', 'beast'], ['places', 'place'], ['domains', 'place']]) {
     for (const item of world[group]) {
-      const original = originalWorld[group].find(entry => entry.id === item.id) || item;
+      const original = originalEntries.get(item.id) || item;
       const presentation = kind === 'beast' ? bestiaryEntry(item, locale) : null;
       add({ key: item.id, id: item.id, kind, name: presentation?.displayName || item.name, alias: original.name, nameAliases: presentation?.nameAliases, shortNames: presentation?.shortNames, source: item.source, chapter: item.reveal_chapter }, [item.name, presentation ? bestiarySearchFields(presentation) : [], item.aliases, original.aliases, item.description, item.quote, item.source, item.region, original.description, original.quote, original.source, kind === 'beast' ? '山海经 Shanhaijing Classic of Mountains and Seas' : '']);
     }
@@ -23,20 +25,26 @@ export function searchIndex(world, catalog, originalWorld, originalCatalog, loca
     add({ key: item.id, id: item.id, kind: 'story', name: value.name, alias: original.name, source: value.source_text, chapter: value.stage_id, summaries, summaryLocale: locale }, [summaries, value.source_quote, value.source_text, value.commentary, value.tags, value.people, original.source_quote, original.source_text, original.tags, original.people]);
   }
   for (const item of world.natural_features || []) {
-    const original = originalWorld.natural_features?.find(entry => entry.id === item.id) || item;
+    const original = originalEntries.get(item.id) || item;
     add({ key: item.id, id: item.id, kind: item.kind, name: item.name, alias: original.name, source: item.source, chapter: item.reveal_chapter },
       [item.description, item.quote, item.source, item.source_locator, original.name, original.description, original.quote]);
   }
   for (const item of world.passages || []) {
-    const original = originalWorld.passages?.find(entry => entry.id === item.id) || item;
+    const original = originalEntries.get(item.id) || item;
     add({ key: item.id, id: item.id, kind: 'passage', name: item.name, alias: original.name, source: item.source, chapter: item.reveal_chapter },
       [item.description, item.quote, item.source, original.name, original.description, original.quote, original.subjects]);
   }
   for (const item of world.text_entities || []) {
-    const original = originalWorld.text_entities?.find(entry => entry.id === item.id) || item;
+    const original = originalEntries.get(item.id) || item;
     const presentation = bestiaryEntry(item, locale);
     add({ key: item.id, id: item.id, kind: item.kind, name: presentation?.displayName || item.name, alias: original.name, nameAliases: presentation?.nameAliases, shortNames: presentation?.shortNames, source: item.source, chapter: item.reveal_chapter },
       [item.name, presentation ? bestiarySearchFields(presentation) : [], item.description, item.quote, item.source, original.name, original.description, original.quote]);
+  }
+  for (const item of overseasPassages) {
+    const name = item.title[locale];
+    const source = locale === 'en' ? 'Overseas South' : '海外南经';
+    add({ key: item.id, id: item.id, kind: 'passage', name, alias: item.title.zh, source, overseas: true },
+      [source, '海外南經 Overseas South', item.note[locale], item.lines.map(line => line.text).join('')]);
   }
   const originalReferences = new Map(geographicReferences(originalCatalog).map(record => [record.id, record.properties]));
   for (const record of geographicReferences(catalog)) {
@@ -64,7 +72,7 @@ export function searchIndex(world, catalog, originalWorld, originalCatalog, loca
     books.get(item.source).push(item);
   }
   for (const [title, items] of books) {
-    const originals = items.map(item => [...originalWorld.beasts, ...originalWorld.places, ...originalWorld.domains, ...(originalWorld.natural_features || [])].find(entry => entry.id === item.id)).filter(Boolean);
+    const originals = items.map(item => originalEntries.get(item.id)).filter(Boolean);
     add({ key: `book:${title}`, id: items[0].id, kind: 'source', name: title, alias: originals[0]?.source, entryName: items.slice(0, 3).map(item => item.name).join(' / '), entryCount: items.length, entryIds: items.map(item => item.id) }, [title, items.map(item => [item.name, item.description, item.quote]), originals.map(item => [item.name, item.source, item.description, item.quote]), '山海经 Shanhaijing Classic of Mountains and Seas']);
   }
   return records;

@@ -21,6 +21,7 @@
 - `shanhaijing-reference.json`：保留的十八篇录文快照。
 - `reference-scans/`：影印页、页码和来源哈希。
 - `build_source_inventory.py`：构建`shanhaijing-inventory.json`，保留未接入和待核状态。
+- `build_overseas_south.py`：从固定录文快照提取《海外南经》试读，保留正文、注文和影印页锚点。
 - `audit_shanhaijing.py`：生成[内容盘点](../docs/content-coverage.md)及前端来源分类。内容盘点是生成文件，不手工编辑。
 - 短名、同名组和形貌位于`frontend/src/bestiary-metadata.json`；生成经文不会覆盖它们。
 
@@ -28,6 +29,7 @@
 
 ```bash
 python data/build_source_inventory.py --check
+python data/build_overseas_south.py --check
 python data/audit_shanhaijing.py --check
 ```
 

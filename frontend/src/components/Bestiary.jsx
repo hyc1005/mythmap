@@ -1,4 +1,5 @@
 import PaperTabs from './PaperTabs';
+import BestiaryDistribution from './BestiaryDistribution';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useLocale } from '../i18n';
 import { useReducedMotion } from '../motion';
@@ -6,7 +7,7 @@ import { iconFor } from '../artwork';
 import ArtworkImage from './ArtworkImage';
 import BlurRevealText from './BlurRevealText';
 import { ReadingMarks } from '../reading';
-import { BESTIARY_INITIAL, BESTIARY_BATCH, FORM_LABELS, FEATURE_LABELS, EFFECT_LABELS, OMEN_LABELS, bestiaryEntries, filterBestiary, groupBestiary, morphologyReview } from '../bestiary';
+import { BESTIARY_INITIAL, BESTIARY_BATCH, FORM_LABELS, FEATURE_LABELS, EFFECT_LABELS, OMEN_LABELS, bestiaryEntries, bestiaryFacetCounts, filterBestiary, groupBestiary, morphologyReview } from '../bestiary';
 
 const emptyFilters = { role: 'beast', query: '', book: '', form: '', feature: '', reading: '', effect: '', omen: '' };
 
@@ -20,7 +21,7 @@ function BeastArtwork({ src, seen, reduced }) {
   useEffect(() => {
     if (!src) return undefined;
     if (typeof IntersectionObserver !== 'function') { setNear(true); setInView(true); return undefined; }
-    const nearby = new IntersectionObserver(records => setNear(records.some(record => record.isIntersecting)), { rootMargin: '600px 0px' });
+    const nearby = new IntersectionObserver(records => setNear(records.some(record => record.isIntersecting)), { rootMargin: '160px 0px' });
     const viewport = new IntersectionObserver(records => setInView(records.some(record => record.isIntersecting)), { threshold: .01 });
     nearby.observe(slot.current); viewport.observe(slot.current);
     return () => { nearby.disconnect(); viewport.disconnect(); };
@@ -41,7 +42,7 @@ function BeastArtwork({ src, seen, reduced }) {
   }} />}</div>;
 }
 
-export default function Bestiary({ world, onOpen, reading }) {
+export default function Bestiary({ world, onOpen, reading, filterRequest }) {
   const { t, locale } = useLocale();
   const reduced = useReducedMotion();
   const entries = useMemo(() => bestiaryEntries(world, locale), [world, locale]);
@@ -50,15 +51,11 @@ export default function Bestiary({ world, onOpen, reading }) {
   const [filters, setFilters] = useState(emptyFilters);
   const [limit, setLimit] = useState(BESTIARY_INITIAL);
   useEffect(() => {
-    const handler = event => {
-      const detail = event.detail || {};
-      setFilters(value => ({ ...value, effect: detail.effect || '', omen: detail.omen || '' }));
-      setLimit(BESTIARY_INITIAL);
-      document.getElementById('creatures')?.scrollIntoView({ block: 'start', behavior: 'instant' });
-    };
-    window.addEventListener('bestiary:filter', handler);
-    return () => window.removeEventListener('bestiary:filter', handler);
-  }, []);
+    if (!filterRequest) return;
+    setFilters(value => ({ ...value, effect: filterRequest.effect || '', omen: filterRequest.omen || '' }));
+    setLimit(BESTIARY_INITIAL);
+    document.getElementById('creatures')?.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }, [filterRequest]);
   const hasFilter = Object.entries(filters).some(([key, value]) => key !== 'role' && value.trim());
   const change = patch => { setFilters(value => ({ ...value, ...patch })); setLimit(BESTIARY_INITIAL); };
   const reset = () => { setFilters({ ...emptyFilters, role: filters.role }); setLimit(BESTIARY_INITIAL); };
@@ -67,7 +64,8 @@ export default function Bestiary({ world, onOpen, reading }) {
   const visible = groups.slice(0, limit);
   const ids = list.map(item => item.id);
   const counted = (count, zh, en) => `${count} ${locale === 'en' ? `${en}${count === 1 ? '' : 's'}` : zh}`;
-  const count = (field, value) => filterBestiary(entries, { ...filters, [field]: value }, reading).length;
+  const facets = useMemo(() => bestiaryFacetCounts(entries, filters, reading), [entries, filters, reading.read, reading.favorites]);
+  const count = (field, value) => facets[field].get(value) || 0;
   const books = [...new Map(entries.filter(item => item.role === filters.role).map(item => [item.bookKey, item.region])).entries()];
   const activeFilters = [
     ['query', t('关键词'), filters.query],
@@ -92,8 +90,12 @@ export default function Bestiary({ world, onOpen, reading }) {
     <span className="beast-tags"><span>{FORM_LABELS[entry.formGroup][locale]}</span>{entry.featureTags.map(tag => <span key={tag}>{FEATURE_LABELS[tag][locale]}</span>)}{entry.classification.basis !== 'text' && <span>{t(entry.classification.basis === 'comparison' ? '比较记述' : '郭注记述')}</span>}{review ? <span data-morphology-status={review.status}>{review.label}</span> : entry.classification.review_status === 'unresolved' && <span>{t('形貌待核')}</span>}</span>
     <ReadingMarks reading={reading} id={entry.id} /><span className="beast-card-more">{t('查看形貌与出处 ↗')}</span>
   </button>; };
-  return <section className="best-page" id="creatures">
-    <div className="best-page-heading"><h2><BlurRevealText text={t('山海经异兽谱')} revealKey={`bestiary:title:${locale}`} /></h2><p><BlurRevealText text={t('按原文形貌整理；同名组仅作索引，各条出处独立。')} revealKey={`bestiary:intro:${locale}`} variant="intro" /></p></div>
+  return <section className="best-page">
+    <div className="best-page-heading">
+      <span className="section-eyebrow">01 · {locale === 'en' ? 'Bestiary Archive' : '异兽图录'}</span>
+      <h2><BlurRevealText text={t('山海经异兽谱')} revealKey={`bestiary:title:${locale}`} /></h2>
+      <p><BlurRevealText text={t('按原文形貌整理；同名组仅作索引，各条出处独立。')} revealKey={`bestiary:intro:${locale}`} variant="intro" /></p>
+    </div>
     <PaperTabs value={filters.role} className="bestiary-roles" aria-label={t('异兽谱类型')}>
       {['beast', 'deity'].map(role => <button type="button" key={role} aria-pressed={filters.role === role} data-bestiary-role={role} onClick={() => { setFilters({ ...emptyFilters, role }); setLimit(BESTIARY_INITIAL); }}>{t(role === 'beast' ? '异兽' : '神灵')} · {entries.filter(item => item.role === role).length}</button>)}
     </PaperTabs>
@@ -114,6 +116,7 @@ export default function Bestiary({ world, onOpen, reading }) {
     {hasFilter && <div className="bestiary-active-filters" role="group" aria-label={t('当前筛选')}>
       {activeFilters.map(([key, label, value]) => <button type="button" className="bestiary-filter-chip" data-filter-key={key} key={key} aria-label={`${t('移除此筛选')} · ${label} · ${value}`} onClick={event => removeFilter(event, key)}><span>{label} · {value}</span><span aria-hidden="true">×</span></button>)}
     </div>}
+    <BestiaryDistribution facets={facets} filters={filters} books={books} locale={locale} onSelect={change} />
     <p className="bestiary-count" role="status">{counted(list.length, '条记载', 'account')} · {counted(groups.length, '组名称', 'name group')} · {t('已显示')} {counted(visible.length, '组', 'group')}</p>
     <div className="beast-grid" id="beast-cards">{visible.map(group => <article className="beast-group" data-group-key={group.key} key={group.key}>
       {card(group.entries[0])}

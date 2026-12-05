@@ -1,3 +1,4 @@
+import PaperMenu from '../components/PaperMenu';
 import BlurRevealText from '../components/BlurRevealText';
 import { useLocale } from '../i18n';
 import { createPortal } from 'react-dom';
@@ -128,8 +129,6 @@ export default function KuafuJourney({ revealActive = true, map, selectedId, onS
     const sun = new Feature({ geometry: new Point([835, 220]) });
     const ghost = new Feature({ geometry: new Point([1050, 580]) });
     const trail = new Feature({ geometry: new LineString([route[0], route[0]]) });
-    const outline = new Feature({ geometry: new LineString(route) });
-    outline.setStyle(new Style({ stroke: new Stroke({ color: '#80694c88', width: 1.5, lineDash: [4, 6] }), zIndex: 3 }));
     trail.setStyle(new Style({ stroke: new Stroke({ color: '#a44431a6', width: 2 }), zIndex: 5 }));
     const unreached = new Feature({ geometry: new LineString([[1050, 580], [1060, 690]]) });
     unreached.setStyle(new Style({ stroke: new Stroke({ color: '#6c807377', width: 1, lineDash: [2, 7] }), zIndex: 3 }));
@@ -151,7 +150,7 @@ export default function KuafuJourney({ revealActive = true, map, selectedId, onS
     const ripples = [0, 1, 2].map(() => new Feature({ geometry: new LineString([[0, 0], [0, 0]]) }));
     ripples.forEach(feature => feature.setStyle([]));
     actor.setStyle([]); sun.setStyle([]); ghost.setStyle([]);
-    source.addFeatures([...waters, ...ripples, outline, unreached, trail, ...nodes, sun, ghost, actor]);
+    source.addFeatures([...waters, ...ripples, unreached, trail, ...nodes, sun, ghost, actor]);
     const layer = new VectorLayer({ source, declutter: 'map-labels', zIndex: 35, recordHitLayer: true });
     map.addLayer(layer);
     features.current = { actor, sun, ghost, trail, ripples, source, landmarkItems: [] };
@@ -290,7 +289,7 @@ export default function KuafuJourney({ revealActive = true, map, selectedId, onS
       {error ? <button onClick={() => setReload(value => value + 1)}>{t("重新载入")}</button> : reduced && !completed ? <button onClick={nextScene} disabled={!sprites}>{ui.phase === phases.at(-1) ? t("完成故事") : t("下一幕")}</button> : <button onClick={completed ? replay : () => { const next = !(paused || externalPaused); setPaused(next); onUserPlaybackChange?.(!next); }} disabled={!sprites || Boolean(selectedId) || hidden} aria-label={completed ? t("重播夸父逐日") : (paused || externalPaused) ? t("继续夸父逐日") : t("暂停夸父逐日")}>{completed ? t("重播") : (paused || externalPaused) ? t("继续") : t("暂停")}</button>}
       {!completed && <button onClick={onSkip}>{t('跳过')}</button>}
       <button aria-label={t("原文 ↗")} onClick={event => onSelect(journey.event_id, event.currentTarget)}>{t("原文")}</button>
-      {(replayControl || followControl || speedButton) && <details className="journey-more"><summary>{t('更多')}</summary><div>{replayControl}{speedButton}{followControl}</div></details>}
+      {(replayControl || followControl || speedButton) && <PaperMenu className="journey-more" label={t('更多')}>{replayControl}{speedButton}{followControl}</PaperMenu>}
       <small title={t(journey.location_note)}>{t("叙事示意 · 大泽未至")}</small>
     </div>
   </div>;

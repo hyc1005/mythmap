@@ -2,10 +2,9 @@ import PaperTabs from './components/PaperTabs';
 import chapterReading from './chapter-reading.json';
 import { useLocale, localize } from './i18n';
 import brandMark from './assets/shanhai-mark.svg?raw';
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Component, lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import rawCatalog from '../public/data/atlas/catalog.json';
-import mythWorld from '../public/data/myth-world.json';
 import animations from '../public/data/atlas/story-animations.json';
 import kuafu from '../public/data/atlas/kuafu-journey.json';
 import { defaultGeographicEvent, geographicReferences } from './geography';
@@ -22,17 +21,47 @@ import BlurRevealText, { RevealDetails } from './components/BlurRevealText';
 import DetailDrawer from './components/DetailDrawer';
 import GuideRoutes from './components/GuideRoutes';
 import guideRoutes from './guide-routes.json' with { type: 'json' };
-import GlobalSearch from './components/GlobalSearch';
+import OverseasSouth from './components/OverseasSouth';
+import overseasSouth from './overseas-south.json';
 import OnboardingGuide from './components/OnboardingGuide';
 import { assetUrl } from './asset-url';
-import { CHAPTER_TRANSITION_MS, useReducedMotion } from './motion';
+import { CHAPTER_TRANSITION_MS, useReducedMotion, useSimpleMotion } from './motion';
 import { itemChapter, readExploration, readGeography, explorationUrl } from './exploration';
 import { useReading, useLastReading } from './reading';
+import './styles/design-tokens.css';
 import './styles/myth-world.css';
 import './styles/exploration.css';
 import './styles/atlas-layout.css';
+import './styles/paper-controls.css';
+import './styles/visual-polish.css';
 
-export default function App() {
+const GlobalSearch = lazy(() => import('./components/GlobalSearch'));
+
+class DeferredPanel extends Component {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  render() {
+    const { children, status, retry } = this.props;
+    if (this.state.failed) return <p className="deferred-status" role="alert">
+      <button type="button" onClick={() => location.reload()}>{retry}</button>
+    </p>;
+    return <Suspense fallback={<p className="deferred-status" role="status">{status}</p>}>{children}</Suspense>;
+  }
+}
+
+function BestiarySection({ world, onOpen, reading }) {
+  const [filter, setFilter] = useState(null);
+  useEffect(() => {
+    const openFilter = event => setFilter(event.detail);
+    window.addEventListener('bestiary:filter', openFilter);
+    return () => window.removeEventListener('bestiary:filter', openFilter);
+  }, []);
+  return <div id="creatures">
+    <Bestiary filterRequest={filter} world={world} onOpen={onOpen} reading={reading} />
+  </div>;
+}
+
+export default function App({ mythWorld }) {
   const [splashDone, setSplashDone] = useState(() => document.documentElement.dataset.splash !== 'active');
   useEffect(() => {
     const start = () => setSplashDone(false);
@@ -44,10 +73,10 @@ export default function App() {
       window.removeEventListener('splash:done', done);
     };
   }, []);
-  const { t, locale, setLocale } = useLocale();
-  const catalog = useMemo(() => localize(rawCatalog, locale), [locale]);
+  const { t, locale, setLocale, content } = useLocale();
+  const catalog = useMemo(() => localize(rawCatalog, locale, content), [locale, content]);
   const rawWorld = mythWorld;
-  const world = useMemo(() => localize(rawWorld, locale), [rawWorld, locale]);
+  const world = useMemo(() => localize(rawWorld, locale, content), [rawWorld, locale, content]);
   const [initial] = useState(() => readExploration(window.location.search, mythWorld, rawCatalog));
   const [initialGeography] = useState(() => readGeography(window.location.search, mythWorld.stages[initial.stageIndex].id, rawCatalog, geographicReferences(rawCatalog)));
   const [stageIndex, setStageIndex] = useState(initial.stageIndex);
@@ -59,8 +88,9 @@ export default function App() {
   const [activeLayers, setActiveLayers] = useState({ beasts: false, divine: false });
   const [selectedId, setSelectedId] = useState(initial.item);
   const [detailSequence, setDetailSequence] = useState(null);
-  const reading = useReading();
-  const lastReading = useLastReading();
+  const validReadingIds = useMemo(() => new Set([...rawCatalog.events, ...worldEntries(rawWorld), ...overseasSouth.records].map(item => item.id)), [rawWorld]);
+  const reading = useReading(validReadingIds);
+  const lastReading = useLastReading(rawWorld, validReadingIds);
   const [restoreReading, setRestoreReading] = useState(() => performance.getEntriesByType('navigation')[0]?.type === 'reload' && lastReading.resume?.id === initial.item ? lastReading.resume : null);
   const [fullscreenTarget, setFullscreenTarget] = useState(null);
   const [mapRecords, setMapRecords] = useState([]);
@@ -102,12 +132,13 @@ export default function App() {
     return () => { query.removeEventListener('change', change); subtitle.removeEventListener('change', subtitleChange); };
   }, []);
   const [storyRequest, setStoryRequest] = useState({ chapterId: mythWorld.stages[initial.stageIndex].id, id: null, serial: 0 });
+  const [simpleMotion, setSimpleMotion] = useSimpleMotion();
   const reducedMotion = useReducedMotion();
   const [guideVisible, setGuideVisible] = useState(() => {
     try { return localStorage.getItem('shanhai-guide-dismissed') !== '1'; } catch { return true; }
   });
   const [onboardingOpen, setOnboardingOpen] = useState(() => {
-    if (initial.shared || initialGeography.open || lastReading.resume) return false;
+    if (initial.shared || initialGeography.open || lastReading.resume || location.hash.startsWith('#overseas-south')) return false;
     try { return localStorage.getItem('shanhai-onboarding-v1') !== '1'; } catch { return true; }
   });
   const guideTrigger = useRef(null);
@@ -409,7 +440,7 @@ export default function App() {
     <RevealDetails><summary><BlurRevealText variant="inline" revealKey="App.jsx:summary" text={t('阅读线索与来源')} /></summary><p><BlurRevealText variant="prose" revealKey={`chapter-guide:body-1:${chapterId}:${locale}`}>{chapterReading[chapterId].source_note[locale]}</BlurRevealText></p><p className="chapter-transition"><BlurRevealText variant="prose" revealKey={`chapter-guide:body-2:${chapterId}:${locale}`}>{chapterReading[chapterId].transition[locale]}</BlurRevealText></p><small><BlurRevealText variant="prose" revealKey={`chapter-guide:body-3:${chapterId}:${locale}`}>{t('主题与游历线索为项目编排，不表示精确年代。')}</BlurRevealText></small></RevealDetails>
   </div>;
   return <main className="myth-app" lang={locale === "en" ? "en" : "zh-CN"}>
-    <header id="home" className="myth-header"><a className="brand-replay" href="#home" title={locale === "en" ? "Replay the ink opening" : "重播水墨开篇"} onClick={event => { event.preventDefault(); window.dispatchEvent(new Event("splash:replay")); }}><span className="seal" aria-hidden="true" dangerouslySetInnerHTML={{ __html: brandMark }} /><h1><BlurRevealText revealKey="App.jsx:1" variant="inline" text={<>{t("山海寻踪")}</>} /></h1></a><nav aria-label={t("网站导航")}><a href="#world">{t("地图")}</a><a href="#creatures">{t("异兽谱")}</a><a href="#routes">{t("专题巡山录")}</a><a href="#reading-notes">{t("读图与依据")}</a><button ref={searchTrigger} className="global-search-trigger" type="button" aria-keyshortcuts="Control+k Meta+k" aria-label={t("搜索故事、异兽与现代地点")} onClick={() => setSearchOpen(true)}>{t("搜索")}<kbd aria-hidden="true">⌘ / Ctrl K</kbd></button><PaperTabs value={locale} className="language-switch" aria-label={locale === "en" ? "Language" : "语言"}><button type="button" lang="zh-CN" aria-pressed={locale === "zh"} onClick={() => setLocale("zh")}>中文</button><button type="button" lang="en" aria-pressed={locale === "en"} onClick={() => setLocale("en")}>EN</button></PaperTabs></nav></header>
+    <header id="home" className="myth-header"><a className="brand-replay" href="#home" title={locale === "en" ? "Replay the ink opening" : "重播水墨开篇"} onClick={event => { event.preventDefault(); window.dispatchEvent(new Event("splash:replay")); }}><span className="seal" aria-hidden="true" dangerouslySetInnerHTML={{ __html: brandMark }} /><h1><BlurRevealText revealKey="App.jsx:1" variant="inline" text={<>{t("山海寻踪")}</>} /></h1></a><nav aria-label={t("网站导航")}><a href="#world">{t("地图")}</a><a className="reader-nav-link" href="#overseas-south">{locale === "en" ? "Overseas South" : "海外南经"}</a><a href="#creatures">{t("异兽谱")}</a><a href="#routes">{t("专题巡山录")}</a><a href="#reading-notes">{t("读图与依据")}</a><button ref={searchTrigger} className="global-search-trigger" type="button" aria-keyshortcuts="Control+k Meta+k" aria-label={t("搜索故事、异兽与现代地点")} onClick={() => setSearchOpen(true)}>{t("搜索")}<kbd aria-hidden="true">⌘ / Ctrl K</kbd></button><PaperTabs value={locale} className="language-switch" aria-label={locale === "en" ? "Language" : "语言"}><button type="button" lang="zh-CN" aria-pressed={locale === "zh"} onClick={() => setLocale("zh")}>中文</button><button type="button" lang="en" aria-pressed={locale === "en"} onClick={() => setLocale("en")}>EN</button></PaperTabs></nav></header>
      <section ref={worldLayout} className="world-layout" id="world" data-chapter={stages[stageIndex].id} data-chapter-rail-open={chapterRailOpen} data-timeline-playing={playing} data-animation-busy={journeyBusy} data-tour-active={tourActive} data-tour-reading={readingChapter}>
       {!mobile && <div className="chapter-rail-edge">
         <button ref={chapterRailToggle} type="button" className="chapter-rail-toggle" aria-label={t('章节')} aria-controls="chapter-rail" aria-expanded={chapterRailOpen} onClick={() => setChapterRailOpen(value => !value)}><span aria-hidden="true" /></button>
@@ -436,13 +467,18 @@ export default function App() {
       </div>
     </section>
     {mobile && panel && <ExploreSheet returnFocus={panelTrigger.current} title={t({ chapters: '章节', entries: '本章条目' }[panel])} onClose={() => setPanel(null)}>{panel === 'chapters' ? <>{chapterNavigation}{chapterGuide}</> : chapterEntries}</ExploreSheet>}
-    <Bestiary world={world} onOpen={open} reading={reading} />
+    <BestiarySection world={world} onOpen={open} reading={reading} />
     <GuideRoutes routes={guideRoutes.routes} onOpen={(id, event) => open(id, event?.currentTarget)} />
+    <OverseasSouth reading={reading} onOpen={open} />
     <section className="reading-notes" id="reading-notes" aria-labelledby="reading-notes-title">
-      <h2 id="reading-notes-title"><BlurRevealText text={t("读图与依据")} revealKey={`reading-notes:title:${locale}`} /></h2>
+      <div className="reading-notes-header">
+        <span className="section-eyebrow">04 · {locale === 'en' ? 'Methodology & Provenance' : '凡例与考据'}</span>
+        <h2 id="reading-notes-title"><BlurRevealText text={t("读图与依据")} revealKey={`reading-notes:title:${locale}`} /></h2>
+      </div>
       <div className="reading-notes-body">
         <div>
           <p>{locale === 'en' ? 'Selected readings from the Classic of Mountains and Seas. Maps and illustrations serve as reading guides.' : '《山海经》选编，地图与插画用于辅助阅读。'}</p>
+          <label className="motion-preference"><input type="checkbox" checked={simpleMotion} onChange={event => setSimpleMotion(event.target.checked)} /> {locale === 'en' ? 'Simplify animations' : '简化动画'}</label>
           <RevealDetails className="reading-notes-details">
             <summary>{locale === 'en' ? 'Read the full notes' : '查看详细说明'}</summary>
             <BlurRevealText as="div" className="reading-notes-copy" revealKey={`reading-notes:body:${locale}`} variant="prose"><div className="reading-notes-text"><p>{t("本项目为选编，并未完整收录《山海经》。故事入口区分《山海经》、其他古籍与地方传说；地点考证另作标识。")}</p><p>{t("《山海经》依山川和方位展开，不是编年史。序章与七章次序是本项目的叙事编排；各章内部仅在原文或可靠叙事关系可核实处排列先后，不代表精确年代。")}</p><p>{t("经文距离不按比例绘制；淡墨山形为装饰。重要地点以名称和原文标识，故事示意点不表示真实位置。")}</p></div><p>{t("各篇神域记载不预设为同一空间体系。异兽图标仅关联有篇目依据的地点锚点；缺少可靠地点依据的条目收录在异兽谱中。")}</p><p>{t("山海空间与异兽描写以《山海经》正文条目为依据，神话故事沿用各条目所列典籍与出处。插画是本项目依据正文的图像解释，不作为古本插图或新增考据证据。英文译文由模型生成，未声明已完成专业审校。")}</p></BlurRevealText>
@@ -454,7 +490,15 @@ export default function App() {
     <footer className="myth-footer"><span>{t("版式：方位关系与叙述次序 · 不设距离比例")}</span><span>{t("山海空间与异兽描写：以《山海经》正文条目核对")}</span><a href="https://github.com/hyc1005/mythmap/blob/main/ASSETS.md" target="_blank" rel="noopener noreferrer" aria-label={t("查看来源与许可")}>{t("来源与许可 ↗")}</a></footer>
 
     {splashDone && onboardingOpen && <OnboardingGuide blocked={Boolean(selectedId || panel || searchOpen || fullscreenTarget)} contextKey={`${chapterId}-${mobile}-${geographyOpen}`} onFinish={finishGuide} returnFocus={guideTrigger.current} />}
-    <GlobalSearch open={searchOpen} state={searchState} onStateChange={setSearchState} onClose={() => { if (window.history.state?.shanhai?.searchEntry) window.history.back(); else setSearchOpen(false); }} returnFocus={searchTrigger.current} world={world} catalog={catalog} onChoose={(id, ids, savedSearch, result) => {
+    {searchOpen && <DeferredPanel status={locale === 'en' ? 'Loading search…' : '正在载入搜索…'} retry={locale === 'en' ? 'Reload search' : '重新载入搜索'}><GlobalSearch open={searchOpen} state={searchState} onStateChange={setSearchState} onClose={() => { if (window.history.state?.shanhai?.searchEntry) window.history.back(); else setSearchOpen(false); }} returnFocus={searchTrigger.current} world={world} originalWorld={rawWorld} catalog={catalog} onChoose={(id, ids, savedSearch, result) => {
+      if (result.overseas) {
+        historyIntent.current = 'replace';
+        setSearchState(savedSearch);
+        setSearchOpen(false);
+        window.location.hash = id;
+        requestAnimationFrame(() => document.getElementById(id)?.querySelector('summary')?.focus({ preventScroll: true }));
+        return;
+      }
       const saved = { ...window.history.state?.shanhai, searchState: savedSearch };
       window.history.replaceState({ ...window.history.state, shanhai: saved }, '', window.location.href);
       setSearchState(savedSearch); setSearchOpen(false);
@@ -464,7 +508,7 @@ export default function App() {
         setGeographyOpen(false); setGeographyFromSearch(false);
         setDetailFromSearch(true); open(id, searchTrigger.current, [id]);
       } else { setDetailFromSearch(true); open(id, searchTrigger.current, ids); }
-    }} />
+    }} /></DeferredPanel>}
     {selected && createPortal(<DetailDrawer namesakeEntries={namesakeEntries} comparisonEntries={comparisonAccounts} placeReference={detailPlace} onOpenPlace={openPlace} reading={reading} navigation={detailNavigation} selected={selected} placeContents={worldEntries(world).filter(item => item.context_place_id === selectedId || item.context_place_ids?.includes(selectedId))} contextPlace={entryIndex.get(selected.context_place_id)} fromSearch={detailFromSearch} onClose={() => closeDetail()} onOpen={open} restoreReading={restoreReading} returnFocusKey={detailReturnFocusKey} onSaveReading={lastReading.save} readingChapter={chapterForLink()} resumeSaveFailed={lastReading.saveFailed} relatedChapter={relatedChapter} canLocate={canLocate} onNavigate={navigateDetail} animationId={selectedAnimationId} onPlay={playDetail} relatedItems={relatedEntries(selectedId, entryIndex)} onRelated={openRelated} parentEntry={entryIndex.get(detailParentId)} />, fullscreenTarget || document.body)}
   </main>;
 }

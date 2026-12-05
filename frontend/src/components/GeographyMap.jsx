@@ -1,4 +1,4 @@
-import BlurRevealText, { BlurRevealScope, RevealDetails } from './BlurRevealText';
+import BlurRevealText, { RevealDetails } from './BlurRevealText';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Map from 'ol/Map';
 import View from 'ol/View';
@@ -123,7 +123,7 @@ export default function GeographyMap({ catalog, chapterId, currentEventId, curre
       };
     };
     newBasemap();
-    const clusters = new Cluster({ source: source.current, distance: 36, minDistance: 0 });
+    const clusters = new Cluster({ source: source.current, distance: 24, minDistance: 0 });
     const points = new VectorLayer({ source: clusters, style: feature => {
       const members = feature.get('features');
       const ids = members.flatMap(item => item.get('ids')), active = ids.includes(current.current.selectedId);
@@ -237,7 +237,7 @@ export default function GeographyMap({ catalog, chapterId, currentEventId, curre
   const fit = () => {
     if (!map.current || !records.length) return;
     viewMode.current = 'local';
-    map.current.getView().fit(source.current.getExtent(), { padding: [48, 48, 48, 48], maxZoom: 9, duration: 0 });
+    map.current.getView().fit(source.current.getExtent(), { padding: [56, 56, 56, 56], maxZoom: 7.5, duration: 0 });
   };
   const locate = record => {
     setSelectedId(record.id); setClusterIds([]); viewMode.current = 'local';
@@ -270,16 +270,18 @@ export default function GeographyMap({ catalog, chapterId, currentEventId, curre
   const unlocated = unlocatedStories(catalog);
   const availableEvents = events.map(event => ({ ...event, count: references.filter(record => record.properties.entity_id === event.id).length })).filter(event => event.count);
   const activeEvent = events.find(event => event.id === eventId);
-  return <BlurRevealScope active={visible}><div className="geography-atlas" data-ready={ready} data-event-id={eventId} data-basemap-state={loadError ? 'error' : tilesReady ? 'ready' : 'loading'} data-basemap-provider="natural-earth" data-terrain-state={layerStates.ter} data-labels-state={layerStates.cta}>
+  const traditionCount = records.filter(record => record.properties.association_type === 'local_tradition').length;
+  const researchCount = records.length - traditionCount;
+  return <div className="geography-atlas" data-ready={ready} data-event-id={eventId} data-basemap-state={loadError ? 'error' : tilesReady ? 'ready' : 'loading'} data-basemap-provider="natural-earth" data-terrain-state={layerStates.ter} data-labels-state={layerStates.cta}>
     {fromSearch && !selected && <button className="geo-return-search" type="button" onClick={onReturnToSearch}>{t('返回搜索结果')}</button>}
     <div className="geo-tools geo-primary"><label>{t('事件')}<select aria-label={t('地理事件')} value={eventId} onChange={event => { changeEvent(event.target.value); onEventChange(event.target.value); }}>{catalog.stages.map(stage => <optgroup key={stage.id} label={`${stage.id} ${t(stage.title)}`}>{events.filter(event => event.properties.stage_id === stage.id).map(event => <option key={event.id} value={event.id}>{t(event.properties.name)}</option>)}</optgroup>)}</select></label>
       <div className="geo-view-actions"><button onClick={initialView}>{t('初始视野')}</button><button onClick={nationwide}>{t('全国总览')}</button><button onClick={fit} disabled={!records.length} aria-label={t('查看本事件地点')}>{t('事件地点')}</button><button onClick={() => { viewMode.current = 'local'; map.current?.getView().setZoom(map.current.getView().getZoom() + 1); }} aria-label={t('地理地图放大')}>＋</button><button onClick={() => { viewMode.current = 'local'; map.current?.getView().setZoom(map.current.getView().getZoom() - 1); }} aria-label={t('地理地图缩小')}>−</button></div>
     </div>
     <p className="geo-legend"><span>◆ {t('地方传说')}</span><span>● {t('地理考证')}</span><span>③ {t('聚合记录')}</span></p>
-    {!eventRecords.length && <section className="geo-empty-state" aria-label={t('暂无可定位的关联地点')}><h3><BlurRevealText revealKey="components/GeographyMap.jsx:1" variant="inline" text={<>{activeEvent?.properties.name} · {t('暂无可定位的关联地点')}</>} /></h3><p>{t('目前没有可展示的可靠坐标。你仍可阅读故事，或选择其他事件查看地点资料。')}</p><div className="geo-empty-actions"><button type="button" onClick={event => onOpen(eventId, event.currentTarget)}>{t('阅读本故事')}</button><button type="button" aria-expanded={browseEvents} aria-controls="geo-available-events" onClick={() => setBrowseEvents(value => !value)}>{t('浏览有地点资料的事件')}</button></div>{browseEvents && <div id="geo-available-events" className="geo-available-events">{availableEvents.map(event => <button type="button" key={event.id} data-available-event={event.id} onClick={() => { changeEvent(event.id); onEventChange(event.id); setFitRequest(event.id); }}><BlurRevealText variant="inline" revealKey={`geo-available:${event.id}`} text={event.properties.name} /><small>{event.count} {t('条地点资料')}</small></button>)}</div>}</section>}
     <p className="geo-note geo-basemap-note">{t('现代地理参照，古风绘制')}</p>
     <div className="geo-map-stage"><div className="geo-map" ref={target} style={{ '--geo-paper': `url("${paperTexture}")` }} tabIndex={0} onKeyDown={event => { if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', '+', '-'].includes(event.key)) viewMode.current = 'local'; }} role="region" aria-label={t('真实地理参考地图')} /><span className="geo-north" aria-label={t('地图北向')}>{t('北 ↑')}</span><ChapterNotice change={transitioning} title={catalog.stages.find(stage => stage.id === chapterId)?.title} />{emptyNotice && <div className="geo-empty-notice" role="status"><b>{t('暂无记录')}</b><span>{t('当前资料尚未提供可靠关联地点')}</span></div>}</div>
     <div className="geo-readout"><span>{t('经度、纬度')} · {coordinates(position)}°</span><span>WGS84 · EPSG:4326 / 3857</span></div>
+    {!eventRecords.length && <section className="geo-empty-state" aria-label={t('暂无可定位的关联地点')}><h3><BlurRevealText revealKey="components/GeographyMap.jsx:1" variant="inline" text={<>{activeEvent?.properties.name} · {t('暂无可定位的关联地点')}</>} /></h3><p>{t('目前没有可展示的可靠坐标。你仍可阅读故事，或选择其他事件查看地点资料。')}</p><div className="geo-empty-actions"><button type="button" onClick={event => onOpen(eventId, event.currentTarget)}>{t('阅读本故事')}</button><button type="button" aria-expanded={browseEvents} aria-controls="geo-available-events" onClick={() => setBrowseEvents(value => !value)}>{t('浏览有地点资料的事件')}</button></div>{browseEvents && <div id="geo-available-events" className="geo-available-events">{availableEvents.map(event => <button type="button" key={event.id} data-available-event={event.id} onClick={() => { changeEvent(event.id); onEventChange(event.id); setFitRequest(event.id); }}><BlurRevealText variant="inline" revealKey={`geo-available:${event.id}`} text={event.properties.name} /><small>{event.count} {t('条地点资料')}</small></button>)}</div>}</section>}
     {readingActions}
     {!tilesReady && !loadError && <p className="geo-load-status" role="status">{t(slowLoading ? '底图加载较慢，地点资料仍可查看。' : '正在加载本地底图…')}</p>}
     {selected && <div className="geo-selection"><p role="status"><strong>{t(selected.properties.label)}</strong><span>{t(associationLabel(selected))} · {t('参考坐标，非事件发生点')}</span></p><button onClick={() => { detailHeading.current?.scrollIntoView({ block: 'start', behavior: 'instant' }); detailHeading.current?.focus({ preventScroll: true }); }}>{t('查看地点资料')}</button>
@@ -297,8 +299,18 @@ export default function GeographyMap({ catalog, chapterId, currentEventId, curre
     <p className="geo-note">{t('每次探索一个事件：地点表示地方传说或地理考证关联，不证明事件发生。')}</p><p className="geo-note">{t('重合点显示数量，详情按条目区分类型。')}</p></RevealDetails>
     {loadError && <p role="alert">{t('本地自然地理底图加载失败；地点资料仍可查询。')} <button onClick={retryBasemap}>{t('重试地理底图')}</button></p>}
     <div className="geo-result-actions"><p role="status">{t('参考点')} · {records.length}/{eventRecords.length}</p><button ref={compareTrigger} aria-expanded={compareOpen && comparisonIds.length === 2} aria-controls="geo-comparison" disabled={eventRecords.length < 2} onClick={() => setCompareOpen(value => !value)}>{t('对照本事件资料')}</button></div>
+    {records.length > 0 && <div className="geo-evidence-summary" aria-label={locale === 'en' ? 'Evidence breakdown' : '证据类型分布'}>
+      <div className="geo-evidence-bar" aria-hidden="true">
+        {traditionCount > 0 && <span className="geo-bar-tradition" style={{ flexGrow: traditionCount }} />}
+        {researchCount > 0 && <span className="geo-bar-research" style={{ flexGrow: researchCount }} />}
+      </div>
+      <div className="geo-evidence-counts">
+        <span className="geo-count-tradition"><i aria-hidden="true" />{t('地方传说')} · {traditionCount}</span>
+        <span className="geo-count-research"><i aria-hidden="true" />{t('地理考证')} · {researchCount}</span>
+      </div>
+    </div>}
     <div className="geo-results"><section aria-label={t('地理查询结果')}>
-      <div className="geo-result-list" ref={resultList}>{records.map(record => <button key={record.id} data-candidate-id={record.id} aria-pressed={selected?.id === record.id} aria-controls="geo-place-detail" onClick={() => locate(record)}><b><BlurRevealText revealKey="components/GeographyMap.jsx:4" variant="inline" text={<>{t(record.properties.label)}</>} /></b><small>{t(associationLabel(record))}</small></button>)}</div>
+      <div className="geo-result-list" ref={resultList}>{records.map(record => <button key={record.id} data-candidate-id={record.id} data-association={record.properties.association_type} aria-pressed={selected?.id === record.id} aria-controls="geo-place-detail" onClick={() => locate(record)}><b><BlurRevealText revealKey="components/GeographyMap.jsx:4" variant="inline" text={<>{t(record.properties.label)}</>} /></b><small>{t(associationLabel(record))}</small></button>)}</div>
       {!records.length && <p>{t(query ? '本事件没有匹配的参考点，请清除搜索。' : '本事件暂无可靠地点资料；保留故事阅读，不推测坐标。')}{query && <button className="geo-clear-filter" type="button" onClick={() => { setQuery(''); searchInput.current?.focus({ preventScroll: true }); }}>{t('清除地点筛选')}</button>}</p>}
     </section><section className="geo-reference" id="geo-place-detail" aria-label={t('参考点依据')}>
       {selected ? <><div className="geo-detail-heading"><h3 tabIndex={-1} ref={detailHeading}><BlurRevealText revealKey="components/GeographyMap.jsx:2" variant="inline" text={<>{t(selected.properties.label)}</>} /></h3>{fromSearch && <button className="geo-return-search" type="button" onClick={onReturnToSearch}>{t('返回搜索结果')}</button>}<button onClick={() => { target.current?.scrollIntoView({ block: 'start', behavior: 'instant' }); target.current?.focus({ preventScroll: true }); }}>{t('返回地图')}</button></div><GeographicEvidence key={selected.id} record={selected} />
@@ -308,5 +320,5 @@ export default function GeographyMap({ catalog, chapterId, currentEventId, curre
     {compareOpen && comparisonIds.length === 2 && <GeographyComparison records={eventRecords} ids={comparisonIds} onChange={(index, id) => setCompareIds(comparisonIds.map((value, position) => position === index ? id : value))} onClose={() => { setCompareOpen(false); compareTrigger.current?.focus({ preventScroll: true }); }} />}
     <RevealDetails className="geo-unlocated"><summary><BlurRevealText variant="inline" revealKey="components/GeographyMap.jsx:summary" text={t('尚无地理参考点的条目')} /> · {unlocated.length}</summary>{unlocated.map(event => <button key={event.id} onClick={() => onOpen(event.id)}><BlurRevealText variant="inline" revealKey={`geo-unlocated:${event.id}`} text={t(event.properties.name)} /></button>)}</RevealDetails>
     <p className="geo-attribution">{t('底图：Natural Earth；地点为传说或考证关联，不是历史事件定位证明。')} <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">{t('Natural Earth · 自然地理资料')}</a></p>
-  </div></BlurRevealScope>;
+  </div>;
 }

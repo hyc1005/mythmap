@@ -1,3 +1,4 @@
+import PaperMenu from '../components/PaperMenu';
 import { useLocale } from '../i18n';
 import { createPortal } from 'react-dom';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -52,12 +53,14 @@ export default function PanguOpening({ active, autoStart = true, selected, onSta
   const [playbackRate, setPlaybackRate] = useState(1);
   const playbackRateRef = useRef(1);
   const [assetsReady, setAssetsReady] = useState(false);
+  const [playRequested, setPlayRequested] = useState(false);
+  const needsAssets = autoStart || playRequested;
   const [playerMounted, setPlayerMounted] = useState(false);
   const [failed, setFailed] = useState(false);
   const [retryKey, setRetryKey] = useState(0);
   const reducedMotion = useReducedMotion();
   const [manualScene, setManualScene] = useState(0);
-  const status = playbackState({ error: failed, ready: reducedMotion || assetsReady, complete: ended.current,
+  const status = !needsAssets && !reducedMotion ? 'idle' : playbackState({ error: failed, ready: reducedMotion || assetsReady, complete: ended.current,
     blocked: externalPaused || selected || !visible || !pageVisible || manualPaused.current,
     reduced: reducedMotion });
   useEffect(() => { onStatusChange(status); }, [status, onStatusChange]);
@@ -72,7 +75,7 @@ export default function PanguOpening({ active, autoStart = true, selected, onSta
 
   useEffect(() => {
     const node = wrapper.current;
-    if (!node) return undefined;
+    if (!node || typeof IntersectionObserver !== 'function') { setVisible(true); return undefined; }
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting && entry.intersectionRatio >= .15), { threshold: [.15] });
     observer.observe(node);
     return () => observer.disconnect();
@@ -85,13 +88,13 @@ export default function PanguOpening({ active, autoStart = true, selected, onSta
   }, []);
 
   useEffect(() => {
-    if (reducedMotion) return undefined;
+    if (reducedMotion || !needsAssets) return undefined;
     let cancelled = false;
     setAssetsReady(false);
     const paths = ['pangu-cloud-layer.webp', 'pangu-earth-layer.webp', 'pangu-supporting-figure.webp'];
     Promise.all(paths.map(path => loadImage(`/data/atlas/myth-icons/scenes/${path}`))).then(() => { if (!cancelled) setAssetsReady(true); }).catch(() => { if (!cancelled) stopForError(); });
     return () => { cancelled = true; };
-  }, [retryKey, reducedMotion, stopForError]);
+  }, [retryKey, reducedMotion, needsAssets, stopForError]);
 
   useEffect(() => {
     if (active && !selected && visible && pageVisible && assetsReady && !reducedMotion && !failed) setPlayerMounted(true);
@@ -143,8 +146,8 @@ export default function PanguOpening({ active, autoStart = true, selected, onSta
       stopClock();
       return;
     }
-    if (playerMounted && (autoStart || hasStarted.current) && !ended.current && !manualPaused.current) startClock();
-  }, [active, autoStart, selected, externalPaused, tourPlaying, visible, pageVisible, reducedMotion, failed, assetsReady, playerMounted, retryKey, startClock, stopClock]);
+    if (playerMounted && (needsAssets || hasStarted.current) && !ended.current && !manualPaused.current) startClock();
+  }, [active, needsAssets, selected, externalPaused, tourPlaying, visible, pageVisible, reducedMotion, failed, assetsReady, playerMounted, retryKey, startClock, stopClock]);
 
   useEffect(() => () => { stopClock(); }, [stopClock]);
 
@@ -168,12 +171,12 @@ export default function PanguOpening({ active, autoStart = true, selected, onSta
   };
 
   const controls = <div className="pangu-player-controls" aria-label={t("盘古序章动画控制")}><progress value={progressFrame} max={DURATION} aria-label={t("盘古序章进度")} />
-      {failed ? <button type="button" aria-label={t("重试盘古动态场景")} onClick={retry}>{t("重试动态场景")}</button> : reducedMotion ? <><span>{t("系统已减少动态效果")}</span><span>{t(['混沌初开', '天地分离', '盘古撑天', '天地成形'][manualScene])}</span><button onClick={() => { const next = Math.min(3, manualScene + 1); ended.current = next === 3; setManualScene(next); setProgressFrame(next * 130); }}>{t(manualScene >= 2 ? '完成故事' : '下一幕')}</button></> : !assetsReady ? <span>{t("场景载入中…")}</span> : !playerMounted ? <span>{autoStart ? t("进入画面后自动播放") : t("场景待播放")}</span> : <>
+      {failed ? <button type="button" aria-label={t("重试盘古动态场景")} onClick={retry}>{t("重试动态场景")}</button> : reducedMotion ? <><span>{t("系统已减少动态效果")}</span><span>{t(['混沌初开', '天地分离', '盘古撑天', '天地成形'][manualScene])}</span><button onClick={() => { const next = Math.min(3, manualScene + 1); ended.current = next === 3; setManualScene(next); setProgressFrame(next * 130); }}>{t(manualScene >= 2 ? '完成故事' : '下一幕')}</button></> : !needsAssets ? <button type="button" aria-label={t("播放盘古序章")} onClick={() => { setPlayRequested(true); onUserPlaybackChange?.(true); }}>{t("播放")}</button> : !assetsReady ? <span>{t("场景载入中…")}</span> : !playerMounted ? <span>{autoStart ? t("进入画面后自动播放") : t("场景待播放")}</span> : <>
         <button type="button" aria-label={playing ? t("暂停盘古序章") : ended.current ? t("重播盘古序章") : hasStarted.current ? t("继续播放盘古序章") : t("播放盘古序章")} onClick={() => { if (playing) { manualPaused.current = true; stopClock(); onUserPlaybackChange?.(false); } else if (ended.current) replay(); else { manualPaused.current = false; startClock(); onUserPlaybackChange?.(true); } }}>{playing ? t("暂停") : ended.current ? t("播放完成 · 重播") : hasStarted.current ? t("继续播放") : t("播放")}</button>
-        <details className="journey-more"><summary>{t('更多')}</summary><div>
+        <PaperMenu className="journey-more" label={t('更多')}>
         <button type="button" aria-label={t("重播盘古序章")} onClick={replay}>{t("重播")}</button>
         <button type="button" aria-label={t(`播放速度 ${playbackRate}倍`)} aria-pressed={playbackRate === 2} onClick={() => setPlaybackRate(rate => { const next = rate === 1 ? 2 : 1; playbackRateRef.current = next; return next; })}>{playbackRate}×</button>
-        </div></details>
+        </PaperMenu>
       </>}
       {!ended.current && <button onClick={onSkip}>{t('跳过')}</button>}
     </div>;
@@ -181,7 +184,7 @@ export default function PanguOpening({ active, autoStart = true, selected, onSta
   return <div ref={wrapper} className="pangu-player-wrap" data-playback-rate={playbackRate} data-status={status}>
     {reducedMotion || failed || !assetsReady || !playerMounted ? <>
       <ArtworkImage className="pangu-static-poster" src={POSTER} alt={t("盤古分開混沌，天地初開木刻場景")} />
-      {!reducedMotion && !failed && <span className="pangu-loading-note" role="status">{assetsReady ? autoStart ? t("进入画面后自动播放") : t("场景待播放") : t("场景载入中…")}</span>}
+      {needsAssets && !reducedMotion && !failed && <span className="pangu-loading-note" role="status">{assetsReady ? autoStart ? t("进入画面后自动播放") : t("场景待播放") : t("场景载入中…")}</span>}
     </> : <Player
       key={retryKey}
       ref={player}

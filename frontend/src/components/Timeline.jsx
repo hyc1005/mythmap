@@ -23,6 +23,6 @@ export default function Timeline({ stages, index, onSelect }) {
       <button type="button" onClick={() => onSelect(index - 1)} disabled={index === 0}>{t('← 上一章')}</button>
       <button type="button" onClick={() => onSelect(index + 1)} disabled={index === stages.length - 1}>{t('下一章 →')}</button>
     </div>
-    <div ref={steps} className="timeline-steps">{stages.map((stage, i) => <button type="button" key={stage.id} aria-current={index === i ? 'step' : undefined} onClick={() => onSelect(i)}><i>{stage.id}</i>{stage.title}</button>)}</div>
+    <div ref={steps} className="timeline-steps">{stages.map((stage, i) => <button type="button" key={stage.id} data-step-state={i < index ? 'passed' : i === index ? 'current' : 'upcoming'} aria-current={index === i ? 'step' : undefined} onClick={() => onSelect(i)}><i>{stage.id}</i><span>{stage.title}</span></button>)}</div>
   </nav>;
 }

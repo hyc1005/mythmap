@@ -1,3 +1,4 @@
+import PaperMenu from '../components/PaperMenu';
 import BlurRevealText from '../components/BlurRevealText';
 import { useLocale, localize } from '../i18n';
 import { createPortal } from 'react-dom';
@@ -123,10 +124,10 @@ async function effectAssetsFor(assets = {}) {
 }
 
 export default function StoryAnimation({ revealActive = true, id, map, selectedId, onSelect, onStatusChange, onSkip, onSceneBoundsChange, controlContainer, externalPaused = false, tourPlaying = null, onUserPlaybackChange, storyView = true, closeup = false, cameraRequest = 0 }) {
-  const { t, locale } = useLocale();
+  const { t, locale, content } = useLocale();
   const mapFont = locale === 'en' ? '"Source Sans 3 Variable", Arial, sans-serif' : '"Noto Serif SC", SimSun, serif';
-  const animations = useMemo(() => localize(rawAnimations, locale), [locale]);
-  const catalog = useMemo(() => localize(rawCatalog, locale), [locale]);
+  const animations = useMemo(() => localize(rawAnimations, locale, content), [locale, content]);
+  const catalog = useMemo(() => localize(rawCatalog, locale, content), [locale, content]);
   const story = animations.stories.find(item => item.id === id);
   const rawStory = rawAnimations.stories.find(item => item.id === id);
   const bird = id === '03-04';
@@ -518,7 +519,7 @@ export default function StoryAnimation({ revealActive = true, id, map, selectedI
       {error ? <button onClick={() => setReload(value => value + 1)}>{t("重新载入")}</button> : reduced && !complete ? <button onClick={next} disabled={!sprites}>{ui.phase === story.phases.at(-1) ? t("完成故事") : t("下一幕")}</button> : <button onClick={complete ? replay : () => { const next = !(paused || externalPaused); setPaused(next); onUserPlaybackChange?.(!next); }} disabled={!sprites || Boolean(selectedId) || hidden} aria-label={`${complete ? t("重播") : (paused || externalPaused) ? t("继续") : t("暂停")}${locale === 'en' ? ' ' : ''}${story.name}`}>{complete ? t("重播") : (paused || externalPaused) ? t("继续") : t("暂停")}</button>}
       {!complete && <button onClick={skip}>{t("跳过")}</button>}
       <button aria-label={t("原文 ↗")} onClick={event => onSelect(story.source_event_id || id, event.currentTarget)}>{t("原文")}</button>
-      {(replayControl || followControl || speedButton) && <details className="journey-more"><summary>{t('更多')}</summary><div>{replayControl}{speedButton}{followControl}</div></details>}
+      {(replayControl || followControl || speedButton) && <PaperMenu className="journey-more" label={t('更多')}>{replayControl}{speedButton}{followControl}</PaperMenu>}
       <small title={`${animations.location_note} ${story.note}`}>{t("叙事示意")}</small>
     </div>
   </div>;

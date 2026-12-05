@@ -124,8 +124,9 @@ def generate(check=False):
     else:
         dump(PROVENANCE, origins)
     count = Counter(item['visibility'] for item in records)
+    overseas_count = len(read('frontend/src/overseas-south.json')['records'])
     out = ['# 《山海经》内容覆盖盘点', '', f'盘点基准：{snapshot["edition"]}。电子录文取自[维基文库]({snapshot["url"]})，快照日期 {snapshot["retrieved_on"]}。', '',
-           f'当前里程碑：先完成五山经再休息，海外四经、海内四经、大荒四经及末篇海内经共13篇作为休息后的后续目标。山经计划{268 + central_review.get("planned_stages",212)}内容阶段，已接入{268 + central_review.get("implemented_stages",0)}，余{central_review.get("remaining_stages",212)}；本数不含海经。', '',
+           f'当前里程碑：五山经已接入{len(world["passages"])}个阅读段。《海外南经》卷首另有{overseas_count}段试读，取自卷六影印第72—73页的录文快照，段界为项目编排。试读段单独计数，下表统计主图谱条目。', '',
            '## 统计口径', '',
            f'- 十八篇录文块清单见 `data/shanhaijing-inventory.json`，每项保存页码、原文、注文与待核状态。《南山经》43段、《西山经》{len(western_passages)}段、《北山经》{len(northern_passages)}段、《东山经》{eastern_review.get("implemented_stages",0)}段与《中山经》{central_review.get("implemented_stages",0)}段已接入说明；其余结构候选的段界、实体、关系和影印仍待人工核定。不是全书穷尽实体索引，也不是各版本校勘定本。',
            '- 已保存十八篇逐行正文、注文、影印页锚点、校对状态和固定修订链接，见 `data/shanhaijing-reference.json`。录文中缺字图保留显式标记，不猜字补齐。',
@@ -144,6 +145,8 @@ def generate(check=False):
             state = f'全篇{eastern_review["implemented_stages"]}阅读段接入；疑难字与数字差异明确保留' if eastern_review['remaining_stages']==0 else f'{eastern_review["planned_stages"]}阶段已规划、{eastern_review["implemented_stages"]}阶段接入；其余仍待接入'
         if chapter['number'] == 5 and central_review:
             state = f'全篇{central_review["implemented_stages"]}阅读段接入；疑字、异说和数字差异分别保留' if central_review['remaining_stages']==0 else f'准备阶段完成；{central_review["planned_stages"]}阶段已规划、{central_review["implemented_stages"]}阶段接入；剩余阶段影印与实体待核'
+        if chapter['number'] == 6:
+            state = f'卷首{overseas_count}段已作为独立试读开放'
         out.append(f'| [{chapter["title"]}]({chapter["revision_url"]}) | {counts["web"]} | {counts["archive_or_group"]} | {counts["unexposed"]} | {state} |')
     out += ['', '## 逐篇已收录与待补方向', '']
     gaps = {
@@ -152,7 +155,7 @@ def generate(check=False):
         '北山经': f'全篇{len(northern_passages)}阅读段、{len(northern_cards)}张独立卡已核，對照76—108页影印。北山57幅新图已审，諸犍与精衛复用旧图；26个形貌不足对象留占位。297录文块含1标题与296正文/注文块，全部映射到阅读段。三列原报山数合88、里程23530，与篇末87山、23230里分别保留；列名阅读山段25/16/47与原报25/17/46分开，不补删凑数。独立实体仍为项目整理，不宣称多版本逐字校勘或全书完成。',
         '东山经': (f'已核影印109—124页段界并规划{eastern_review["planned_stages"]}阶段：46列名山段、4总括、1篇末；141录文块含2标题/署名与139正文/注文块，42结构候选不等于阶段数。次三列名9与原报19、四列原报合56与篇末46并存；里程合18860与篇末一致。已接入{eastern_review["implemented_stages"]}阅读段、{len(eastern_review.get("entry_ids",[]))}独立卡，余{eastern_review["remaining_stages"]}阶段；已审图{eastern_review.get("artwork_summary",{}).get("selected",0)}幅、形貌不足占位{eastern_review.get("artwork_summary",{}).get("appearance_unknown",0)}项。食/湖/海/江与鱤鱼的不同出处分别保留。计划及15页界修正见data/dongshan-edition-review.json。' if eastern_review else '山列只是集合锚点；具体山水与各类物产尚未形成逐山索引。'),
         '中山经': (f'准备阶段已保存下册2—70页69张影印并规划{central_review["planned_stages"]}阶段：197列名山、12总括祭礼、3收束；已接入阶段影印段界已核，具体完成阶段数见下。614录文块含1标题与613正文/注文块；200结构候选不是已核阶段数。次五15列名与原报16、各列原报合198与篇末197、里程合28595与篇末21371分别保留。已接入{central_review["implemented_stages"]}阅读段，剩{central_review["remaining_stages"]}阶段；疑字、同名异篇、纯注文与字体缺口详见data/zhongshan-edition-review.json。' if central_review else '补具体山系、山水、物产与祭祀记述，避免只凭少量异兽代表全篇。'),
-        '海外南经': '国家、异人、神祇及明确方位关系未形成完整可达条目。',
+        '海外南经': '卷首已可对读原文与郭注；其余段落及国家、异人、神祇和方位关系待整理。',
         '海外西经': '刑天故事之外，诸国、异人与神祇关系待系统整理。',
         '海外北经': '夸父、相柳之外的国家、神祇与方位关系仍有大量缺口。',
         '海外东经': '黑齿、扶桑等是片段；诸国、异人与日月相关记载仍待按篇建立。',

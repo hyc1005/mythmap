@@ -25,22 +25,41 @@ for (const name of (process.env.ATLAS_BROWSERS || 'chromium,webkit').split(','))
       await page.evaluate(() => document.fonts.ready);
       await modes.locator('button').nth(1).click();
       await page.locator('.geography-atlas[data-basemap-state="ready"]').waitFor();
+      const geographicControl = page.locator('.geo-primary select');
+      const fieldStyle = field => field.evaluate(node => {
+        const style = getComputedStyle(node);
+        return [style.borderTopColor, style.borderRadius, style.backgroundColor];
+      });
+      const geographicStyle = await fieldStyle(geographicControl);
+      const geoBackdrop = await page.locator('.geo-map').evaluate(node => getComputedStyle(node).backgroundImage);
+      assert.match(geoBackdrop, /myth-paper\.webp/);
+      assert.match(geoBackdrop, /rgba\([^)]*, 0\./, 'The geographic wash leaves the shared paper visible');
+      if (await geographicControl.evaluate(() => CSS.supports('appearance: base-select') && CSS.supports('selector(::picker(select))'))) {
+        assert.equal(await geographicControl.evaluate(node => getComputedStyle(node, '::picker(select)').borderTopWidth), '2px');
+      }
       for (const lang of ['en', 'zh']) {
         await page.locator(`.language-switch button[lang=${lang === 'zh' ? 'zh-CN' : 'en'}]`).click();
         await page.waitForTimeout(300);
         for (const selector of ['.map-mode-switch', '.language-switch']) {
-          const metrics = await page.locator(selector).evaluate(group => {
-            const selected = group.querySelector('[aria-pressed=true]');
-            return {
-              x: parseFloat(group.style.getPropertyValue('--paper-tab-x')), left: selected.offsetLeft,
-              width: parseFloat(group.style.getPropertyValue('--paper-tab-width')), actual: selected.offsetWidth,
-            };
-          });
-          assert.equal(metrics.x, metrics.left, `${selector}: selected position follows locale`);
-          assert.equal(metrics.width, metrics.actual, `${selector}: selected width follows locale`);
+          const selected = page.locator(`${selector} [aria-pressed=true]`);
+          assert.equal(await selected.count(), 1);
+          assert.notEqual(await selected.evaluate(button => getComputedStyle(button).backgroundColor), 'rgba(0, 0, 0, 0)');
+          assert.equal(await selected.evaluate(button => button.getAnimations().length), 0);
         }
       }
       await modes.locator('button').first().click();
+      assert.deepEqual(await fieldStyle(page.locator('.map-animation-choice select')), geographicStyle);
+      const menu = page.locator('.map-tools.paper-menu');
+      const trigger = menu.locator('summary');
+      await trigger.press('Enter');
+      await menu.locator('.paper-menu-panel').waitFor();
+      await trigger.press('Escape');
+      assert.equal(await menu.evaluate(node => node.open), false);
+      assert.equal(await trigger.evaluate(node => node === document.activeElement), true);
+      await trigger.click();
+      await menu.locator('.paper-menu-panel').waitFor();
+      await modes.locator('button').first().click();
+      assert.equal(await menu.evaluate(node => node.open), false);
       await page.waitForTimeout(300);
       await page.screenshot({ path: filename(`paper-header-${name}-${width}.png`) });
       const roles = page.locator('.bestiary-roles.paper-tabs');
@@ -58,7 +77,7 @@ for (const name of (process.env.ATLAS_BROWSERS || 'chromium,webkit').split(','))
       const summary = details.locator(':scope > summary');
       await summary.click();
       await page.waitForTimeout(60);
-      assert.equal(await details.evaluate(node => node.getAnimations().length), 1);
+      assert.equal(await details.evaluate(node => node.getAnimations().length), 0);
       await page.waitForTimeout(300);
       assert.equal(await details.evaluate(node => node.open), true);
       await page.screenshot({ path: filename(`paper-disclosure-${name}-${width}.png`) });
@@ -92,16 +111,11 @@ for (const name of (process.env.ATLAS_BROWSERS || 'chromium,webkit').split(','))
         const node = document.querySelector('.reading-notes-copy');
         scrollTo(0, node.getBoundingClientRect().top + scrollY - innerHeight - 35);
       });
-      await page.waitForTimeout(1250);
       await page.mouse.wheel(0, 140);
-      await page.waitForTimeout(70);
-      assert.equal(await prose.getAttribute('data-reveal-state'), 'revealing');
-      assert.equal(await prose.evaluate(node => getComputedStyle(node).transitionDuration), '1.2s');
-      await page.waitForTimeout(1250);
-      assert.equal(await prose.evaluate(node => getComputedStyle(node).filter), 'blur(0px)');
+      assert.equal(await prose.evaluate(node => getComputedStyle(node).filter), 'none');
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
       assert.deepEqual(errors, []);
-      console.log(`PASS ${name} ${width}: tabs/locale/filter, disclosure/keyboard/reversal/reduced motion, whole-prose 1.2s`);
+      console.log(`PASS ${name} ${width}: tabs/locale/filter, disclosure/keyboard/reversal/reduced motion, immediately clear prose`);
       await context.close();
     }
   } finally { await browser.close(); }

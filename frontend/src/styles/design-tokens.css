@@ -1,0 +1,47 @@
+/* Design Tokens: 4-Step Warm Paper Surface Ramp, Ink/Border Ladder & Scholarly Mineral Palette */
+:root {
+  /* 4-Step Warm Paper Surface Ramp (Shell / Base / Elevated / Inset Well) */
+  --surface-shell: #ede4ce;
+  --surface-base: #f5efdf;
+  --surface-elevated: #faf6ea;
+  --surface-well: #e9dfc8;
+  --surface-hover: #efe7d3;
+
+  /* Core Brand & Ink Tokens (WCAG AA >= 4.5:1 on --surface-base) */
+  --paper: var(--surface-base);
+  --ink: #2f2820;
+  --soft-ink: #5d503d;
+  --muted-ink: #6a5b46;
+
+  /* Border Ladder (control border >= 3.2:1 on --surface-base) */
+  --border-hairline: rgba(93, 80, 61, 0.22);
+  --edge: #c6b797;
+  --border-edge: var(--edge);
+  --control-edge: #847357;
+  --border-control: var(--control-edge);
+
+  /* Traditional Mineral Pigment Palette */
+  --verm: #983e2c;
+  --verm-hover: #7f3121;
+  --verm-soft: #f2e2d9;
+  --water: #3d636b;
+  --water-soft: #e2ecee;
+  --ochre: #8b6036;
+  --pine: #4b6150;
+  --plum: #6d4f63;
+  --slate-ink: #675c4d;
+
+  /* Radius & Elevation Ladder */
+  --radius-control: 3px;
+  --radius-card: 6px;
+  --radius-dialog: 10px;
+  --radius-pill: 9999px;
+  --shadow-subtle: 0 1px 2px rgba(47, 40, 32, 0.06);
+  --shadow-card: 0 2px 6px rgba(47, 40, 32, 0.05), 0 1px 2px rgba(47, 40, 32, 0.04);
+  --shadow-float: 0 12px 28px rgba(47, 40, 32, 0.13), 0 2px 6px rgba(47, 40, 32, 0.06);
+
+  /* Motion Tokens */
+  --ui-fast: 150ms;
+  --ui-enter: 220ms;
+  --ui-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

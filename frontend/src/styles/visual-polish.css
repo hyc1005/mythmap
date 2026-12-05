@@ -1,0 +1,997 @@
+/* ==========================================================================
+   MythMap Visual Polish & Scholarly Data Visualizations
+   Synthesizing Emil Kowalski (aiforui.dev/skills) micro-craft & editorial
+   rhythm with Dynatrace Strato surface layering & minimalist schematics,
+   grounded in MythMap's warm xuan-paper, ink, and vermilion identity.
+   ========================================================================== */
+
+/* 1. Shared Typographic & Eyebrow Rhythm */
+.myth-app {
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.section-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-family: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'Consolas', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--verm);
+  font-variant-numeric: tabular-nums;
+}
+
+.section-eyebrow::before {
+  content: '';
+  width: 18px;
+  height: 1.5px;
+  background: var(--verm);
+  opacity: 0.8;
+}
+
+/* Tabular numerals across all counters, indices, and coordinates */
+.timeline-steps i,
+.bestiary-count,
+.bestiary-viz-num,
+.bestiary-viz-chip small,
+.geo-readout,
+.geo-evidence-counts,
+.detail-entry-position,
+.guide-stop-index {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 2. Refined Header & Command Trigger (aiforui.dev / Strato Chrome) */
+.myth-header {
+  border-bottom: 1px solid var(--border-hairline);
+  background: var(--surface-base);
+}
+
+.myth-header nav {
+  gap: 18px;
+}
+
+.myth-header nav > a {
+  position: relative;
+  padding: 6px 2px;
+  border-bottom: 0;
+  color: var(--soft-ink);
+}
+
+.myth-header nav > a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 2px;
+  height: 1.5px;
+  background: var(--verm);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--ui-fast) var(--ui-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .myth-header nav > a:hover {
+    color: var(--verm);
+  }
+  .myth-header nav > a:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+.global-search-trigger {
+  padding: 6px 10px 6px 12px;
+  border-radius: var(--radius-control);
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow-subtle);
+}
+
+.global-search-trigger kbd {
+  padding: 2px 6px;
+  border: 1px solid var(--border-hairline);
+  border-radius: 3px;
+  background: var(--surface-shell);
+  box-shadow: inset 0 -1px 0 rgba(47, 40, 32, 0.12);
+  font-family: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'Consolas', monospace;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--soft-ink);
+}
+
+.paper-tabs:is(.map-mode-switch, .bestiary-roles, .language-switch) {
+  background: var(--surface-shell);
+  border-color: var(--border-hairline);
+  border-radius: calc(var(--radius-control) + 2px);
+  box-shadow: inset 0 1px 2px rgba(47, 40, 32, 0.06);
+}
+
+.paper-tabs:is(.map-mode-switch, .bestiary-roles, .language-switch) > button {
+  border-radius: var(--radius-control);
+}
+
+/* 3. Connected Chapter Narrative Ribbon (Timeline) */
+.myth-timeline {
+  gap: 12px;
+  padding: 10px 0 12px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.timeline-current > button {
+  background: var(--surface-elevated);
+  border-color: var(--border-control);
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-subtle);
+}
+
+.timeline-steps {
+  position: relative;
+  gap: 6px;
+  padding-block: 2px;
+}
+
+.timeline-steps button {
+  position: relative;
+  padding: 6px 10px 6px 6px;
+  border-radius: var(--radius-pill);
+  color: var(--soft-ink);
+}
+
+.timeline-steps button:hover {
+  background: var(--surface-shell);
+  color: var(--ink);
+}
+
+.timeline-steps i {
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--border-edge);
+  background: var(--surface-elevated);
+  font-family: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'Consolas', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--soft-ink);
+  box-shadow: var(--shadow-subtle);
+}
+
+.timeline-steps button[data-step-state='passed'] i {
+  border-color: rgba(152, 62, 44, 0.45);
+  color: var(--verm);
+  background: var(--verm-soft);
+}
+
+.timeline-steps [aria-current='step'] {
+  background: var(--verm-soft);
+  color: var(--verm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.timeline-steps [aria-current='step'] i {
+  background: var(--verm);
+  border-color: var(--verm);
+  color: var(--surface-elevated);
+  box-shadow: 0 1px 4px rgba(152, 62, 44, 0.35);
+}
+
+/* 4. Map Stage, Prologue Matting & Semantic Toolbar Hierarchy */
+.myth-map-wrap:not(.is-map-fullscreen),
+.myth-map-wrap.is-prologue:not(.is-map-fullscreen) {
+  border: 1px solid var(--border-edge);
+  border-radius: var(--radius-card);
+  overflow: visible;
+  box-shadow: var(--shadow-card);
+}
+
+.myth-map-wrap:not(.is-map-fullscreen) .explore-toolbar {
+  border-radius: calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px) 0 0;
+}
+
+.myth-map-wrap:not(.is-map-fullscreen) .explore-playback {
+  border-radius: 0 0 calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px);
+}
+
+/* Museum-mounted radial paper matting for Pangu prologue instead of harsh olive bars */
+.myth-map-wrap.is-prologue .map-surface,
+.myth-map-wrap.is-prologue .prologue-scene {
+  background:
+    radial-gradient(ellipse at 50% 48%, #d7c7a2 0%, #c1ad83 62%, #ab966c 100%);
+}
+
+.explore-toolbar {
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-hairline);
+  background: var(--surface-elevated);
+}
+
+.explore-toolbar .map-mode-switch {
+  margin-right: 0;
+  flex: none;
+}
+
+.myth-map-wrap:not(.is-map-fullscreen) .explore-toolbar .map-overlay-controls {
+  flex: 1 1 auto;
+  justify-content: flex-start;
+}
+
+.explore-toolbar > .map-fullscreen {
+  margin-inline-start: auto;
+  flex: none;
+}
+
+.explore-toolbar :is(.map-fullscreen, .map-fit, .map-share) {
+  border-radius: var(--radius-control);
+  border-color: var(--border-hairline);
+  background: transparent;
+  color: var(--soft-ink);
+}
+
+/* Fullscreen unified toolbar & adaptive non-clipping dock */
+.fullscreen-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-hairline);
+  background: var(--surface-elevated);
+}
+
+.is-map-fullscreen .fullscreen-toolbar .fullscreen-chapter-nav {
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
+.is-map-fullscreen .fullscreen-toolbar .fullscreen-chapter-nav > button {
+  min-height: 40px;
+  padding: 6px 10px;
+  border-radius: var(--radius-control);
+  border-color: var(--border-control);
+  background: var(--surface-base);
+}
+
+.is-map-fullscreen .fullscreen-toolbar .map-mode-switch {
+  flex: none;
+  margin-right: 0;
+}
+
+.fullscreen-toolbar-context {
+  flex: 1 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+
+.is-map-fullscreen .fullscreen-toolbar .map-overlay-controls {
+  flex: 0 1 auto;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.is-map-fullscreen .fullscreen-toolbar .map-animation-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--soft-ink);
+}
+
+.is-map-fullscreen .fullscreen-toolbar .map-animation-choice select {
+  min-height: 44px;
+  min-width: 112px;
+  font-size: 13px;
+}
+
+.is-map-fullscreen .fullscreen-toolbar .map-entry-list > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px 8px 26px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
+  background: var(--surface-base);
+  color: var(--ink);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.is-map-fullscreen .fullscreen-toolbar .map-entry-list > summary::before {
+  inset-inline-start: 10px;
+}
+
+.is-map-fullscreen .fullscreen-toolbar .map-fullscreen {
+  flex: none;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-control);
+  border-radius: var(--radius-control);
+  background: var(--surface-base);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.is-map-fullscreen .fullscreen-dock,
+.is-map-fullscreen .fullscreen-dock:has(.map-reading-actions) {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+  padding: 10px 14px;
+  border-top: 1px solid var(--border-hairline);
+  background: var(--surface-elevated);
+}
+
+.is-map-fullscreen .fullscreen-dock .woodcut-caption {
+  border-radius: var(--radius-control);
+  background: var(--surface-base);
+}
+
+.is-map-fullscreen .fullscreen-dock .fullscreen-control-slot:empty,
+.is-map-fullscreen .fullscreen-dock .fullscreen-preview-slot:empty {
+  display: none;
+}
+
+.is-map-fullscreen .fullscreen-dock .fullscreen-control-slot,
+.is-map-fullscreen .fullscreen-dock .fullscreen-preview-slot,
+.is-map-fullscreen .fullscreen-dock .fullscreen-idle-info,
+.is-map-fullscreen .fullscreen-dock .map-reading-actions {
+  grid-area: auto;
+  overflow: visible;
+}
+
+.is-map-fullscreen .fullscreen-dock .map-reading-actions {
+  margin-top: 0;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+@media (max-width: 768px) {
+  .is-map-fullscreen .fullscreen-toolbar {
+    gap: 6px;
+    padding: 8px 10px;
+  }
+  .is-map-fullscreen .fullscreen-toolbar .fullscreen-chapter-nav {
+    flex: 1 1 auto;
+  }
+  .is-map-fullscreen .fullscreen-toolbar-context {
+    flex-basis: 100%;
+    justify-content: flex-start;
+  }
+  .is-map-fullscreen .fullscreen-dock,
+  .is-map-fullscreen .fullscreen-dock:has(.map-reading-actions) {
+    max-height: 36svh;
+    overflow-y: auto;
+    padding: 8px 10px;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .explore-toolbar :is(.map-fullscreen, .map-fit, .map-share):not(:disabled):hover {
+    border-color: var(--border-control);
+    background: var(--surface-hover);
+    color: var(--ink);
+  }
+}
+
+.explore-playback {
+  padding: 14px 16px;
+  border-top: 1px solid var(--border-hairline);
+  background: var(--surface-elevated);
+}
+
+.explore-playback .kuafu-journey progress,
+.explore-playback .pangu-player-controls progress {
+  height: 4px;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.explore-playback .journey-actions :is(button, select),
+.explore-playback .pangu-player-controls button {
+  border-radius: var(--radius-control);
+  background: var(--surface-base);
+  border-color: var(--border-hairline);
+  box-shadow: var(--shadow-subtle);
+}
+
+.map-reading-actions {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.begin-journey {
+  border-radius: var(--radius-control);
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(152, 62, 44, 0.25);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .begin-journey:hover {
+    background: var(--verm-hover);
+    border-color: var(--verm-hover);
+  }
+}
+
+.map-reading-actions .onboarding-trigger {
+  border-radius: var(--radius-control);
+  border-color: var(--border-hairline);
+  background: transparent;
+  color: var(--soft-ink);
+}
+
+/* 5. Bestiary Distribution Visualization (Dynatrace-inspired Scholarly Bar) */
+.bestiary-viz {
+  margin: 16px 0 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  background: var(--surface-well);
+}
+
+.bestiary-viz-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-bottom: 10px;
+}
+
+.bestiary-viz-title {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.bestiary-viz-title small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--soft-ink);
+}
+
+.bestiary-viz-modes {
+  display: inline-flex;
+  padding: 2px;
+  gap: 2px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-control);
+  background: var(--surface-base);
+}
+
+.bestiary-viz-modes button {
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--soft-ink);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.bestiary-viz-modes button[aria-pressed='true'] {
+  background: var(--surface-elevated);
+  color: var(--verm);
+  font-weight: 600;
+  box-shadow: var(--shadow-subtle);
+}
+
+.bestiary-viz-bar {
+  display: flex;
+  gap: 3px;
+  width: 100%;
+  height: 12px;
+  margin-bottom: 12px;
+  padding: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-base);
+  border: 1px solid var(--border-hairline);
+}
+
+.bestiary-viz-seg {
+  min-width: 8px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--seg-color);
+  cursor: pointer;
+  transition: opacity var(--ui-fast) var(--ui-ease), transform var(--ui-fast) var(--ui-ease);
+}
+
+.bestiary-viz-seg[data-dimmed='true'] {
+  opacity: 0.28;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bestiary-viz-seg:hover {
+    opacity: 1;
+    transform: scaleY(1.18);
+  }
+}
+
+.bestiary-viz-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.bestiary-viz-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 5px 10px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-pill);
+  background: var(--surface-elevated);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.bestiary-viz-chip[data-active='true'] {
+  border-color: var(--verm);
+  background: var(--verm-soft);
+  color: var(--verm);
+  font-weight: 600;
+}
+
+.bestiary-viz-chip[data-dimmed='true'] {
+  opacity: 0.62;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bestiary-viz-chip:hover {
+    opacity: 1;
+    border-color: var(--border-control);
+    background: var(--surface-hover);
+  }
+}
+
+.bestiary-viz-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--seg-color);
+  flex: none;
+}
+
+.bestiary-viz-num {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.bestiary-viz-chip[data-active='true'] .bestiary-viz-num {
+  color: var(--verm);
+}
+
+.bestiary-viz-chip small {
+  font-size: 11px;
+  color: var(--soft-ink);
+}
+
+@media (max-width: 768px) {
+  .bestiary-viz {
+    padding: 12px;
+  }
+  .bestiary-viz-modes button,
+  .bestiary-viz-chip {
+    min-height: 44px;
+  }
+}
+
+/* 6. Tactile Bestiary Cards with Inset Illustration Wells (aiforui.dev/skills) */
+.best-page {
+  border-top: 1px solid var(--border-hairline);
+  background: var(--surface-base);
+}
+
+.beast-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.beast-card {
+  padding: 12px 12px 16px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--ui-fast) var(--ui-ease), background-color var(--ui-fast) var(--ui-ease), box-shadow var(--ui-fast) var(--ui-ease);
+}
+
+.beast-art {
+  border-radius: calc(var(--radius-card) - 2px);
+  border: 1px solid rgba(93, 80, 61, 0.12);
+  background:
+    radial-gradient(circle at 50% 45%, #f2ead8 0%, var(--surface-well) 100%);
+}
+
+.beast-card > b {
+  margin: 14px 2px 4px;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+}
+
+.beast-card > .beast-provenance {
+  margin: 0 2px 10px;
+  color: var(--soft-ink);
+}
+
+.beast-tags {
+  margin: 0 2px 10px;
+  gap: 5px;
+}
+
+.beast-tags > span {
+  padding: 2px 8px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-pill);
+  background: var(--surface-base);
+  color: var(--soft-ink);
+  font-size: 12px;
+}
+
+.beast-card-more {
+  margin: auto 2px 0;
+  padding-top: 8px;
+  color: var(--verm);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.beast-variants-toggle {
+  margin: 8px 0 0;
+  border-radius: var(--radius-control);
+  border-color: var(--border-hairline);
+  background: var(--surface-shell);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .beast-card:hover {
+    border-color: rgba(152, 62, 44, 0.55);
+    background: #fcf9f0;
+    box-shadow: 0 6px 18px rgba(47, 40, 32, 0.08), 0 1px 3px rgba(47, 40, 32, 0.04);
+  }
+  .beast-variants-toggle:hover {
+    border-color: var(--verm);
+    color: var(--verm);
+  }
+}
+
+@media (max-width: 768px) {
+  .beast-card {
+    padding: 8px 8px 12px;
+  }
+  .beast-card > b {
+    font-size: 18px;
+  }
+}
+
+/* 7. Geographic Evidence Visual Polish & Evidence Breakdown Bar */
+.geography-main {
+  padding: 14px 16px;
+  background: var(--surface-base);
+}
+
+.geo-legend {
+  gap: 6px 12px;
+  margin: 8px 0;
+}
+
+.geo-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-pill);
+  background: var(--surface-elevated);
+  font-size: 13px;
+}
+
+.geo-map-stage {
+  padding: 6px;
+  border: 1px solid var(--border-edge);
+  border-radius: var(--radius-card);
+  background: var(--surface-well);
+}
+
+.geo-map {
+  border-radius: calc(var(--radius-card) - 2px);
+}
+
+.geo-evidence-summary {
+  margin: 8px 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  background: var(--surface-elevated);
+}
+
+.geo-evidence-bar {
+  display: flex;
+  gap: 3px;
+  height: 8px;
+  margin-bottom: 8px;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  background: var(--surface-well);
+}
+
+.geo-bar-tradition {
+  background: var(--water);
+  border-radius: var(--radius-pill);
+}
+
+.geo-bar-research {
+  background: var(--verm);
+  border-radius: var(--radius-pill);
+}
+
+.geo-evidence-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 13px;
+  color: var(--soft-ink);
+}
+
+.geo-evidence-counts span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.geo-evidence-counts i {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+}
+
+.geo-count-tradition i {
+  background: var(--water);
+  transform: rotate(45deg);
+}
+
+.geo-count-research i {
+  background: var(--verm);
+  border-radius: 50%;
+}
+
+.geo-result-list button {
+  align-items: center;
+  border-radius: var(--radius-control);
+  border-color: var(--border-hairline);
+  background: var(--surface-elevated);
+}
+
+.geo-result-list button[data-association='local_tradition'] small {
+  color: var(--water);
+}
+
+.geo-result-list button[data-association='research_hypothesis'] small {
+  color: var(--verm);
+}
+
+.geo-result-list button[aria-pressed='true'] {
+  border-color: var(--verm);
+  border-left: 3px solid var(--verm);
+  background: var(--verm-soft);
+}
+
+.geo-selection,
+.geo-empty-state {
+  border-radius: var(--radius-card);
+  background: var(--surface-elevated);
+}
+
+@media (max-width: 768px) {
+  .geo-search,
+  .geo-analysis,
+  .geo-search > summary,
+  .geo-analysis > summary {
+    scroll-margin-top: 72px;
+  }
+}
+
+/* 8. Detail Drawer Textual Layers & Related Cards */
+.detail-drawer {
+  background: var(--surface-base);
+  box-shadow: var(--shadow-float);
+}
+
+.detail-drawer .drawer-actions {
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.detail-drawer blockquote {
+  padding: 12px 14px;
+  border-inline-start: 3px solid var(--verm);
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+  background: var(--surface-well);
+}
+
+.detail-drawer .commentary-section blockquote {
+  border-inline-start-color: var(--water);
+  background: var(--surface-elevated);
+}
+
+.detail-drawer .story-summary {
+  border-radius: 0 var(--radius-card) var(--radius-card) 0;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--verm);
+}
+
+.detail-related button {
+  border-radius: var(--radius-control);
+  border-color: var(--border-hairline);
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow-subtle);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .detail-related button:hover {
+    border-color: var(--verm);
+    background: #fcf9f0;
+  }
+}
+
+.detail-semantic-tags button {
+  border-radius: var(--radius-pill);
+  background: var(--surface-elevated);
+}
+
+/* 9. Asymmetric Editorial Sections (Guide Routes, Overseas South, Reading Notes) */
+.guide-routes {
+  border-top: 1px solid var(--border-hairline);
+  background: var(--surface-shell);
+}
+
+.guide-routes-inner {
+  max-width: 1240px;
+}
+
+.guide-route-tabs button {
+  border-radius: var(--radius-pill);
+  background: var(--surface-elevated);
+  border-color: var(--border-hairline);
+}
+
+.guide-route-tabs button[aria-pressed='true'] {
+  background: var(--verm);
+  border-color: var(--verm);
+  color: var(--surface-elevated);
+  font-weight: 600;
+}
+
+.guide-route-stops li {
+  position: relative;
+  padding: 14px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow-subtle);
+}
+
+.guide-stop-index {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--verm-soft);
+  color: var(--verm);
+  font-family: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'Consolas', monospace;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.guide-route-stops button {
+  border-radius: var(--radius-control);
+  border-color: var(--border-hairline);
+  background: var(--surface-base);
+}
+
+.overseas-reader {
+  border-block: 1px solid var(--border-hairline);
+}
+
+.overseas-reader ol > li {
+  border-top: 1px solid var(--border-hairline);
+}
+
+.overseas-reader details[id] {
+  padding: 10px 14px;
+  margin-block: 6px;
+  border-radius: var(--radius-card);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-hairline);
+}
+
+.overseas-reader ol > li {
+  border-top: 0;
+}
+
+.overseas-reader blockquote {
+  padding: 10px 14px;
+  background: var(--surface-well);
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+}
+
+.reading-notes {
+  border-top: 1px solid var(--border-hairline);
+}
+
+.myth-footer {
+  border-top: 1px solid var(--border-hairline);
+  background: var(--surface-shell);
+}
+
+/* Desktop asymmetric 2-column rhythm (inspired by aiforui.dev/skills) */
+@media (min-width: 1024px) {
+  .guide-routes-inner {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 36px;
+    align-items: start;
+  }
+  .guide-routes-heading {
+    position: sticky;
+    top: 24px;
+  }
+  .guide-route-tabs {
+    margin-top: 0;
+  }
+  .overseas-reader {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 36px;
+    align-items: start;
+    max-width: 1240px;
+  }
+  .overseas-reader header {
+    position: sticky;
+    top: 24px;
+    margin-bottom: 0;
+  }
+}
+
+/* 10. Global Search Dialog Elevation */
+.global-search-dialog {
+  border-radius: var(--radius-dialog);
+  box-shadow: var(--shadow-float);
+  background: var(--surface-elevated);
+}
+
+/* 11. Strict Reduced Motion Compliance */
+@media (prefers-reduced-motion: reduce) {
+  .myth-header nav > a::after,
+  .bestiary-viz-seg,
+  .beast-card {
+    transition: none;
+  }
+  .bestiary-viz-seg:hover {
+    transform: none;
+  }
+}

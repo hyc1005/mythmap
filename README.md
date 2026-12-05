@@ -7,6 +7,19 @@ A bilingual atlas for exploring Chinese myths, discovering creatures and reading
 
 **English** · [简体中文](README.zh-CN.md)
 
+## Quick start
+
+With Node.js 22 or newer, run these commands from the repository root:
+
+```sh
+npm --prefix frontend ci
+npm --prefix frontend run dev -- --host 127.0.0.1 --port 5173 --strictPort
+```
+
+Open [the local atlas](http://127.0.0.1:5173/). Try **Woodcut narrative** to follow a story or **Real geography** to inspect modern reference points and their sources. The React/Vite site uses bundled data and serves as a static site on GitHub Pages. Python 3.10+ is used for data maintenance and asset verification.
+
+See [the handoff](HANDOFF.md) for the current work and next priorities, [data maintenance](data/README.md) for source workflows, and [verification scripts](frontend/scripts/README.md) for local and CI checks.
+
 ## At a glance
 
 - **What it is**: Woodcut illustrations and interactive maps connecting myths from the *Classic of Mountains and Seas* and other ancient texts.
@@ -33,8 +46,8 @@ A bilingual atlas for exploring Chinese myths, discovering creatures and reading
 
 ## Scope
 
-- **480 reading passages**: Southern 43, Western 82, Northern 92, Eastern 51 and Central 212 — the five Mountain Classics. 海经 and 大荒经 are not part of the reading corpus; a few bestiary entries quote them as cross-references. See the [content inventory](docs/content-coverage.md).
-- **312 creature accounts and 72 deity accounts**: namesake groups, six body-form categories and combined book, feature and reading filters, with 12 cards initially and up to 24 more per click; same-name accounts are selected in the detail view.
+- **480 Mountain Classics reading passages**: Southern 43, Western 82, Northern 92, Eastern 51 and Central 212. A separate *Overseas South* pilot offers four opening excerpts, with the original text, Guo Pu’s commentary and links to the facsimile pages. See the [content inventory](docs/content-coverage.md) for coverage and review status.
+- **312 creature accounts and 72 deity accounts**: namesake groups, six body-form categories, interactive form/book distribution bars linked to filters, and combined book, feature and reading filters, with 12 cards initially and up to 24 more per click; same-name accounts are selected in the detail view.
 - **Reading guidance and morphology evidence**: chapter introductions, source notes and connections; main text, commentary and comparison accounts remain distinct, with missing or uncertain forms stated explicitly.
 - **Chinese and English**: story playback, source reading, search, favorites and reading-position recovery. The prologue and seven chapters are the project's narrative arrangement.
 

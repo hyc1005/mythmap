@@ -201,10 +201,4 @@ for (const name of (process.env.ATLAS_BROWSERS || 'chromium,webkit').split(','))
   } finally { await browser.close(); }
 }
 
-await import('./verify-blur-reveal.mjs');
-
-await import('./verify-blur-main.mjs');
-
-await import('./verify-blur-detail.mjs');
-
-await import('./verify-blur-global.mjs');
+await import('./verify-reading-clarity.mjs');

@@ -15,7 +15,7 @@
 | `verify-animation-landscapes.mjs` | 精卫、夸父、大禹三段动画的山水地标、层级、窄屏与图片缺失/慢加载降级 |
 | `verify-geography.mjs`、`verify-map-frame.mjs` | 地理证据、底图恢复与画布结构 |
 | `verify-guided-tour.mjs`、`verify-onboarding.mjs`、`verify-exploration.mjs` | 游历、首次引导和探索流程 |
-| `verify-blur-global.mjs`、`verify-blur-detail.mjs`、`verify-blur-main.mjs`、`verify-blur-reveal.mjs` | 全站/详情/主区文字显现、重入、阅读恢复与减少动态效果 |
+| `verify-reading-clarity.mjs`（由 `verify:design` 调用） | 双语与窄屏的即时文字清晰度，木刻路线、地点选择、出处和全屏 |
 | `verify-paper-interactions.mjs`（`npm run verify:paper`） | Chromium/WebKit 的纸色标签、语言宽度、折叠/键盘/快速反向及全文 1.2 秒显现；当前为本地入口，尚未加入 Actions 矩阵 |
 | `verify-nanshan.mjs`、`verify-xishan.mjs`／`verify-xishan-complete.mjs`、`verify-beishan.mjs`、`verify-dongshan.mjs`、`verify-zhongshan.mjs` | 各山经的内容与交互回归 |
 | `verify-repairs.mjs`、`verify-discovery.mjs`、`verify-ux.mjs`、`verify-playback-speed.mjs` | 修复项、发现入口、操作与播放倍率 |

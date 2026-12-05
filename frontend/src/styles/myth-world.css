@@ -62,9 +62,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .myth-map-canvas .ol-layer canvas { filter: saturate(.72) sepia(.14); }
 .myth-map-wrap.is-prologue { height: auto; min-height: 0; aspect-ratio: 3 / 2; background: #ae8c52; }
 .is-prologue .myth-map-canvas { visibility: hidden; pointer-events: none; }
-.prologue-scene { position: absolute; z-index: 3; inset: 0; }
-.prologue-scene>img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.pangu-player-wrap, .pangu-loading-poster { position: absolute; inset: 0; overflow: hidden; width: 100%; height: 100%; background: #9e8355; }
+.prologue-scene { position: absolute; z-index: 3; inset: 0; background: #9e8355 center / cover; }
+.prologue-scene>img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.pangu-player-wrap, .pangu-loading-poster { position: absolute; inset: 0; overflow: hidden; width: 100%; height: 100%; }
 .pangu-composition { overflow: hidden; }
 .pangu-opening-light, .pangu-chaos-haze, .pangu-settle { position: absolute; inset: 0; pointer-events: none; }
 .pangu-opening-light { background: radial-gradient(ellipse at 50% 48%, #f4e6bd 0, #dbc38f 28%, #9e8355 74%); }
@@ -72,14 +72,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .pangu-layer { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transform-origin: center center; }
 .pangu-person-layer { transform-origin: center 82%; }
 .pangu-settle { background: linear-gradient(180deg, transparent 58%, #392f2080); }
-.pangu-static-poster, .pangu-loading-poster>img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pangu-static-poster, .pangu-loading-poster>img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .pangu-loading-note { position: absolute; right: 15px; bottom: 58px; padding: 6px 8px; background: #f0e1bce8; color: #503721; font-size: 11px; }
 .pangu-loading-poster>button { position: absolute; right: 15px; bottom: 15px; padding: 8px 11px; border: 1px solid #8b6b42; background: #f0e1bce8; color: #503721; cursor: pointer; }
 .pangu-player-controls { position: absolute; z-index: 7; right: 15px; bottom: 15px; display: flex; align-items: center; gap: 5px; }
 .pangu-player-controls button, .pangu-player-controls span { padding: 7px 9px; border: 1px solid #8b6b42; background: #f0e1bce8; color: #503721; font-size: 12px; cursor: pointer; }
 .pangu-player-controls span { cursor: default; }
 .prologue-source { position: absolute; top: 15px; right: 15px; padding: 8px 12px; border: 1px solid #8b6b42; background: #f0e1bce8; color: #503721; font-size: 13px; cursor: pointer; }
-.prologue-caption { position: absolute; bottom: 16px; left: 16px; padding: 8px 12px; background: #29231edf; color: #eddbb7; font-size: 13px; letter-spacing: 3px; pointer-events: none; }
 .fullscreen-chapter-nav { position: absolute; z-index: 26; top: 13px; left: 50%; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: min(470px, calc(100% - 170px)); padding: 7px 9px; border: 1px solid #9e8962; background: #f0e5cbeF; color: #554530; transform: translateX(-50%); }
 .fullscreen-chapter-nav>button { padding: 6px 8px; border: 1px solid #b7a27b; background: #eee1c4; color: #6c4e34; font-size: 12px; white-space: nowrap; cursor: pointer; }
 .fullscreen-chapter-nav>button:disabled { opacity: .42; cursor: default; }
@@ -98,19 +97,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .map-fit:hover, .myth-layer-switches label:has(input:checked) { background: #ded0ad; }
 .map-fullscreen { position: absolute; z-index: 24; right: 13px; bottom: 13px; padding: 7px 11px; border: 1px solid #a18d67; background: #f3e8cddd; color: #554530; font-size: 12px; cursor: pointer; }
 .is-prologue .map-fullscreen { right: 15px; bottom: 59px; }
-.map-fullscreen:hover, .map-fullscreen:focus-visible, .beast-layer-status button:hover { background: #ded0ad; }
+.map-fullscreen:hover, .map-fullscreen:focus-visible { background: #ded0ad; }
 .myth-map-wrap:fullscreen { width: 100vw; height: 100dvh; border: 0; box-shadow: none; }
 .myth-map-wrap.is-fallback-fullscreen { position: fixed; z-index: 9999; inset: 0; width: 100vw; height: 100dvh; border: 0; box-shadow: none; }
-.beast-layer-status { position: absolute; z-index: 6; right: 13px; bottom: 55px; display: grid; gap: 5px; max-width: min(360px, 45%); padding: 8px 10px; border: 1px solid #c5b48e; background: #f0e5cbef; color: #62543e; font-size: 11px; line-height: 1.55; }
-.beast-layer-status b { font-size: 12px; font-weight: 600; }
-.beast-layer-status button { justify-self: start; padding: 3px 0; border: 0; background: transparent; color: #964735; text-decoration: underline; text-underline-offset: 2px; font-size: 11px; cursor: pointer; }
-.map-rule-note { position: absolute; z-index: 4; bottom: 12px; left: 12px; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 9px; max-width: min(540px, calc(100% - 28px)); padding: 7px 9px; border: 1px solid #c5b48e; background: #f0e5cbe8; color: #62543e; font-size: 11px; line-height: 1.6; pointer-events: none; }
-.map-range-legend { display: inline-flex; align-items: center; gap: 5px; flex: none; padding-left: 8px; border-left: 1px solid #c5b48e; color: #496975; font-size: 10px; white-space: nowrap; }
-.map-range-legend i { width: 8px; height: 8px; border: 1px solid #496975; border-radius: 50%; background: #537c8680; }
-.map-range-legend .legend-story { border-color: #a44431; background: #a44431; }
-.map-range-legend .legend-place { border-color: #526052; background: #526052; }
-.map-range-legend { flex-wrap: wrap; gap: 5px; }
-.map-range-legend { min-width: 0; max-width: 100%; white-space: normal; }
 .map-reading-hint { flex-basis: 100%; font-size: 12px; }
 .map-reading-hint img { width: 12px; height: 12px; vertical-align: -2px; margin-right: 5px; }
 .ink-hover-card { position: absolute; z-index: 10; top: 48px; right: 12px; width: min(280px, 48%); padding: 12px; border: 1px solid #a38b61; background: #f0e4c9fa; box-shadow: 0 5px 18px #4b3b242b; animation: ink-in .25s ease-out both; pointer-events: auto; }
@@ -152,10 +141,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .is-map-fullscreen .preview-actions button { flex: 1; }
 }
 
-.divine-layer-mark { position: absolute; right: 13px; bottom: 13px; max-width: 36%; padding: 6px 8px; background: #e6d8b8e8; color: #796344; font-size: 11px; pointer-events: none; }
-@keyframes ink-reveal { from { opacity: 0; translate: 0 4px; } to { opacity: 1; translate: 0 0; } }
-@keyframes ink-in { from { opacity: 0; clip-path: inset(48% 0 52%); transform: translateY(4px); } to { opacity: 1; clip-path: inset(0); transform: translateY(0); } }
-
 .kuafu-journey { position: absolute; z-index: 7; left: 50%; bottom: 12px; width: min(450px, calc(100% - 210px)); padding: 9px 11px 8px; transform: translateX(-50%); border: 1px solid #ab936b; background: #f0e4c9f2; box-shadow: 0 3px 12px #4b3b2418; }
 .kuafu-journey progress { position: absolute; top: -1px; left: 0; width: 100%; height: 3px; border: 0; appearance: none; background: #cfbd98; accent-color: #a44431; }
 .kuafu-journey progress::-webkit-progress-bar { background: #cfbd98; }
@@ -170,14 +155,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .journey-actions button:hover, .journey-actions button[aria-pressed='true'] { border-color: #a44431; background: #e8d6b3; }
 .journey-actions button:disabled { opacity: .5; cursor: default; }
 .journey-actions small { margin-left: auto; color: #887457; font-size: 10px; }
-.has-journey .map-rule-note { visibility: hidden; }
 .map-animation-choice { display: flex; align-items: center; gap: 5px; padding: 4px 6px; border: 1px solid #b7a27b; background: #f0e5cd; color: #6c4e34; font-size: 11px; }
 .map-animation-choice select { min-width: 78px; padding: 2px; border: 1px solid #bba680; background: #eee1c4; color: #6c4e34; font-size: 11px; }
 .has-journey.is-short-map .myth-layer-switches, .has-journey.is-short-map .map-fit:last-child { display: none; }
 .has-journey.is-short-map .map-overlay-controls { display: flex; flex-wrap: wrap; max-width: calc(100% - 80px); }
 .has-journey.is-short-map .map-animation-choice { font-size: 0; padding: 2px; }
-.has-journey .beast-layer-status { top: 75px; right: auto; bottom: auto; left: 14px; max-width: 190px; }
-.has-journey .beast-layer-status span { display: none; }
 
 @media (max-width: 640px) {
   .kuafu-journey { left: 8px; right: 94px; bottom: 8px; width: auto; padding: 7px 8px; transform: none; }
@@ -186,7 +168,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .journey-actions { gap: 4px; }
   .kuafu-journey p, .journey-actions small { display: none; }
   .journey-actions { margin-top: 5px; flex-wrap: nowrap; }
-  .has-journey .beast-layer-status { top: 52px; left: 8px; max-width: 120px; }
 }
 .is-short-map .kuafu-journey { left: 8px; right: 92px; bottom: 8px; width: auto; padding: 6px 8px; transform: none; }
 .is-short-map .kuafu-journey p { display: none; }
@@ -247,18 +228,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   .fullscreen-chapter-nav { top: 48px; gap: 5px; width: calc(100% - 16px); padding: 5px; }
   .fullscreen-chapter-nav>button { padding: 5px; font-size: 10px; }
   .fullscreen-chapter-nav b { font-size: 12px; }
-  .prologue-caption { bottom: 8px; left: 8px; padding: 6px 8px; font-size: 11px; letter-spacing: 1px; }
   .map-orientation { top: 8px; left: 8px; min-width: 54px; padding: 5px; font-size: 10px; }
   .map-overlay-controls { top: 8px; right: 8px; gap: 4px; max-width: calc(100% - 66px); }
   .myth-layer-switches { gap: 0; padding: 2px; }
   .myth-layer-switches label { gap: 3px; padding: 3px 4px; font-size: 11px; }
   .map-fit { padding: 4px 6px; font-size: 11px; }
-  .myth-map-wrap:has(.ink-hover-card) .map-rule-note { visibility: hidden; }
-  .map-rule-note { bottom: 8px; left: 7px; max-width: calc(100% - 14px); font-size: 10px; }
-  .divine-layer-mark { right: 7px; bottom: 54px; max-width: 45%; font-size: 10px; }
   .map-fullscreen { right: 8px; bottom: 8px; padding: 6px 8px; font-size: 11px; }
   .is-prologue .map-fullscreen { right: 8px; bottom: 43px; }
-  .beast-layer-status { right: 8px; bottom: 45px; max-width: 57%; padding: 6px 8px; font-size: 10px; }
   .best-page { padding: 32px 12px 39px; }
   .best-page-heading h2 { font-size: 25px; }
   .myth-footer { flex-direction: column; padding: 13px; }
@@ -273,7 +249,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .is-short-map .myth-layer-switches input { width: 11px; height: 11px; margin: 0; }
 .is-short-map .map-fit { padding: 2px; font-size: 10px; white-space: nowrap; }
 .is-short-map .map-orientation { top: 8px; left: 8px; min-width: 54px; padding: 5px; font-size: 10px; }
-.is-short-map:has(.ink-hover-card) :is(.map-overlay-controls, .map-orientation, .map-rule-note, .beast-layer-status, .divine-layer-mark) { visibility: hidden; }
+.is-short-map:has(.ink-hover-card) :is(.map-overlay-controls, .map-orientation) { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
@@ -310,7 +286,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .is-map-fullscreen .fullscreen-dock .journey-actions button { min-height: 28px; padding: 4px 9px; font-size: 12px; }
 .is-map-fullscreen .fullscreen-dock .kuafu-journey p { display: none; }
 .fullscreen-idle-info { grid-area: 1 / 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; min-height: 0; overflow: auto; }
-.fullscreen-idle-info .map-range-legend { padding: 0; border: 0; font-size: 12px; }
 .fullscreen-prologue-title { grid-area: 2 / 1; display: flex; align-items: center; gap: 12px; color: #8f4934; font-size: 15px; }
 .is-map-fullscreen .fullscreen-dock .prologue-source { position: static; padding: 5px 8px; font-size: 12px; }
 .is-map-fullscreen .fullscreen-dock .pangu-player-controls { position: static; flex-wrap: wrap; gap: 6px; }
@@ -343,17 +318,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .original-text summary { cursor: pointer; }
 .original-text blockquote { font-family: 'Atlas Central ExtH', 'Atlas Central Rare', 'Atlas Eastern Rare', 'Atlas Northern Tan', 'Atlas Northern ExtB', ShanhaiRare, 'Noto Serif SC', 'Songti SC', 'SimSun', serif; }
 html[lang='en'] body { font-family: 'Atlas Central ExtH', 'Atlas Central Rare', 'Atlas Eastern Rare', 'Atlas Northern Tan', 'Atlas Northern ExtB', ShanhaiRare, 'Source Sans 3 Variable', Arial, sans-serif; }
-html[lang='en'] :is(h1, h2, .story-entry b, .beast-card>b, .timeline-current b, .prologue-caption) { font-family: 'Atlas Central ExtH', 'Atlas Central Rare', 'Atlas Eastern Rare', 'Atlas Northern Tan', 'Atlas Northern ExtB', ShanhaiRare, 'Lora Variable', Georgia, serif; }
-html[lang='en'] :is(.myth-header h1, .chapter-number, .reading-notes h2, .prologue-caption) { letter-spacing: .02em; }
+html[lang='en'] :is(h1, h2, .story-entry b, .beast-card>b, .timeline-current b) { font-family: 'Atlas Central ExtH', 'Atlas Central Rare', 'Atlas Eastern Rare', 'Atlas Northern Tan', 'Atlas Northern ExtB', ShanhaiRare, 'Lora Variable', Georgia, serif; }
+html[lang='en'] :is(.myth-header h1, .chapter-number, .reading-notes h2) { letter-spacing: .02em; }
 html[lang='en'] .myth-header h1 { font-size: 22px; white-space: nowrap; }
 html[lang='en'] .chapter-rail h2 { font-size: 26px; line-height: 1.25; }
 html[lang='en'] .seal { font-family: 'Atlas Central ExtH', 'Atlas Central Rare', 'Atlas Eastern Rare', 'Atlas Northern Tan', 'Atlas Northern ExtB', ShanhaiRare, 'SimSun', serif; }
 html[lang='en'] .map-overlay-controls { flex-wrap: wrap; max-width: calc(100% - 100px); justify-content: flex-end; }
 html[lang='en'] .map-animation-choice { max-width: 100%; min-width: 0; }
 html[lang='en'] .map-animation-choice select { min-width: 0; max-width: 175px; }
-html[lang='en'] .map-range-legend { display: block; min-width: 0; max-width: 100%; white-space: normal; line-height: 1.5; }
-html[lang='en'] .map-range-legend i { display: inline-block; margin: 0 4px 0 7px; }
-html[lang='en'] .map-range-legend span { display: block; }
 html[lang='en'] .beast-art>span { max-width: calc(100% - 14px); }
 html[lang='en'] .detail-drawer { width: min(520px, 94vw); }
 html[lang='en'] .detail-drawer :is(p, blockquote) { font-size: 15px; line-height: 1.7; }
@@ -366,8 +338,6 @@ html[lang='en'] .journey-actions { flex-wrap: wrap; }
   html[lang='en'] .myth-header h1 { font-size: 20px; }
   html[lang='en'] .chapter-rail h2 { font-size: 22px; }
   html[lang='en'] .map-animation-choice select { max-width: 130px; }
-  html[lang='en'] .map-rule-note { max-width: calc(100% - 90px); }
-  html[lang='en'] .prologue-caption { max-width: calc(100% - 95px); font-size: 11px; }
 }
 
 .seal { flex: 0 0 auto; transition: transform .8s cubic-bezier(.2, .65, .3, 1); }

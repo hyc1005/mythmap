@@ -1,16 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useLocale } from './i18n';
 import catalog from '../public/data/atlas/catalog.json';
-import world from '../public/data/myth-world.json';
 import { readExploration } from './exploration';
-import { worldEntries } from './entries';
 
 const storageKey = 'shanhai-reading-v1';
-const validIds = new Set([...catalog.events, ...worldEntries(world)].map(item => item.id));
 const resumeKey = 'shanhai-last-reading-v1';
 const anchors = new Set(['start', 'title', 'summary', 'actions', 'description', 'quote', 'original', 'source', 'location', 'notes', 'related', 'contents']);
 
-function parseResume(value) {
+function parseResume(value, world, validIds) {
   try {
     const data = JSON.parse(value);
     if (data?.version !== 1 || !validIds.has(data.id) || !world.stages.some(stage => stage.id === data.chapter)) return null;
@@ -25,30 +22,30 @@ function parseResume(value) {
   } catch { return null; }
 }
 
-export function useLastReading() {
+export function useLastReading(world, validIds) {
   const [resume, setResume] = useState(() => {
-    try { return parseResume(localStorage.getItem(resumeKey)); } catch { return null; }
+    try { return parseResume(localStorage.getItem(resumeKey), world, validIds); } catch { return null; }
   });
   const [saveFailed, setSaveFailed] = useState(false);
   const save = useCallback(record => {
-    const next = parseResume(JSON.stringify({ version: 1, ...record }));
+    const next = parseResume(JSON.stringify({ version: 1, ...record }), world, validIds);
     if (!next) return;
     setResume(previous => JSON.stringify(previous) === JSON.stringify(next) ? previous : next);
     try { localStorage.setItem(resumeKey, JSON.stringify(next)); setSaveFailed(false); }
     catch { setSaveFailed(true); }
-  }, []);
+  }, [world, validIds]);
   useEffect(() => {
     const update = event => {
       if (event.key !== resumeKey && event.key !== null) return;
-      try { if (event.storageArea === localStorage) setResume(parseResume(event.newValue)); } catch {}
+      try { if (event.storageArea === localStorage) setResume(parseResume(event.newValue, world, validIds)); } catch {}
     };
     window.addEventListener('storage', update);
     return () => window.removeEventListener('storage', update);
-  }, []);
+  }, [world, validIds]);
   return { resume, save, saveFailed };
 }
 const empty = () => ({ version: 1, read: [], favorites: [] });
-function parse(value) {
+function parse(value, validIds) {
   try {
     const data = JSON.parse(value);
     if (data?.version !== 1) return empty();
@@ -57,9 +54,9 @@ function parse(value) {
   } catch { return empty(); }
 }
 
-export function useReading() {
+export function useReading(validIds) {
   const [marks, setMarks] = useState(() => {
-    try { return parse(localStorage.getItem(storageKey)); } catch { return empty(); }
+    try { return parse(localStorage.getItem(storageKey), validIds); } catch { return empty(); }
   });
   const [saveFailed, setSaveFailed] = useState(false);
   useEffect(() => {
@@ -69,15 +66,15 @@ export function useReading() {
   useEffect(() => {
     const update = event => {
       if (event.key !== storageKey && event.key !== null) return;
-      try { if (event.storageArea === localStorage) setMarks(parse(event.newValue)); } catch {}
+      try { if (event.storageArea === localStorage) setMarks(parse(event.newValue, validIds)); } catch {}
     };
     window.addEventListener('storage', update);
     return () => window.removeEventListener('storage', update);
-  }, []);
+  }, [validIds]);
   const toggle = useCallback((field, id) => {
     if (!validIds.has(id)) return;
     setMarks(previous => ({ ...previous, [field]: previous[field].includes(id) ? previous[field].filter(item => item !== id) : [...previous[field], id] }));
-  }, []);
+  }, [validIds]);
   return { ...marks, saveFailed, toggleRead: id => toggle('read', id), toggleFavorite: id => toggle('favorites', id) };
 }
 

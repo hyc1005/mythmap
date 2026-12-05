@@ -2,7 +2,7 @@
 
 盘点基准：《四部丛刊》景江安傅氏双鉴楼藏明成化庚寅刊本，晋郭璞传。电子录文取自[维基文库](https://zh.wikisource.org/wiki/%E5%B1%B1%E6%B5%B7%E7%B6%93_(%E5%9B%9B%E9%83%A8%E5%8F%A2%E5%88%8A%E6%9C%AC))，快照日期 2026-10-19。
 
-当前里程碑：先完成五山经再休息，海外四经、海内四经、大荒四经及末篇海内经共13篇作为休息后的后续目标。山经计划480内容阶段，已接入480，余0；本数不含海经。
+当前里程碑：五山经已接入480个阅读段。《海外南经》卷首另有4段试读，取自卷六影印第72—73页的录文快照，段界为项目编排。试读段单独计数，下表统计主图谱条目。
 
 ## 统计口径
 
@@ -22,7 +22,7 @@
 | [北山经](https://zh.wikisource.org/w/index.php?title=%E5%B1%B1%E6%B5%B7%E7%B6%93_%28%E5%9B%9B%E9%83%A8%E5%8F%A2%E5%88%8A%E6%9C%AC%29/%E5%8D%B7%E7%AC%AC%E4%B8%89&oldid=2652853) | 601 | 0 | 0 | 全篇92阅读段、507张独立卡已核；形貌不足者留占位 |
 | [东山经](https://zh.wikisource.org/w/index.php?title=%E5%B1%B1%E6%B5%B7%E7%B6%93_%28%E5%9B%9B%E9%83%A8%E5%8F%A2%E5%88%8A%E6%9C%AC%29/%E5%8D%B7%E7%AC%AC%E5%9B%9B&oldid=2652854) | 289 | 0 | 0 | 全篇51阅读段接入；疑难字与数字差异明确保留 |
 | [中山经](https://zh.wikisource.org/w/index.php?title=%E5%B1%B1%E6%B5%B7%E7%B6%93_%28%E5%9B%9B%E9%83%A8%E5%8F%A2%E5%88%8A%E6%9C%AC%29/%E5%8D%B7%E7%AC%AC%E4%BA%94&oldid=2652856) | 1483 | 0 | 0 | 全篇212阅读段接入；疑字、异说和数字差异分别保留 |
-| [海外南经](https://zh.wikisource.org/w/index.php?title=%E5%B1%B1%E6%B5%B7%E7%B6%93_%28%E5%9B%9B%E9%83%A8%E5%8F%A2%E5%88%8A%E6%9C%AC%29/%E5%8D%B7%E7%AC%AC%E5%85%AD&oldid=2652857) | 0 | 0 | 1 | 仅数据存留，未形成网页收录 |
+| [海外南经](https://zh.wikisource.org/w/index.php?title=%E5%B1%B1%E6%B5%B7%E7%B6%93_%28%E5%9B%9B%E9%83%A8%E5%8F%A2%E5%88%8A%E6%9C%AC%29/%E5%8D%B7%E7%AC%AC%E5%85%AD&oldid=2652857) | 0 | 0 | 1 | 卷首4段已作为独立试读开放 |
 | [海外西经](https://zh.wikisource.org/w/index.php?title=%E5%B1%B1%E6%B5%B7%E7%B6%93_%28%E5%9B%9B%E9%83%A8%E5%8F%A2%E5%88%8A%E6%9C%AC%29/%E5%8D%B7%E7%AC%AC%E4%B8%83&oldid=2652858) | 1 | 0 | 1 | 选编，篇内仍有遗漏 |
 | [海外北经](https://zh.wikisource.org/w/index.php?title=%E5%B1%B1%E6%B5%B7%E7%B6%93_%28%E5%9B%9B%E9%83%A8%E5%8F%A2%E5%88%8A%E6%9C%AC%29/%E5%8D%B7%E7%AC%AC%E5%85%AB&oldid=2652859) | 3 | 0 | 2 | 选编，篇内仍有遗漏 |
 | [海外东经](https://zh.wikisource.org/w/index.php?title=%E5%B1%B1%E6%B5%B7%E7%B6%93_%28%E5%9B%9B%E9%83%A8%E5%8F%A2%E5%88%8A%E6%9C%AC%29/%E5%8D%B7%E7%AC%AC%E4%B9%9D&oldid=2652860) | 2 | 0 | 2 | 选编，篇内仍有遗漏 |
@@ -132,7 +132,7 @@
 ### 06 海外南经
 
 - 数据未开放：海外诸国（`08-01`）。
-- 待补方向：国家、异人、神祇及明确方位关系未形成完整可达条目。
+- 待补方向：卷首已可对读原文与郭注；其余段落及国家、异人、神祇和方位关系待整理。
 - 校核入口：[该篇固定修订](https://zh.wikisource.org/w/index.php?title=%E5%B1%B1%E6%B5%B7%E7%B6%93_%28%E5%9B%9B%E9%83%A8%E5%8F%A2%E5%88%8A%E6%9C%AC%29/%E5%8D%B7%E7%AC%AC%E5%85%AD&oldid=2652857)；录文尚需与影印页对校，不把自动导入视为已核对。
 
 ### 07 海外西经

@@ -64,8 +64,8 @@ function highlightDiff(text, others) {
 }
 
 export default function DetailDrawer({ placeReference, onOpenPlace, selected, namesakeEntries = [], comparisonEntries = [], placeContents = [], contextPlace, fromSearch, onClose, onOpen, restoreReading, returnFocusKey, onSaveReading, readingChapter, resumeSaveFailed, relatedChapter, canLocate, onNavigate, reading, navigation, animationId, onPlay, relatedItems, onRelated, parentEntry }) {
-  const { t, locale } = useLocale();
-  const catalog = useMemo(() => localize(rawCatalog, locale), [locale]);
+  const { t, locale, content } = useLocale();
+  const catalog = useMemo(() => localize(rawCatalog, locale, content), [locale, content]);
   const [parallelOpen, setParallelOpen] = useState(false);
   useEffect(() => { setParallelOpen(false); }, [selected.id]);
   const closeButton = useRef(null);
